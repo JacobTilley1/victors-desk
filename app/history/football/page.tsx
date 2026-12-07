@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowRight, BookOpen, ClipboardList, Swords, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, BookOpen, ClipboardList, Swords, Trophy, Users } from 'lucide-react';
+import SectionCard, { type SectionMotif } from '@/components/history/section-card';
 
 export const revalidate = 60;
 
-import { getHistoryPages } from '@/lib/history';
+import { entryCountsByPage, getHistoryPages } from '@/lib/history';
 import { getCoaches, recordLabel } from '@/lib/coaches';
 import { getGames, recordString, tally } from '@/lib/results';
 import { SITE, SITE_URL } from '@/lib/constants';
@@ -27,23 +28,43 @@ export const metadata: Metadata = {
 
 /*
  * The cards come from history_pages so a new section appears here without a
- * code change, but the icons and the running order are the site's, not the
- * database's.
+ * code change, but the icons, the artwork and the running order are the
+ * site's, not the database's.
+ *
+ * Order matters: the game log, the seasons and the coaches are the three
+ * people come for, so they lead and the two rivalry pages follow. Anything
+ * the database adds that isn't listed here sorts to the end.
  */
-const ICONS: Record<string, React.ReactNode> = {
-  seasons: <BookOpen size={22} />,
-  'the-game': <Swords size={22} />,
-  'michigan-state': <Trophy size={22} />,
-  results: <ClipboardList size={22} />,
-  coaches: <Users size={22} />,
+const ORDER = ['results', 'seasons', 'coaches', 'the-game', 'michigan-state'];
+
+const ART: Record<string, { icon: React.ReactNode; motif: SectionMotif; unit: string }> = {
+  results:          { icon: <ClipboardList size={24} />, motif: 'yardlines', unit: 'games' },
+  seasons:          { icon: <BookOpen size={24} />,      motif: 'ledger',    unit: 'seasons' },
+  coaches:          { icon: <Users size={24} />,         motif: 'sideline',  unit: 'coaches' },
+  'the-game':       { icon: <Swords size={24} />,        motif: 'hashmarks', unit: 'meetings' },
+  'michigan-state': { icon: <Trophy size={24} />,        motif: 'sideline',  unit: 'meetings' },
 };
 
 export default async function FootballHistoryHub() {
-  const [pages, games, coaches] = await Promise.all([
+  const [allPages, games, coaches, counts] = await Promise.all([
     getHistoryPages('football'),
     getGames(),
     getCoaches(),
+    entryCountsByPage('football'),
   ]);
+
+  const rank = (slug: string) => {
+    const i = ORDER.indexOf(slug);
+    return i === -1 ? ORDER.length : i;
+  };
+  const pages = [...allPages].sort((a, b) => rank(a.slug) - rank(b.slug));
+
+  /* The game log and the coaches live in their own tables rather than in
+     history_entries, so their counts come from the rows themselves. */
+  const countFor = (slug: string) =>
+    slug === 'results' ? games.length
+    : slug === 'coaches' ? coaches.length
+    : counts.get(slug) ?? 0;
 
   const logged = tally(games);
   const current = coaches.find((c) => c.is_current);
@@ -118,35 +139,23 @@ export default async function FootballHistoryHub() {
 
       <section className="container-page py-14">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {pages.map((p, i) => (
-            <Link
-              key={p.id}
-              href={`/history/${p.slug}`}
-              className="card-raised group animate-fade-up block p-7"
-              style={{ animationDelay: `${i * 70}ms` }}
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-maize transition group-hover:bg-maize group-hover:text-navy">
-                {ICONS[p.slug] ?? <BookOpen size={22} />}
+          {pages.map((p, i) => {
+            const art = ART[p.slug];
+            return (
+              <div key={p.id} className="animate-fade-up" style={{ animationDelay: `${i * 70}ms` }}>
+                <SectionCard
+                  href={`/history/${p.slug}`}
+                  icon={art?.icon ?? <BookOpen size={24} />}
+                  kicker={p.kicker}
+                  title={p.title}
+                  blurb={p.subtitle}
+                  count={countFor(p.slug)}
+                  unit={art?.unit}
+                  featured={art?.motif}
+                />
               </div>
-
-              {p.kicker && (
-                <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.18em] text-maize-700">
-                  {p.kicker}
-                </p>
-              )}
-              <h2 className="mt-1.5 font-display text-[21px] font-bold leading-tight text-navy">
-                {p.title}
-              </h2>
-              {p.subtitle && (
-                <p className="mt-2.5 text-[14px] leading-relaxed text-slate-500">{p.subtitle}</p>
-              )}
-
-              <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold text-navy-500 transition group-hover:text-navy">
-                Open the record
-                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
-          ))}
+            );
+          })}
         </div>
 
         {pages.length === 0 && (

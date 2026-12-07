@@ -54,6 +54,29 @@ export async function getHistoryPage(slug: string) {
   };
 }
 
+/**
+ * How many entries sit behind each reference page, keyed by page slug.
+ *
+ * One query rather than one per section: the hubs want a count on every card,
+ * and five round trips to render five numbers is five too many. Only page_id
+ * is selected, so the rows are a uuid each.
+ */
+export async function entryCountsByPage(sport: Sport = 'football') {
+  const supabase = createPublicClient(300);
+  const [{ data: pages }, { data: rows }] = await Promise.all([
+    supabase.from('history_pages').select('id, slug').eq('sport', sport),
+    supabase.from('history_entries').select('page_id').eq('sport', sport).limit(5000),
+  ]);
+
+  const slugOf = new Map(((pages ?? []) as { id: string; slug: string }[]).map((p) => [p.id, p.slug]));
+  const counts = new Map<string, number>();
+  for (const r of (rows ?? []) as { page_id: string }[]) {
+    const slug = slugOf.get(r.page_id);
+    if (slug) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  }
+  return counts;
+}
+
 /** Series record computed from entries — only meaningful on rivalry pages. */
 export function seriesRecord(entries: HistoryEntry[]) {
   return entries.reduce(

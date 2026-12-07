@@ -12,6 +12,7 @@ import EmptyState from '@/components/empty-state';
 import SubscribeForm from '@/components/subscribe-form';
 import ArchiveRail from '@/components/archive-rail';
 import ArcadeStrip from '@/components/games/arcade-strip';
+import HistoryStrip from '@/components/history-strip';
 import AdUnit from '@/components/ads/ad-unit';
 import { getPublishedPosts, getRecentThreads, getCommentCounts, getSiteStats, getMostRead } from '@/lib/queries';
 import { getProfile } from '@/lib/auth';
@@ -176,6 +177,15 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/*
+        The archive, high on the page.
+
+        It is the biggest thing on the site and it was reachable only from the
+        nav. Above the latest stories on purpose; below the hero, which is
+        still what the site leads with.
+      */}
+      <HistoryStrip />
 
       {/* ---------------- SECONDARY + FORUM ---------------- */}
       <section className="container-page py-14">

@@ -114,6 +114,48 @@ export function byTeam(players: ProPlayer[]) {
   return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
 }
 
+/**
+ * Roster standing, read back out of pro_team.
+ *
+ * The table has a `status` column, but it only distinguishes active from
+ * retired; where a player actually stands — on the roster, on the practice
+ * squad, on injured reserve, unsigned — has always been carried in the team
+ * string, the way the NFL archive writes it ("Las Vegas Raiders (PS)").
+ * Parsing it here means the filters and the cards agree, instead of each
+ * page inventing its own rule.
+ */
+export type RosterStanding = 'active' | 'practice-squad' | 'injured-reserve' | 'free-agent';
+
+export const STANDING_LABEL: Record<RosterStanding, string> = {
+  active: 'Active',
+  'practice-squad': 'Practice squad',
+  'injured-reserve': 'Injured reserve',
+  'free-agent': 'Free agent',
+};
+
+export function standing(p: Pick<ProPlayer, 'pro_team'>): RosterStanding {
+  const t = (p.pro_team ?? '').trim();
+  if (!t || /^free agent$/i.test(t)) return 'free-agent';
+  if (/\(PS\)$|\(two-way\)$/i.test(t)) return 'practice-squad';
+  if (/\(IR\)$|^injured reserve$/i.test(t)) return 'injured-reserve';
+  return 'active';
+}
+
+/** The club on its own: "Las Vegas Raiders (PS)" -> "Las Vegas Raiders". */
+export function teamName(p: Pick<ProPlayer, 'pro_team'>) {
+  const t = (p.pro_team ?? '').trim();
+  if (!t) return null;
+  return t.replace(/\s*\((?:PS|IR|two-way)\)$/i, '').trim() || null;
+}
+
+/** Two letters for the monogram shown when there is no headshot. */
+export function initials(name: string) {
+  const parts = name.replace(/\b(Jr\.|Sr\.|II|III|IV)\b/g, '').trim().split(/\s+/);
+  const first = parts[0]?.[0] ?? '';
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
+  return (first + last).toUpperCase();
+}
+
 /** "Round 1, Pick 10 · 2024 · Minnesota Vikings" */
 export function draftLine(p: ProPlayer) {
   const bits: string[] = [];

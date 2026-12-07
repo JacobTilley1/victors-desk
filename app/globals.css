@@ -336,3 +336,38 @@ body {
   .coin-blink { animation: none; opacity: 1; }
   .cabinet:hover { transform: none; }
 }
+
+/* ----------------------------------------------------------------------
+   The archive band on the home page.
+
+   A ruled sheet. The arcade further down owns the dark treatment, so this one
+   stays light and earns its own look from the texture instead: horizontal
+   rules at the line height of a record book, and a single maize margin rule
+   down the left, like the red margin on ledger paper.
+   ---------------------------------------------------------------------- */
+.history-ledger {
+  background-color: #FCFAF2;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 39, 77, 0.045) 0,
+      rgba(0, 39, 77, 0.045) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    linear-gradient(to right, rgba(255, 203, 5, 0.45) 0 2px, transparent 2px);
+  background-position: 0 0, 28px 0;
+  background-repeat: repeat, repeat-y;
+}
+
+@media (max-width: 640px) {
+  /* The margin rule would sit under the text at this width. */
+  .history-ledger { background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 39, 77, 0.045) 0,
+      rgba(0, 39, 77, 0.045) 1px,
+      transparent 1px,
+      transparent 34px
+    ); }
+}
+

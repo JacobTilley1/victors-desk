@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowRight, CalendarDays, ClipboardList, Users } from 'lucide-react';
+import { ArrowLeft, CalendarDays, ClipboardList, Users } from 'lucide-react';
+import SectionCard from '@/components/history/section-card';
 import { SITE_URL } from '@/lib/constants';
 import { BB_ROOT, getHoopsCoaches, getHoopsGames, getHoopsSeasons, hoopsRecord, seasonLabel } from '@/lib/basketball';
 
@@ -27,27 +28,34 @@ export default async function BasketballHistoryHub() {
   const record = hoopsRecord(games);
   const newest = entries[0];
 
+  /* Same running order as football: the game log, the seasons, the coaches. */
   const sections = [
     {
-      href: `${BB_ROOT}/seasons`,
-      icon: CalendarDays,
-      title: 'Every season',
-      blurb: 'Year by year through the program — the record, the conference finish and how the postseason ended.',
-      count: entries.length,
-      unit: entries.length === 1 ? 'season' : 'seasons',
-    },
-    {
       href: `${BB_ROOT}/results`,
-      icon: ClipboardList,
-      title: 'Every game',
+      icon: <ClipboardList size={24} />,
+      motif: 'net' as const,
+      kicker: 'The complete record',
+      title: 'Every Michigan Basketball Game',
       blurb: 'A game-by-game log. Preseason exhibitions are kept and marked, and never counted.',
       count: games.length,
       unit: games.length === 1 ? 'game' : 'games',
     },
     {
+      href: `${BB_ROOT}/seasons`,
+      icon: <CalendarDays size={24} />,
+      motif: 'ledger' as const,
+      kicker: 'Season by season',
+      title: 'Every Michigan Basketball Season',
+      blurb: 'Year by year through the program — the record, the conference finish and how the postseason ended.',
+      count: entries.length,
+      unit: entries.length === 1 ? 'season' : 'seasons',
+    },
+    {
       href: `${BB_ROOT}/coaches`,
-      icon: Users,
-      title: 'Every head coach',
+      icon: <Users size={24} />,
+      motif: 'court' as const,
+      kicker: 'The men in charge',
+      title: 'Every Michigan Basketball Coach',
       blurb: 'The men who have run the program, from the first bench to the current one.',
       count: coaches.length,
       unit: coaches.length === 1 ? 'coach' : 'coaches',
@@ -95,23 +103,20 @@ export default async function BasketballHistoryHub() {
       </section>
 
       <section className="container-page py-12">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {sections.map((s) => (
-            <Link
-              key={s.href}
-              href={s.href}
-              className="card-raised group block p-6"
-            >
-              <s.icon size={20} className="text-navy-500" />
-              <h2 className="mt-4 font-display text-[20px] font-bold text-navy transition group-hover:text-navy-500">
-                {s.title}
-              </h2>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{s.blurb}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-bold text-navy-500">
-                {s.count} {s.unit}
-                <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {sections.map((s, i) => (
+            <div key={s.href} className="animate-fade-up" style={{ animationDelay: `${i * 70}ms` }}>
+              <SectionCard
+                href={s.href}
+                icon={s.icon}
+                kicker={s.kicker}
+                title={s.title}
+                blurb={s.blurb}
+                count={s.count}
+                unit={s.unit}
+                featured={s.motif}
+              />
+            </div>
           ))}
         </div>
 
