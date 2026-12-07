@@ -140,6 +140,9 @@ export interface ProSettings {
 
 export type GameSite = 'home' | 'away' | 'neutral';
 
+/** Added by migration 018. Every row written before it is football. */
+export type HistorySport = 'football' | 'basketball';
+
 export interface HistoryGame {
   id: string;
   slug: string;
@@ -163,6 +166,13 @@ export interface HistoryGame {
   is_highlight: boolean;
   created_at: string;
   updated_at: string;
+  sport: HistorySport;
+  /** Played and written up, but kept out of every record and streak. */
+  is_exhibition: boolean;
+  /** "Big Ten", "NCAA Tournament — Elite Eight". Wider than `postseason`. */
+  stage: string | null;
+  /** "OT", "2OT". */
+  overtime: string | null;
 }
 
 export type HistoryKind = 'season' | 'rivalry' | 'coach';
@@ -188,6 +198,7 @@ export interface HistoryCoach {
   is_highlight: boolean;
   created_at: string;
   updated_at: string;
+  sport: HistorySport;
 }
 
 export interface HistoryPage {
@@ -206,6 +217,7 @@ export interface HistoryPage {
   span_label: string | null;
   sort_order: number;
   updated_at: string;
+  sport: HistorySport;
 }
 
 export interface HistoryEntry {
@@ -225,4 +237,5 @@ export interface HistoryEntry {
   is_highlight: boolean;
   created_at: string;
   updated_at: string;
+  sport: HistorySport;
 }

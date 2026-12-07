@@ -1,5 +1,6 @@
 import { createPublicClient } from '@/lib/supabase/public';
 import type { HistoryEntry, HistoryPage } from '@/lib/database.types';
+import type { Sport } from '@/lib/results';
 
 export { isRivalryPage } from '@/lib/history-shared';
 
@@ -15,13 +16,21 @@ export { isRivalryPage } from '@/lib/history-shared';
  */
 const ENTRY_SELECT = `
   id, page_id, year, title, record, result, points_for, points_against,
-  opponent, venue, coach, summary_html, is_highlight, created_at, updated_at
+  opponent, venue, coach, summary_html, is_highlight, created_at, updated_at,
+  sport
 `;
 
-/** All reference pages, for the hub. */
-export async function getHistoryPages(): Promise<HistoryPage[]> {
+/**
+ * The reference pages for one sport, for that sport's hub.
+ *
+ * Sport defaults to 'football' (migration 018) so /history keeps listing the
+ * four football sections and nothing else; the basketball hub asks for its
+ * own three.
+ */
+export async function getHistoryPages(sport: Sport = 'football'): Promise<HistoryPage[]> {
   const supabase = createPublicClient(300);
-  const { data } = await supabase.from('history_pages').select('*').order('sort_order');
+  const { data } = await supabase
+    .from('history_pages').select('*').eq('sport', sport).order('sort_order');
   return (data ?? []) as HistoryPage[];
 }
 
@@ -122,6 +131,7 @@ export async function getAllHistoryEntryPaths() {
   const { data } = await supabase
     .from('history_entries')
     .select('year, updated_at, page:history_pages!history_entries_page_id_fkey ( slug )')
+    .eq('sport', 'football')
     .order('year', { ascending: false })
     .limit(2000);
 
@@ -152,6 +162,10 @@ export async function getArchiveLinks(seed: string, limit = 4) {
   const { data } = await supabase
     .from('history_entries')
     .select('year, title, page:history_pages!history_entries_page_id_fkey ( slug, title )')
+    /* The rail links /history/<page-slug>/<year>, which is a football URL.
+       A basketball entry sits at /history/basketball/seasons/<year>, so it
+       would 404 from here. */
+    .eq('sport', 'football')
     .limit(600);
 
   const rows = ((data ?? []) as unknown as {

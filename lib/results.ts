@@ -2,6 +2,15 @@ import { createPublicClient } from '@/lib/supabase/public';
 import type { HistoryGame } from '@/lib/database.types';
 
 /*
+ * These queries serve both football and basketball (migration 018 added a
+ * `sport` column to history_games). Sport defaults to 'football' so every
+ * existing call site keeps the behaviour it had; lib/basketball.ts passes
+ * 'basketball'. Without the filter a basketball game would surface on
+ * /history/results and in the football sitemap.
+ */
+export type Sport = 'football' | 'basketball';
+
+/*
  * Explicit columns — history_games has an `fts` tsvector (migration 015) that
  * `select('*')` would ship on every request. This table is designed to grow to
  * every game in program history, so a series page or a season list would carry
@@ -10,13 +19,14 @@ import type { HistoryGame } from '@/lib/database.types';
 const GAME_SELECT = `
   id, slug, season, game_date, game_no, opponent, opponent_slug, opponent_rank,
   michigan_rank, site, venue, attendance, result, points_for, points_against,
-  coach, postseason, headline, summary_html, is_highlight, created_at, updated_at
+  coach, postseason, headline, summary_html, is_highlight, created_at, updated_at,
+  sport, is_exhibition, stage, overtime
 `;
 
 /** Every game, newest first. */
-export async function getGames(season?: number): Promise<HistoryGame[]> {
+export async function getGames(season?: number, sport: Sport = 'football'): Promise<HistoryGame[]> {
   const supabase = createPublicClient(300);
-  let q = supabase.from('history_games').select(GAME_SELECT);
+  let q = supabase.from('history_games').select(GAME_SELECT).eq('sport', sport);
   if (season) q = q.eq('season', season);
   const { data } = await q
     .order('season', { ascending: false })
@@ -24,10 +34,11 @@ export async function getGames(season?: number): Promise<HistoryGame[]> {
   return (data ?? []) as HistoryGame[];
 }
 
-export async function getGame(slug: string) {
+export async function getGame(slug: string, sport: Sport = 'football') {
   const supabase = createPublicClient(120);
   const { data } = await supabase
-    .from('history_games').select(GAME_SELECT).eq('slug', slug).maybeSingle();
+    .from('history_games').select(GAME_SELECT)
+    .eq('sport', sport).eq('slug', slug).maybeSingle();
   if (!data) return null;
 
   const game = data as HistoryGame;
@@ -38,6 +49,7 @@ export async function getGame(slug: string) {
     supabase
       .from('history_games')
       .select('slug, opponent, season, game_no')
+      .eq('sport', sport)
       .eq('season', game.season)
       .lt('game_no', game.game_no ?? 0)
       .order('game_no', { ascending: false })
@@ -45,6 +57,7 @@ export async function getGame(slug: string) {
     supabase
       .from('history_games')
       .select('slug, opponent, season, game_no')
+      .eq('sport', sport)
       .eq('season', game.season)
       .gt('game_no', game.game_no ?? 0)
       .order('game_no', { ascending: true })
@@ -67,11 +80,12 @@ export async function getGame(slug: string) {
  * "every Michigan game against Notre Dame" builds itself — no separate data
  * entry, and the page gets richer every season.
  */
-export async function getSeries(opponentSlug: string) {
+export async function getSeries(opponentSlug: string, sport: Sport = 'football') {
   const supabase = createPublicClient(300);
   const { data } = await supabase
     .from('history_games')
     .select(GAME_SELECT)
+    .eq('sport', sport)
     .eq('opponent_slug', opponentSlug)
     .order('season', { ascending: false });
 
@@ -82,11 +96,12 @@ export async function getSeries(opponentSlug: string) {
 }
 
 /** Distinct opponents, for the series index. */
-export async function getOpponents() {
+export async function getOpponents(sport: Sport = 'football') {
   const supabase = createPublicClient(600);
   const { data } = await supabase
     .from('history_games')
     .select('opponent, opponent_slug')
+    .eq('sport', sport)
     .limit(3000);
 
   const map = new Map<string, { opponent: string; slug: string; count: number }>();
@@ -100,10 +115,11 @@ export async function getOpponents() {
 }
 
 /** Every game and series URL, for the sitemap. */
-export async function getAllResultPaths() {
+export async function getAllResultPaths(sport: Sport = 'football') {
   const supabase = createPublicClient(900);
   const { data } = await supabase
-    .from('history_games').select('slug, opponent_slug, updated_at').limit(3000);
+    .from('history_games').select('slug, opponent_slug, updated_at')
+    .eq('sport', sport).limit(3000);
 
   const rows = (data ?? []) as { slug: string; opponent_slug: string; updated_at: string }[];
   return {
@@ -112,9 +128,14 @@ export async function getAllResultPaths() {
   };
 }
 
-/** Win-loss-tie from a set of games. */
+/**
+ * Win-loss-tie from a set of games.
+ *
+ * Exhibitions are dropped first. A basketball preseason game is played,
+ * written up and kept, but counting it would make a 37-3 season read 38-4.
+ */
 export function tally(games: HistoryGame[]) {
-  return games.reduce(
+  return games.filter((g) => !g.is_exhibition).reduce(
     (acc, g) => {
       if (g.result === 'W') acc.wins += 1;
       else if (g.result === 'L') acc.losses += 1;

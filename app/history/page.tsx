@@ -116,7 +116,36 @@ export default async function HistoryHub() {
           </p>
         )}
 
-        <div className="card mt-10 border-maize/40 bg-maize-50/60 p-6">
+        {/*
+          Basketball is a sibling archive on the same tables (migration 018)
+          but its own URLs, so it gets a band of its own rather than a fourth
+          card above — the cards are driven off history_pages for football.
+        */}
+        <Link
+          href="/history/basketball"
+          className="group card mt-10 flex flex-wrap items-center gap-5 border-navy/15 bg-navy p-7 text-white transition hover:-translate-y-0.5 hover:border-maize"
+        >
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-maize text-navy">
+            <BookOpen size={24} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-maize">
+              The hardwood
+            </p>
+            <h2 className="mt-1.5 font-display text-[23px] font-bold leading-tight">
+              Michigan basketball history
+            </h2>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-slate-300">
+              Every season, every game and every head coach, kept the same way.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-maize">
+            Open the record
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+          </span>
+        </Link>
+
+        <div className="card mt-6 border-maize/40 bg-maize-50/60 p-6">
           <h3 className="font-display text-[17px] font-bold text-navy">
             Why this exists
           </h3>

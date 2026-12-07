@@ -1,5 +1,11 @@
 import { createPublicClient } from '@/lib/supabase/public';
 import type { HistoryCoach } from '@/lib/database.types';
+import type { Sport } from '@/lib/results';
+
+/*
+ * Sport defaults to 'football' (migration 018), so the football coach pages
+ * call these exactly as before and the basketball ones pass 'basketball'.
+ */
 
 /*
  * Explicit columns — history_coaches has an `fts` tsvector (migration 014).
@@ -8,23 +14,26 @@ import type { HistoryCoach } from '@/lib/database.types';
 const COACH_SELECT = `
   id, slug, name, tenure_from, tenure_to, is_current, wins, losses, ties,
   national_titles, big_ten_titles, bowl_record, accolades, nickname,
-  era_title, portrait_url, summary_html, is_highlight, created_at, updated_at
+  era_title, portrait_url, summary_html, is_highlight, created_at, updated_at,
+  sport
 `;
 
 /** Newest tenure first, which is how people look for them. */
-export async function getCoaches(): Promise<HistoryCoach[]> {
+export async function getCoaches(sport: Sport = 'football'): Promise<HistoryCoach[]> {
   const supabase = createPublicClient(300);
   const { data } = await supabase
     .from('history_coaches')
     .select(COACH_SELECT)
+    .eq('sport', sport)
     .order('tenure_from', { ascending: false });
   return (data ?? []) as HistoryCoach[];
 }
 
-export async function getCoach(slug: string) {
+export async function getCoach(slug: string, sport: Sport = 'football') {
   const supabase = createPublicClient(120);
   const { data } = await supabase
-    .from('history_coaches').select(COACH_SELECT).eq('slug', slug).maybeSingle();
+    .from('history_coaches').select(COACH_SELECT)
+    .eq('sport', sport).eq('slug', slug).maybeSingle();
   if (!data) return null;
 
   const coach = data as HistoryCoach;
@@ -36,12 +45,14 @@ export async function getCoach(slug: string) {
     supabase
       .from('history_coaches')
       .select('slug, name, tenure_from, tenure_to')
+      .eq('sport', sport)
       .lt('tenure_from', coach.tenure_from)
       .order('tenure_from', { ascending: false })
       .limit(1),
     supabase
       .from('history_coaches')
       .select('slug, name, tenure_from, tenure_to')
+      .eq('sport', sport)
       .gt('tenure_from', coach.tenure_from)
       .order('tenure_from', { ascending: true })
       .limit(1),
@@ -57,10 +68,11 @@ export async function getCoach(slug: string) {
 }
 
 /** Every coach URL, for the sitemap. */
-export async function getAllCoachPaths() {
+export async function getAllCoachPaths(sport: Sport = 'football') {
   const supabase = createPublicClient(900);
   const { data } = await supabase
-    .from('history_coaches').select('slug, updated_at').limit(500);
+    .from('history_coaches').select('slug, updated_at')
+    .eq('sport', sport).limit(500);
   return (data ?? []) as { slug: string; updated_at: string }[];
 }
 

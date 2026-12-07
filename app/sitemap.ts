@@ -6,6 +6,7 @@ import { getAllProPlayerPaths } from '@/lib/pro';
 import { GAMES } from '@/lib/games/catalog';
 import { getAllCoachPaths } from '@/lib/coaches';
 import { getAllResultPaths } from '@/lib/results';
+import { getHoopsCoachPaths, getHoopsResultPaths, getHoopsSeasons } from '@/lib/basketball';
 
 // Rebuild the sitemap at most once an hour.
 export const revalidate = 3600;
@@ -13,7 +14,10 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = createPublicClient();
 
-  const [posts, categories, threads, authors, historyEntries, proPlayers, coaches, results] = await Promise.all([
+  const [
+    posts, categories, threads, authors, historyEntries, proPlayers, coaches, results,
+    hoopsSeasons, hoopsResults, hoopsCoaches,
+  ] = await Promise.all([
     supabase
       .from('posts')
       .select('slug, updated_at, published_at')
@@ -37,6 +41,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllProPlayerPaths(),
     getAllCoachPaths(),
     getAllResultPaths(),
+    getHoopsSeasons(),
+    getHoopsResultPaths(),
+    getHoopsCoachPaths(),
   ]);
 
   const now = new Date();
@@ -52,6 +59,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/history/michigan-state`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/coaches`,        lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/results`,        lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/basketball`,          lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/basketball/seasons`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/basketball/results`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/basketball/coaches`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/pro`,        lastModified: now, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${SITE_URL}/games`,      lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     // Straight off the catalogue, so a new cabinet cannot be left out of here.
@@ -152,9 +163,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  /* Basketball. Same shape as the football blocks above, under
+     /history/basketball — see migration 018 for why the two sports share the
+     tables but not the URLs. */
+  const hoopsSeasonRoutes: MetadataRoute.Sitemap = hoopsSeasons.entries.map((e) => ({
+    url: `${SITE_URL}/history/basketball/seasons/${e.year}`,
+    lastModified: new Date(e.updated_at ?? now),
+    changeFrequency: 'yearly' as const,
+    priority: 0.8,
+  }));
+
+  const hoopsGameRoutes: MetadataRoute.Sitemap = hoopsResults.games.map((g) => ({
+    url: `${SITE_URL}/history/basketball/results/${g.slug}`,
+    lastModified: new Date(g.updated_at ?? now),
+    changeFrequency: 'yearly' as const,
+    priority: 0.7,
+  }));
+
+  const hoopsSeriesRoutes: MetadataRoute.Sitemap = hoopsResults.opponents.map((slug) => ({
+    url: `${SITE_URL}/history/basketball/results/vs/${slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
+  const hoopsCoachRoutes: MetadataRoute.Sitemap = hoopsCoaches.map((c) => ({
+    url: `${SITE_URL}/history/basketball/coaches/${c.slug}`,
+    lastModified: new Date(c.updated_at ?? now),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
   return [
     ...staticRoutes,
     ...historyRoutes,
+    ...hoopsSeasonRoutes,
+    ...hoopsGameRoutes,
+    ...hoopsSeriesRoutes,
+    ...hoopsCoachRoutes,
     ...gameRoutes,
     ...seriesRoutes,
     ...coachRoutes,
