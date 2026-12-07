@@ -178,15 +178,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/*
-        The archive, high on the page.
-
-        It is the biggest thing on the site and it was reachable only from the
-        nav. Above the latest stories on purpose; below the hero, which is
-        still what the site leads with.
-      */}
-      <HistoryStrip />
-
       {/* ---------------- SECONDARY + FORUM ---------------- */}
       <section className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
@@ -373,6 +364,16 @@ export default async function HomePage() {
           </aside>
         </div>
       </section>
+
+      {/*
+        The archive.
+
+        It is the biggest thing on the site and was reachable only from the
+        nav, so it sits directly under the writing rather than at the bottom
+        of the page — above the arcade and the archive rail, below the latest
+        stories, which is still what people come to the front page for.
+      */}
+      <HistoryStrip />
 
       {/* ---------------- ARCADE ---------------- */}
       <ArcadeStrip />

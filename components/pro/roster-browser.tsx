@@ -30,7 +30,13 @@ type Sort = 'name' | 'team' | 'draft';
 
 const STANDINGS: RosterStanding[] = ['active', 'practice-squad', 'injured-reserve', 'free-agent'];
 
-export default function RosterBrowser({ players }: { players: ProPlayer[] }) {
+export default function RosterBrowser({
+  players, hideLeagueFilter,
+}: {
+  players: ProPlayer[];
+  /** on a single-league page the chips would all say the same thing */
+  hideLeagueFilter?: boolean;
+}) {
   const [query, setQuery] = useState('');
   const [league, setLeague] = useState<'all' | 'nfl' | 'nba'>('all');
   const [stand, setStand] = useState<'all' | RosterStanding>('all');
@@ -128,17 +134,19 @@ export default function RosterBrowser({ players }: { players: ProPlayer[] }) {
               )}
             </label>
 
-            <div className="flex shrink-0 gap-1.5">
-              <Chip on={league === 'all'} onClick={() => setLeague('all')}>
-                All <Count n={counts.league.all} />
-              </Chip>
-              <Chip on={league === 'nfl'} onClick={() => setLeague('nfl')}>
-                NFL <Count n={counts.league.nfl ?? 0} />
-              </Chip>
-              <Chip on={league === 'nba'} onClick={() => setLeague('nba')}>
-                NBA <Count n={counts.league.nba ?? 0} />
-              </Chip>
-            </div>
+            {!hideLeagueFilter && (
+              <div className="flex shrink-0 gap-1.5">
+                <Chip on={league === 'all'} onClick={() => setLeague('all')}>
+                  All <Count n={counts.league.all} />
+                </Chip>
+                <Chip on={league === 'nfl'} onClick={() => setLeague('nfl')}>
+                  NFL <Count n={counts.league.nfl ?? 0} />
+                </Chip>
+                <Chip on={league === 'nba'} onClick={() => setLeague('nba')}>
+                  NBA <Count n={counts.league.nba ?? 0} />
+                </Chip>
+              </div>
+            )}
 
             <label className="relative shrink-0">
               <ArrowUpDown
@@ -207,7 +215,7 @@ export default function RosterBrowser({ players }: { players: ProPlayer[] }) {
               hidden={!shownIds.has(r.p.id)}
               style={{ order: order.get(r.p.id) ?? 9999 }}
             >
-              <PlayerCard player={r.p} team={r.team} stand={r.stand} />
+              <PlayerCard player={r.p} team={r.team} stand={r.stand} showLeague={!hideLeagueFilter} />
             </li>
           ))}
         </ul>
@@ -247,8 +255,10 @@ const STAND_TONE: Record<RosterStanding, string> = {
 };
 
 function PlayerCard({
-  player: p, team, stand: s,
-}: { player: ProPlayer; team: string | null; stand: RosterStanding }) {
+  player: p, team, stand: s, showLeague,
+}: {
+  player: ProPlayer; team: string | null; stand: RosterStanding; showLeague?: boolean;
+}) {
   const meta = [p.position, p.jersey_number && `#${p.jersey_number}`]
     .filter(Boolean)
     .join(' · ');
@@ -280,9 +290,11 @@ function PlayerCard({
 
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
-          <span className="chip bg-navy px-2 py-0.5 text-[10px] text-maize">
-            {leagueLabel(p.league)}
-          </span>
+          {showLeague && (
+            <span className="chip bg-navy px-2 py-0.5 text-[10px] text-maize">
+              {leagueLabel(p.league)}
+            </span>
+          )}
           <span className={`chip px-2 py-0.5 text-[10px] ${STAND_TONE[s]}`}>
             {STANDING_LABEL[s]}
           </span>

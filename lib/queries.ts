@@ -122,14 +122,59 @@ export async function getSiteStats() {
 }
 
 
-/** Site-wide search across published articles and visible forum threads. */
+/**
+ * A thing the site search can return.
+ *
+ * Every archive table carries an `fts` tsvector, so they can all be searched
+ * the same way and folded into one shape here rather than teaching the search
+ * page about six different row types. `href` is built where the row is read,
+ * because the URL depends on the sport and the page it belongs to and nothing
+ * downstream should have to know that.
+ */
+export type SearchHit = {
+  kind: 'season' | 'rivalry' | 'game' | 'coach' | 'player';
+  id: string;
+  href: string;
+  title: string;
+  /** the line under the title: a record, a score, a tenure */
+  meta: string | null;
+  teaser: string | null;
+  /** "Football" / "Basketball" / "NFL" / "NBA" */
+  tag: string;
+};
+
+const strip = (html: string | null, length = 150) => {
+  const text = (html ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  return text.length > length ? `${text.slice(0, length).trimEnd()}\u2026` : text;
+};
+
+/**
+ * Site-wide search.
+ *
+ * Articles and forum threads, plus the archive: seasons, rivalry meetings,
+ * the game log, the coaches and Pro Blue. Seven queries in parallel, each
+ * capped, each filtering on `fts` without selecting it — filtering on a
+ * tsvector is free, shipping one is not (see the note at the top of this
+ * file).
+ *
+ * Searching only the articles and the forum used to miss the largest part of
+ * the site by a wide margin.
+ */
 export async function searchEverything(query: string) {
   const term = query.trim();
-  if (!term) return { posts: [] as PostWithAuthor[], threads: [] as ThreadWithMeta[] };
+  const empty = {
+    posts: [] as PostWithAuthor[],
+    threads: [] as ThreadWithMeta[],
+    archive: [] as SearchHit[],
+    players: [] as SearchHit[],
+  };
+  if (!term) return empty;
 
   const supabase = createPublicClient(30);
+  const ts = { type: 'websearch' as const };
 
-  const [postRes, threadRes] = await Promise.all([
+  const [postRes, threadRes, entryRes, gameRes, coachRes, playerRes] = await Promise.all([
     supabase
       .from('posts')
       .select(CARD_SELECT)
@@ -137,7 +182,7 @@ export async function searchEverything(query: string) {
       .lte('published_at', new Date().toISOString())
       // Filtering on fts is free; *selecting* it is what costs. Results render
       // as cards, so the body never has to cross the wire.
-      .textSearch('fts', term, { type: 'websearch' })
+      .textSearch('fts', term, ts)
       .order('published_at', { ascending: false })
       .limit(25),
     supabase
@@ -146,14 +191,136 @@ export async function searchEverything(query: string) {
       // two-line snippet of it under each result. Capped at 25 rows.
       .select(`${THREAD_SELECT}, body`)
       .eq('is_hidden', false)
-      .textSearch('fts', term, { type: 'websearch' })
+      .textSearch('fts', term, ts)
       .order('last_activity_at', { ascending: false })
       .limit(25),
+    supabase
+      .from('history_entries')
+      .select(`id, year, title, record, result, points_for, points_against, summary_html, sport,
+               page:history_pages!history_entries_page_id_fkey ( slug, title, kind )`)
+      .textSearch('fts', term, ts)
+      .order('year', { ascending: false })
+      .limit(20),
+    supabase
+      .from('history_games')
+      .select('id, slug, season, opponent, result, points_for, points_against, headline, summary_html, sport, stage, postseason')
+      .textSearch('fts', term, ts)
+      .order('season', { ascending: false })
+      .limit(20),
+    supabase
+      .from('history_coaches')
+      .select('id, slug, name, tenure_from, tenure_to, is_current, wins, losses, era_title, summary_html, sport')
+      .textSearch('fts', term, ts)
+      .order('tenure_from', { ascending: false })
+      .limit(10),
+    supabase
+      .from('pro_players')
+      .select('id, slug, name, league, position, pro_team, michigan_years, accolades, bio_html')
+      .textSearch('fts', term, ts)
+      .order('name')
+      .limit(20),
   ]);
+
+  type EntryRow = {
+    id: string; year: number; title: string | null; record: string | null;
+    result: string | null; points_for: number | null; points_against: number | null;
+    summary_html: string; sport: string;
+    page: { slug: string; title: string; kind: string } | null;
+  };
+  type GameRow = {
+    id: string; slug: string; season: number; opponent: string; result: string | null;
+    points_for: number | null; points_against: number | null; headline: string | null;
+    summary_html: string; sport: string; stage: string | null; postseason: string | null;
+  };
+  type CoachRow = {
+    id: string; slug: string; name: string; tenure_from: number; tenure_to: number | null;
+    is_current: boolean; wins: number | null; losses: number | null;
+    era_title: string | null; summary_html: string; sport: string;
+  };
+  type PlayerRow = {
+    id: string; slug: string; name: string; league: string; position: string | null;
+    pro_team: string | null; michigan_years: string | null; accolades: string | null;
+    bio_html: string;
+  };
+
+  const seasonLabel = (endYear: number) => `${endYear - 1}\u2013${String(endYear).slice(-2)}`;
+
+  const archive: SearchHit[] = [];
+
+  for (const e of (entryRes.data ?? []) as unknown as EntryRow[]) {
+    if (!e.page) continue;
+    const hoops = e.sport === 'basketball';
+    const label = hoops ? seasonLabel(e.year) : String(e.year);
+    const rivalry = e.page.kind === 'rivalry';
+    archive.push({
+      kind: rivalry ? 'rivalry' : 'season',
+      id: e.id,
+      /* A basketball season lives under its own route; a football one, and
+         every rivalry meeting, is /history/<page>/<year>. */
+      href: hoops
+        ? `/history/basketball/seasons/${e.year}`
+        : `/history/${e.page.slug}/${e.year}`,
+      title: e.title ? `${label} \u2014 ${e.title}` : `${label} ${e.page.title}`,
+      meta: rivalry
+        ? e.result && e.points_for !== null
+          ? `${e.result} ${e.points_for}\u2013${e.points_against}`
+          : null
+        : e.record,
+      teaser: strip(e.summary_html),
+      tag: hoops ? 'Basketball' : 'Football',
+    });
+  }
+
+  for (const g of (gameRes.data ?? []) as unknown as GameRow[]) {
+    const hoops = g.sport === 'basketball';
+    const label = hoops ? seasonLabel(g.season) : String(g.season);
+    archive.push({
+      kind: 'game',
+      id: g.id,
+      href: hoops ? `/history/basketball/results/${g.slug}` : `/history/results/${g.slug}`,
+      title: `${label} vs. ${g.opponent}`,
+      meta: [
+        g.result && g.points_for !== null ? `${g.result} ${g.points_for}\u2013${g.points_against}` : null,
+        g.stage ?? g.postseason,
+      ].filter(Boolean).join(' \u00b7 ') || null,
+      teaser: g.headline ?? strip(g.summary_html),
+      tag: hoops ? 'Basketball' : 'Football',
+    });
+  }
+
+  for (const c of (coachRes.data ?? []) as unknown as CoachRow[]) {
+    const hoops = c.sport === 'basketball';
+    const span = c.is_current || c.tenure_to === null
+      ? `${c.tenure_from}\u2013present`
+      : c.tenure_to === c.tenure_from ? `${c.tenure_from}` : `${c.tenure_from}\u2013${c.tenure_to}`;
+    archive.push({
+      kind: 'coach',
+      id: c.id,
+      href: hoops ? `/history/basketball/coaches/${c.slug}` : `/history/coaches/${c.slug}`,
+      title: c.name,
+      meta: [span, c.wins !== null && c.losses !== null ? `${c.wins}-${c.losses}` : null]
+        .filter(Boolean).join(' \u00b7 '),
+      teaser: c.era_title ?? strip(c.summary_html),
+      tag: hoops ? 'Basketball' : 'Football',
+    });
+  }
+
+  const players: SearchHit[] = ((playerRes.data ?? []) as unknown as PlayerRow[]).map((p) => ({
+    kind: 'player' as const,
+    id: p.id,
+    href: `/pro/${p.slug}`,
+    title: p.name,
+    meta: [p.position, p.pro_team, p.michigan_years && `Michigan ${p.michigan_years}`]
+      .filter(Boolean).join(' \u00b7 ') || null,
+    teaser: p.accolades ?? strip(p.bio_html),
+    tag: p.league.toUpperCase(),
+  }));
 
   return {
     posts: (postRes.data ?? []) as unknown as PostWithAuthor[],
     threads: (threadRes.data ?? []) as unknown as ThreadWithMeta[],
+    archive,
+    players,
   };
 }
 
