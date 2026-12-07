@@ -104,7 +104,7 @@ export default async function BasketballSeriesPage({
               <li key={g.slug}>
                 <Link
                   href={`${BB_ROOT}/results/${g.slug}`}
-                  className="group card flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3 transition hover:border-maize"
+                  className="row-raised group flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3"
                 >
                   <span className="w-[70px] shrink-0 font-mono text-[12.5px] text-slate-400">
                     {seasonLabel(g.season)}
@@ -117,9 +117,7 @@ export default async function BasketballSeriesPage({
                   )}
                   <span
                     className={`w-[108px] shrink-0 text-right font-mono text-[13.5px] font-bold ${
-                      g.result === 'W' ? 'text-emerald-600'
-                      : g.result === 'L' ? 'text-red-600'
-                      : 'text-slate-500'
+                      g.result === 'W' ? 'win' : g.result === 'L' ? 'loss' : 'tie'
                     }`}
                   >
                     {score ?? '—'}

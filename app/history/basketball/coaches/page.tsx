@@ -85,8 +85,8 @@ export default async function BasketballCoachesIndex() {
                 <Link
                   key={c.slug}
                   href={`${BB_ROOT}/coaches/${c.slug}`}
-                  className={`group card block p-5 transition hover:-translate-y-0.5 hover:border-maize ${
-                    c.is_highlight ? 'border-maize shadow-glow' : ''
+                  className={`card-raised group block p-5 ${
+                    c.is_highlight ? 'card-raised-featured' : ''
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2">

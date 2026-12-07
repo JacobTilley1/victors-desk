@@ -70,7 +70,7 @@ export default async function SeriesPage({
         <div className="container-page relative">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-slate-300">
-              <li><Link href="/history" className="transition hover:text-maize">History</Link></li>
+              <li><Link href="/history/football" className="transition hover:text-maize">Football</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
                 <Link href="/history/results" className="flex items-center gap-1 transition hover:text-maize">
@@ -142,15 +142,14 @@ export default async function SeriesPage({
 
 function SeriesRow({ game: g }: { game: HistoryGame }) {
   const score = scoreLine(g);
+  /* One pill, three states, defined once in globals.css. */
   const tone =
-    g.result === 'W' ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-    : g.result === 'L' ? 'bg-red-100 text-red-800 border-red-200'
-    : 'bg-slate-100 text-slate-600 border-slate-200';
+    g.result === 'W' ? 'score-win' : g.result === 'L' ? 'score-loss' : 'score-tie';
 
   return (
     <Link
       href={`/history/results/${g.slug}`}
-      className="group card flex flex-wrap items-center gap-3 px-5 py-3.5 transition hover:-translate-y-0.5 hover:border-maize"
+      className="card-raised group flex flex-wrap items-center gap-3 px-5 py-3.5"
     >
       <span className="w-14 shrink-0 font-display text-[19px] font-bold text-navy">
         {g.season}

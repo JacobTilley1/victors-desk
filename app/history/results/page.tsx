@@ -59,7 +59,7 @@ export default async function ResultsIndex() {
               <li><Link href="/" className="transition hover:text-maize">Home</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
-                <Link href="/history" className="flex items-center gap-1 transition hover:text-maize">
+                <Link href="/history/football" className="flex items-center gap-1 transition hover:text-maize">
                   <ArrowLeft size={13} /> History
                 </Link>
               </li>
@@ -116,7 +116,7 @@ export default async function ResultsIndex() {
                 <Link
                   key={o.slug}
                   href={`/history/results/vs/${o.slug}`}
-                  className="chip border border-[var(--line)] bg-white text-navy-700 transition hover:border-maize hover:bg-maize-50"
+                  className="chip border border-[var(--line)] bg-white text-navy-700 hover:bg-maize-50"
                 >
                   {o.opponent}
                   <span className="ml-1 text-slate-400">{o.count}</span>
@@ -129,7 +129,7 @@ export default async function ResultsIndex() {
 
       <section className="container-page py-12">
         {games.length === 0 ? (
-          <div className="card px-6 py-16 text-center">
+          <div className="card-raised px-6 py-16 text-center">
             <h2 className="font-display text-lg font-bold text-navy">Nothing logged yet</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               This page is built and ready. Games get added one at a time.
@@ -187,15 +187,14 @@ function Figure({ value, label, accent }: { value: string; label: string; accent
 
 function GameRow({ game: g }: { game: HistoryGame }) {
   const score = scoreLine(g);
+  /* One pill, three states, defined once in globals.css. */
   const tone =
-    g.result === 'W' ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-    : g.result === 'L' ? 'bg-red-100 text-red-800 border-red-200'
-    : 'bg-slate-100 text-slate-600 border-slate-200';
+    g.result === 'W' ? 'score-win' : g.result === 'L' ? 'score-loss' : 'score-tie';
 
   return (
     <Link
       href={`/history/results/${g.slug}`}
-      className={`group card flex flex-wrap items-center gap-3 px-5 py-3.5 transition hover:-translate-y-0.5 hover:border-maize ${
+      className={`row-raised group flex flex-wrap items-center gap-3 px-5 py-3.5 ${
         g.is_highlight ? 'border-maize' : ''
       }`}
     >

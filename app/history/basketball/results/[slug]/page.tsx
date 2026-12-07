@@ -74,10 +74,10 @@ export default async function BasketballGamePage({
     ],
   };
 
+  /* The navy header needs its own pair: a green dark enough to read on white
+     is unreadable on #00274D. Both live in globals.css. */
   const tone =
-    g.result === 'W' ? 'text-emerald-400'
-    : g.result === 'L' ? 'text-red-400'
-    : 'text-slate-300';
+    g.result === 'W' ? 'win-dark' : g.result === 'L' ? 'loss-dark' : 'tie-dark';
 
   return (
     <>
@@ -150,7 +150,7 @@ export default async function BasketballGamePage({
 
       <section className="container-page max-w-3xl py-12">
         {g.is_exhibition && (
-          <div className="card mb-8 border-amber-300/60 bg-amber-50/70 p-5">
+          <div className="card-raised mb-8 border-amber-300/60 bg-amber-50/70 p-5">
             <p className="text-[14.5px] leading-relaxed text-navy-700">
               This was a preseason exhibition. It is recorded here because it was played and
               written about, but it does not appear in Michigan&rsquo;s record, in any season
@@ -182,7 +182,7 @@ export default async function BasketballGamePage({
             {previous ? (
               <Link
                 href={`${BB_ROOT}/results/${previous.slug}`}
-                className="group card flex items-center gap-3 p-5 transition hover:-translate-y-0.5 hover:border-maize"
+                className="card-raised group flex items-center gap-3 p-5"
               >
                 <ArrowLeft size={16} className="shrink-0 text-slate-300 transition group-hover:text-navy" />
                 <div>
@@ -197,7 +197,7 @@ export default async function BasketballGamePage({
             {next && (
               <Link
                 href={`${BB_ROOT}/results/${next.slug}`}
-                className="group card flex items-center gap-3 p-5 text-right transition hover:-translate-y-0.5 hover:border-maize sm:justify-end"
+                className="card-raised group flex items-center gap-3 p-5 text-right sm:justify-end"
               >
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">

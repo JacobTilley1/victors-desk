@@ -90,8 +90,9 @@ export default async function HistoryEntryPage({
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'History', item: `${SITE_URL}/history` },
-      { '@type': 'ListItem', position: 3, name: page.title, item: `${SITE_URL}/history/${page.slug}` },
-      { '@type': 'ListItem', position: 4, name: String(entry.year) },
+      { '@type': 'ListItem', position: 3, name: 'Football', item: `${SITE_URL}/history/football` },
+      { '@type': 'ListItem', position: 4, name: page.title, item: `${SITE_URL}/history/${page.slug}` },
+      { '@type': 'ListItem', position: 5, name: String(entry.year) },
     ],
   };
 
@@ -108,7 +109,7 @@ export default async function HistoryEntryPage({
         <div className="container-page relative">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-slate-300">
-              <li><Link href="/history" className="transition hover:text-maize">History</Link></li>
+              <li><Link href="/history/football" className="transition hover:text-maize">Football</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
                 <Link href={`/history/${page.slug}`} className="transition hover:text-maize">
@@ -139,7 +140,7 @@ export default async function HistoryEntryPage({
               <div>
                 <p
                   className={`font-display text-[32px] font-bold leading-none ${
-                    won ? 'text-emerald-400' : lost ? 'text-red-400' : 'text-slate-300'
+                    won ? 'win-dark' : lost ? 'loss-dark' : 'tie-dark'
                   }`}
                 >
                   {won ? 'Michigan won' : lost ? 'Michigan lost' : 'Tied'}
@@ -206,7 +207,7 @@ export default async function HistoryEntryPage({
           {older ? (
             <Link
               href={`/history/${page.slug}/${older.year}`}
-              className="group card p-4 transition hover:border-maize"
+              className="card-raised group p-4"
             >
               <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
                 <ArrowLeft size={12} /> Earlier
@@ -225,7 +226,7 @@ export default async function HistoryEntryPage({
           {newer && (
             <Link
               href={`/history/${page.slug}/${newer.year}`}
-              className="group card p-4 text-right transition hover:border-maize"
+              className="card-raised group p-4 text-right"
             >
               <span className="flex items-center justify-end gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
                 Later <ArrowRight size={12} />

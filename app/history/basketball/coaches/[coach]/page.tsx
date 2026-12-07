@@ -84,7 +84,9 @@ export default async function BasketballCoachPage({
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="chip bg-maize text-navy-700 font-mono">{tenure}</span>
-            {c.is_current && <span className="chip bg-emerald-500/20 text-emerald-300">Current</span>}
+            {c.is_current && (
+              <span className="chip bg-[var(--win-on-navy)]/20 win-dark">Current</span>
+            )}
             {c.nickname && <span className="chip bg-white/15">&ldquo;{c.nickname}&rdquo;</span>}
           </div>
 
@@ -150,7 +152,7 @@ export default async function BasketballCoachPage({
             {earlier ? (
               <Link
                 href={`${BB_ROOT}/coaches/${earlier.slug}`}
-                className="group card flex items-center gap-3 p-5 transition hover:-translate-y-0.5 hover:border-maize"
+                className="card-raised group flex items-center gap-3 p-5"
               >
                 <ArrowLeft size={16} className="shrink-0 text-slate-300 transition group-hover:text-navy" />
                 <div>
@@ -165,7 +167,7 @@ export default async function BasketballCoachPage({
             {later && (
               <Link
                 href={`${BB_ROOT}/coaches/${later.slug}`}
-                className="group card flex items-center gap-3 p-5 text-right transition hover:-translate-y-0.5 hover:border-maize sm:justify-end"
+                className="card-raised group flex items-center gap-3 p-5 text-right sm:justify-end"
               >
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">

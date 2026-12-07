@@ -68,7 +68,8 @@ export default async function HistoryPageView({
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'History', item: `${SITE_URL}/history` },
-      { '@type': 'ListItem', position: 3, name: page.title },
+      { '@type': 'ListItem', position: 3, name: 'Football', item: `${SITE_URL}/history/football` },
+      { '@type': 'ListItem', position: 4, name: page.title },
     ],
   };
 
@@ -88,7 +89,7 @@ export default async function HistoryPageView({
               <li><Link href="/" className="transition hover:text-maize">Home</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
-                <Link href="/history" className="flex items-center gap-1 transition hover:text-maize">
+                <Link href="/history/football" className="flex items-center gap-1 transition hover:text-maize">
                   <ArrowLeft size={13} /> History
                 </Link>
               </li>
@@ -174,7 +175,7 @@ export default async function HistoryPageView({
               <a
                 key={decade}
                 href={`#d${decade}`}
-                className="chip shrink-0 border border-[var(--line)] bg-white text-navy-700 transition hover:border-maize hover:bg-maize-50"
+                className="chip shrink-0 border border-[var(--line)] bg-white text-navy-700 hover:bg-maize-50"
               >
                 {decade}s
               </a>
@@ -186,7 +187,7 @@ export default async function HistoryPageView({
       {/* ---------- entries ---------- */}
       <section className="container-page py-12">
         {entries.length === 0 ? (
-          <div className="card px-6 py-16 text-center">
+          <div className="card-raised px-6 py-16 text-center">
             <h2 className="font-display text-lg font-bold text-navy">Nothing here yet</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               This page is built and ready — entries get added one at a time and the page
@@ -247,19 +248,16 @@ function Figure({ value, label, accent }: { value: number; label: string; accent
 function EntryRow({
   entry, isRivalry, slug,
 }: { entry: HistoryEntry; isRivalry: boolean; slug: string }) {
+  /* The same three states as the game logs, from globals.css. */
   const resultStyle =
-    entry.result === 'W'
-      ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-      : entry.result === 'L'
-      ? 'bg-red-100 text-red-800 border-red-200'
-      : 'bg-slate-100 text-slate-600 border-slate-200';
+    entry.result === 'W' ? 'score-win' : entry.result === 'L' ? 'score-loss' : 'score-tie';
 
   return (
     <Link
       href={`/history/${slug}/${entry.year}`}
       id={`y${entry.year}`}
-      className={`group card block scroll-mt-[140px] overflow-hidden transition hover:-translate-y-0.5 hover:border-maize ${
-        entry.is_highlight ? 'border-maize shadow-glow' : ''
+      className={`card-raised group block scroll-mt-[140px] overflow-hidden ${
+        entry.is_highlight ? 'card-raised-featured' : ''
       }`}
     >
       <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start">

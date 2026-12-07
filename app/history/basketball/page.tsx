@@ -100,7 +100,7 @@ export default async function BasketballHistoryHub() {
             <Link
               key={s.href}
               href={s.href}
-              className="group card block p-6 transition hover:-translate-y-0.5 hover:border-maize"
+              className="card-raised group block p-6"
             >
               <s.icon size={20} className="text-navy-500" />
               <h2 className="mt-4 font-display text-[20px] font-bold text-navy transition group-hover:text-navy-500">

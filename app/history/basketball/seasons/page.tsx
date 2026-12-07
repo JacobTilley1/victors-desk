@@ -75,8 +75,8 @@ export default async function BasketballSeasonsIndex() {
                   <Link
                     key={e.year}
                     href={`${BB_ROOT}/seasons/${e.year}`}
-                    className={`group card block p-5 transition hover:-translate-y-0.5 hover:border-maize ${
-                      e.is_highlight ? 'border-maize shadow-glow' : ''
+                    className={`card-raised group block p-5 ${
+                      e.is_highlight ? 'card-raised-featured' : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2">

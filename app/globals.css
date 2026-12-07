@@ -9,6 +9,30 @@
   --ink: #0B1220;
   --muted: #5A6675;
   --line: rgba(0, 39, 77, 0.10);
+
+  /*
+   * Win and loss.
+   *
+   * One place, because the colours appear on nine pages across football and
+   * basketball — game logs, season pages, series pages and rivalry headers —
+   * and they were drifting apart. Deep forest and a dark scarlet on white; the
+   * navy headers need their own pair, because a colour dark enough to read
+   * well on white disappears on #00274D.
+   */
+  --win: #0A4429;
+  --win-bg: #DCEBE2;
+  --win-edge: #9FC8B2;
+  --win-on-navy: #1F8A5A;
+
+  --loss: #B0121F;
+  --loss-bg: #FBDCDE;
+  --loss-edge: #EDA8AC;
+  --loss-on-navy: #E03A45;
+
+  --tie: #334155;
+  --tie-bg: #F1F5F9;
+  --tie-edge: #CBD5E1;
+  --tie-on-navy: #94A3B8;
 }
 
 * { -webkit-tap-highlight-color: transparent; }
@@ -73,6 +97,75 @@ body {
   .card {
     @apply rounded-2xl border border-[var(--line)] bg-white shadow-card;
   }
+
+  /*
+   * The raised card, used throughout the history archive.
+   *
+   * The plain .card sits almost flat, which reads fine in a list of articles
+   * and badly in a grid of twenty seasons — nothing tells you the tiles are
+   * separate, clickable objects. This one has a real edge, a deeper shadow
+   * and a hairline of maize along the top, and it lifts further on hover.
+   *
+   * Kept apart from .card rather than replacing it, so the blog, the forum
+   * and Pro Blue are untouched. Promoting it everywhere is a one-line change:
+   * move these rules into .card.
+   */
+  .card-raised {
+    @apply relative rounded-2xl border border-navy/[0.09] bg-white
+           shadow-[0_1px_2px_rgba(0,17,34,0.05),0_2px_6px_-2px_rgba(0,17,34,0.10),0_18px_40px_-20px_rgba(0,17,34,0.42)]
+           transition-all duration-300;
+  }
+  /*
+   * The maize edge is a pseudo-element rather than a border-top, so it can be
+   * inset from the rounded corners and can fade in on hover without the box
+   * resizing by a pixel.
+   */
+  .card-raised::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-4 top-0 h-[3px] rounded-b-full bg-maize
+           opacity-0 transition-opacity duration-300;
+  }
+  .card-raised:hover {
+    @apply -translate-y-1 border-maize/60
+           shadow-[0_2px_4px_rgba(0,17,34,0.06),0_4px_10px_-2px_rgba(0,17,34,0.12),0_30px_60px_-24px_rgba(0,17,34,0.5)];
+  }
+  .card-raised:hover::before { @apply opacity-100; }
+
+  /* A card that is already singled out — a championship season, the current
+     coach — wears the edge all the time. */
+  .card-raised-featured {
+    @apply border-maize/70
+           shadow-[0_1px_2px_rgba(0,17,34,0.05),0_2px_6px_-2px_rgba(0,17,34,0.10),0_20px_46px_-20px_rgba(217,171,0,0.45)];
+  }
+  .card-raised-featured::before { @apply opacity-100; }
+
+  /* A row in a game log: the same lift, less of it, and no top edge. */
+  .row-raised {
+    @apply relative rounded-xl border border-navy/[0.09] bg-white
+           shadow-[0_1px_2px_rgba(0,17,34,0.05),0_8px_20px_-14px_rgba(0,17,34,0.38)]
+           transition-all duration-200;
+  }
+  .row-raised:hover {
+    @apply -translate-y-0.5 border-maize/60
+           shadow-[0_2px_4px_rgba(0,17,34,0.06),0_14px_30px_-14px_rgba(0,17,34,0.45)];
+  }
+
+  /* ---- win and loss ----
+     Text on white, text on navy, and the pill used in the game logs. */
+  .win      { color: var(--win); }
+  .loss     { color: var(--loss); }
+  .tie      { color: var(--tie); }
+  .win-dark  { color: var(--win-on-navy); }
+  .loss-dark { color: var(--loss-on-navy); }
+  .tie-dark  { color: var(--tie-on-navy); }
+
+  .score-pill {
+    @apply inline-flex items-center justify-center rounded-lg border px-2.5 py-1
+           font-mono text-[13px] font-bold tabular-nums;
+  }
+  .score-win  { background: var(--win-bg);  border-color: var(--win-edge);  color: var(--win); }
+  .score-loss { background: var(--loss-bg); border-color: var(--loss-edge); color: var(--loss); }
+  .score-tie  { background: var(--tie-bg);  border-color: var(--tie-edge);  color: var(--tie); }
 
   .input {
     @apply w-full rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-[15px] text-navy-800

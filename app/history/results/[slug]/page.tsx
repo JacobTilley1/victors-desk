@@ -78,15 +78,16 @@ export default async function GamePage({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'History', item: `${SITE_URL}/history` },
-      { '@type': 'ListItem', position: 2, name: 'Every Game', item: `${SITE_URL}/history/results` },
-      { '@type': 'ListItem', position: 3, name: `${g.season} vs. ${g.opponent}` },
+      { '@type': 'ListItem', position: 2, name: 'Football', item: `${SITE_URL}/history/football` },
+      { '@type': 'ListItem', position: 3, name: 'Every Game', item: `${SITE_URL}/history/results` },
+      { '@type': 'ListItem', position: 4, name: `${g.season} vs. ${g.opponent}` },
     ],
   };
 
+  /* The navy header needs its own pair: a green dark enough to read on white
+     is unreadable on #00274D. Both live in globals.css. */
   const tone =
-    g.result === 'W' ? 'text-emerald-400'
-    : g.result === 'L' ? 'text-red-400'
-    : 'text-slate-300';
+    g.result === 'W' ? 'win-dark' : g.result === 'L' ? 'loss-dark' : 'tie-dark';
 
   return (
     <>
@@ -100,7 +101,7 @@ export default async function GamePage({
         <div className="container-page relative">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-slate-300">
-              <li><Link href="/history" className="transition hover:text-maize">History</Link></li>
+              <li><Link href="/history/football" className="transition hover:text-maize">Football</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
                 <Link href="/history/results" className="flex items-center gap-1 transition hover:text-maize">
@@ -190,7 +191,7 @@ export default async function GamePage({
             {previous ? (
               <Link
                 href={`/history/results/${previous.slug}`}
-                className="group card flex items-center gap-3 p-5 transition hover:-translate-y-0.5 hover:border-maize"
+                className="card-raised group flex items-center gap-3 p-5"
               >
                 <ArrowLeft size={16} className="shrink-0 text-slate-300 transition group-hover:text-navy" />
                 <div>
@@ -205,7 +206,7 @@ export default async function GamePage({
             {next && (
               <Link
                 href={`/history/results/${next.slug}`}
-                className="group card flex items-center gap-3 p-5 text-right transition hover:-translate-y-0.5 hover:border-maize sm:justify-end"
+                className="card-raised group flex items-center gap-3 p-5 text-right sm:justify-end"
               >
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">

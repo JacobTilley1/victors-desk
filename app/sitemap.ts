@@ -54,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/forum`,      lastModified: now, changeFrequency: 'hourly',  priority: 0.8 },
     { url: `${SITE_URL}/authors`,    lastModified: now, changeFrequency: 'weekly',  priority: 0.5 },
     { url: `${SITE_URL}/history`,    lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
+    { url: `${SITE_URL}/history/football`,       lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/history/seasons`,        lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/the-game`,       lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/michigan-state`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },

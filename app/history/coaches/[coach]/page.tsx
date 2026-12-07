@@ -74,8 +74,9 @@ export default async function CoachPage({
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'History', item: `${SITE_URL}/history` },
-      { '@type': 'ListItem', position: 3, name: 'Coaches', item: `${SITE_URL}/history/coaches` },
-      { '@type': 'ListItem', position: 4, name: c.name },
+      { '@type': 'ListItem', position: 3, name: 'Football', item: `${SITE_URL}/history/football` },
+      { '@type': 'ListItem', position: 4, name: 'Coaches', item: `${SITE_URL}/history/coaches` },
+      { '@type': 'ListItem', position: 5, name: c.name },
     ],
   };
 
@@ -91,7 +92,7 @@ export default async function CoachPage({
         <div className="container-page relative">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-slate-300">
-              <li><Link href="/history" className="transition hover:text-maize">History</Link></li>
+              <li><Link href="/history/football" className="transition hover:text-maize">Football</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
                 <Link href="/history/coaches" className="flex items-center gap-1 transition hover:text-maize">
@@ -175,7 +176,7 @@ export default async function CoachPage({
             {earlier ? (
               <Link
                 href={`/history/coaches/${earlier.slug}`}
-                className="group card flex items-center gap-3 p-5 transition hover:-translate-y-0.5 hover:border-maize"
+                className="card-raised group flex items-center gap-3 p-5"
               >
                 <ArrowLeft size={16} className="shrink-0 text-slate-300 transition group-hover:text-navy" />
                 <div>
@@ -190,7 +191,7 @@ export default async function CoachPage({
             {later && (
               <Link
                 href={`/history/coaches/${later.slug}`}
-                className="group card flex items-center gap-3 p-5 text-right transition hover:-translate-y-0.5 hover:border-maize sm:justify-end"
+                className="card-raised group flex items-center gap-3 p-5 text-right sm:justify-end"
               >
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">

@@ -149,7 +149,7 @@ export default async function BasketballSeasonPage({
             {older ? (
               <Link
                 href={`${BB_ROOT}/seasons/${older.year}`}
-                className="group card flex items-center gap-3 p-5 transition hover:-translate-y-0.5 hover:border-maize"
+                className="card-raised group flex items-center gap-3 p-5"
               >
                 <ArrowLeft size={16} className="shrink-0 text-slate-300 transition group-hover:text-navy" />
                 <div>
@@ -167,7 +167,7 @@ export default async function BasketballSeasonPage({
             {newer && (
               <Link
                 href={`${BB_ROOT}/seasons/${newer.year}`}
-                className="group card flex items-center gap-3 p-5 text-right transition hover:-translate-y-0.5 hover:border-maize sm:justify-end"
+                className="card-raised group flex items-center gap-3 p-5 text-right sm:justify-end"
               >
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
@@ -222,7 +222,7 @@ function GameTable({ games }: { games: HistoryGame[] }) {
                 </td>
                 <td
                   className={`whitespace-nowrap py-2.5 pr-4 font-mono font-bold ${
-                    g.result === 'W' ? 'text-emerald-600' : g.result === 'L' ? 'text-red-600' : 'text-slate-500'
+                    g.result === 'W' ? 'win' : g.result === 'L' ? 'loss' : 'tie'
                   }`}
                 >
                   {score ?? '—'}

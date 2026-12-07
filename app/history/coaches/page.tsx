@@ -50,7 +50,8 @@ export default async function CoachesIndex() {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'History', item: `${SITE_URL}/history` },
-      { '@type': 'ListItem', position: 3, name: 'Coaches' },
+      { '@type': 'ListItem', position: 3, name: 'Football', item: `${SITE_URL}/history/football` },
+      { '@type': 'ListItem', position: 4, name: 'Coaches' },
     ],
   };
 
@@ -69,7 +70,7 @@ export default async function CoachesIndex() {
               <li><Link href="/" className="transition hover:text-maize">Home</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
-                <Link href="/history" className="flex items-center gap-1 transition hover:text-maize">
+                <Link href="/history/football" className="flex items-center gap-1 transition hover:text-maize">
                   <ArrowLeft size={13} /> History
                 </Link>
               </li>
@@ -112,7 +113,7 @@ export default async function CoachesIndex() {
 
       <section className="container-page py-12">
         {coaches.length === 0 ? (
-          <div className="card px-6 py-16 text-center">
+          <div className="card-raised px-6 py-16 text-center">
             <h2 className="font-display text-lg font-bold text-navy">Nothing here yet</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               This page is built and ready — coaches get added one at a time.
@@ -175,8 +176,8 @@ function CoachRow({ coach: c }: { coach: HistoryCoach }) {
   return (
     <Link
       href={`/history/coaches/${c.slug}`}
-      className={`group card block overflow-hidden transition hover:-translate-y-0.5 hover:border-maize ${
-        c.is_highlight ? 'border-maize shadow-glow' : ''
+      className={`card-raised group block overflow-hidden ${
+        c.is_highlight ? 'card-raised-featured' : ''
       }`}
     >
       <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start">

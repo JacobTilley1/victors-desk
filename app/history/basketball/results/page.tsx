@@ -124,7 +124,7 @@ export default async function BasketballResultsIndex() {
                       <li key={g.slug}>
                         <Link
                           href={`${BB_ROOT}/results/${g.slug}`}
-                          className="group card flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3 transition hover:border-maize"
+                          className="row-raised group flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3"
                         >
                           <span className="w-[72px] shrink-0 font-mono text-[12.5px] text-slate-400">
                             {g.game_date
@@ -144,9 +144,7 @@ export default async function BasketballResultsIndex() {
                           )}
                           <span
                             className={`w-[108px] shrink-0 text-right font-mono text-[13.5px] font-bold ${
-                              g.result === 'W' ? 'text-emerald-600'
-                              : g.result === 'L' ? 'text-red-600'
-                              : 'text-slate-500'
+                              g.result === 'W' ? 'win' : g.result === 'L' ? 'loss' : 'tie'
                             }`}
                           >
                             {score ?? '—'}
@@ -172,7 +170,7 @@ export default async function BasketballResultsIndex() {
                 <Link
                   key={o.slug}
                   href={`${BB_ROOT}/results/vs/${o.slug}`}
-                  className="chip border border-[var(--line)] bg-white text-navy transition hover:border-maize hover:bg-maize-50"
+                  className="chip border border-[var(--line)] bg-white text-navy hover:bg-maize-50"
                 >
                   {o.opponent}
                   <span className="ml-1 text-slate-400">{o.count}</span>
