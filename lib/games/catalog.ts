@@ -9,7 +9,7 @@
  * drawn marquee art, because there is no canvas to screenshot.
  */
 
-export type GameKind = 'arcade' | 'career' | 'daily' | 'idle';
+export type GameKind = 'arcade' | 'career' | 'daily' | 'idle' | 'story';
 
 export type Game = {
   slug: string;
@@ -39,9 +39,23 @@ export const KIND_LABEL: Record<GameKind, string> = {
   career: 'Career sim',
   daily: 'Daily',
   idle: 'Idle',
+  story: 'Story',
 };
 
 export const GAMES: Game[] = [
+  {
+    slug: 'friday-night-legacy',
+    smoothArt: true,
+    name: 'Friday Night Legacy',
+    kicker: 'A Westvale story',
+    tagline: 'One senior year.',
+    blurb:
+      'A choice-driven pixel-art story about Mason Reed\u2019s senior season at Westvale High. Five episodes, 193 scenes, and a cast that remembers what you said. Nothing resets.',
+    kind: 'story',
+    labels: ['Narrative', 'Football'],
+    savesCareer: true,
+    added: '2026-12-06',
+  },
   {
     slug: 'fourth-and-long',
     name: 'Fourth and Long',
