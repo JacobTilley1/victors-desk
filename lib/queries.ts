@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { createPublicClient } from '@/lib/supabase/public';
-import type { PostWithAuthor, ThreadWithMeta } from '@/lib/database.types';
+import type { PersonKind, PostWithAuthor, ThreadWithMeta } from '@/lib/database.types';
+import { PEOPLE_DIRECTORIES, yearsLabel } from '@/lib/people-shared';
 
 /*
  * Never `select('*')` on posts.
@@ -132,7 +133,7 @@ export async function getSiteStats() {
  * downstream should have to know that.
  */
 export type SearchHit = {
-  kind: 'season' | 'rivalry' | 'game' | 'coach' | 'player';
+  kind: 'season' | 'rivalry' | 'game' | 'coach' | 'player' | 'honoree';
   id: string;
   href: string;
   title: string;
@@ -174,7 +175,7 @@ export async function searchEverything(query: string) {
   const supabase = createPublicClient(30);
   const ts = { type: 'websearch' as const };
 
-  const [postRes, threadRes, entryRes, gameRes, coachRes, playerRes] = await Promise.all([
+  const [postRes, threadRes, entryRes, gameRes, coachRes, playerRes, peopleRes] = await Promise.all([
     supabase
       .from('posts')
       .select(CARD_SELECT)
@@ -219,6 +220,12 @@ export async function searchEverything(query: string) {
       .textSearch('fts', term, ts)
       .order('name')
       .limit(20),
+    supabase
+      .from('history_people')
+      .select('id, kind, slug, name, position, dek, first_year, last_year, metric, metric_label, summary_html, sport')
+      .textSearch('fts', term, ts)
+      .order('sort_order')
+      .limit(20),
   ]);
 
   type EntryRow = {
@@ -241,6 +248,12 @@ export async function searchEverything(query: string) {
     id: string; slug: string; name: string; league: string; position: string | null;
     pro_team: string | null; michigan_years: string | null; accolades: string | null;
     bio_html: string;
+  };
+
+  type PersonRow = {
+    id: string; kind: PersonKind; slug: string; name: string; position: string | null;
+    dek: string | null; first_year: number | null; last_year: number | null;
+    metric: number; metric_label: string | null; summary_html: string; sport: string;
   };
 
   const seasonLabel = (endYear: number) => `${endYear - 1}\u2013${String(endYear).slice(-2)}`;
@@ -302,6 +315,28 @@ export async function searchEverything(query: string) {
         .filter(Boolean).join(' \u00b7 '),
       teaser: c.era_title ?? strip(c.summary_html),
       tag: hoops ? 'Basketball' : 'Football',
+    });
+  }
+
+  /* All-Americans and starting quarterbacks. They are people, not events, so
+     they sort into the archive block beside the coaches rather than into Pro
+     Blue, which is specifically the professional ranks. */
+  for (const p of (peopleRes.data ?? []) as unknown as PersonRow[]) {
+    const dir = PEOPLE_DIRECTORIES[p.kind];
+    if (!dir) continue;
+    const years = yearsLabel(p.first_year, p.last_year);
+    archive.push({
+      kind: 'honoree',
+      id: p.id,
+      href: `${dir.root}/${p.slug}`,
+      title: p.name,
+      meta: [
+        years,
+        p.position,
+        p.metric > 0 ? `${p.metric} ${p.metric_label ?? dir.metricLabel}` : null,
+      ].filter(Boolean).join(' \u00b7 ') || null,
+      teaser: p.dek ?? strip(p.summary_html),
+      tag: dir.title,
     });
   }
 

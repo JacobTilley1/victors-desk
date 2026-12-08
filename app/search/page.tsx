@@ -5,13 +5,13 @@ import Avatar from '@/components/avatar';
 import EmptyState from '@/components/empty-state';
 import { relative } from '@/lib/utils';
 import {
-  Archive, FileText, MessageSquare, Search, SearchX, Trophy, UserRound,
+  Archive, Award, FileText, MessageSquare, Search, SearchX, Trophy, UserRound,
 } from 'lucide-react';
 
 export const metadata = {
   title: 'Search',
   description:
-    'Search everything on The Victors’ Desk — articles, forum threads, every season, every game, every coach and every Wolverine in the pros.',
+    'Search everything on The Victors’ Desk — articles, forum threads, every season, every game, every coach, every All-American, every starting quarterback and every Wolverine in the pros.',
   alternates: { canonical: '/search' },
   // Search result pages shouldn't be indexed — they're infinite and thin.
   robots: { index: false, follow: true },
@@ -35,6 +35,7 @@ export default async function SearchPage({
   const meetings = archive.filter((h) => h.kind === 'rivalry');
   const games = archive.filter((h) => h.kind === 'game');
   const coaches = archive.filter((h) => h.kind === 'coach');
+  const honorees = archive.filter((h) => h.kind === 'honoree');
 
   return (
     <>
@@ -67,7 +68,7 @@ export default async function SearchPage({
           <EmptyState
             icon={<Search />}
             title="What are you looking for?"
-            body="Searches everything: the full text of every article and forum thread, every season and game in the archive, every head coach, and every Wolverine in the NFL and NBA."
+            body="Searches everything: the full text of every article and forum thread, every season and game in the archive, every head coach, every All-American and starting quarterback, and every Wolverine in the NFL and NBA."
           />
         ) : total === 0 ? (
           <EmptyState
@@ -91,6 +92,7 @@ export default async function SearchPage({
             <HitGroup icon={<Trophy size={18} />} label="Rivalry meetings" hits={meetings} />
             <HitGroup icon={<Archive size={18} />} label="Games" hits={games} />
             <HitGroup icon={<UserRound size={18} />} label="Coaches" hits={coaches} />
+            <HitGroup icon={<Award size={18} />} label="Players in the archive" hits={honorees} />
             <HitGroup icon={<UserRound size={18} />} label="Pro Blue" hits={players} />
 
             {threads.length > 0 && (

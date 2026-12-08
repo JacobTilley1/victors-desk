@@ -7,6 +7,7 @@ import { GAMES } from '@/lib/games/catalog';
 import { getAllCoachPaths } from '@/lib/coaches';
 import { getAllResultPaths } from '@/lib/results';
 import { getHoopsCoachPaths, getHoopsResultPaths, getHoopsSeasons } from '@/lib/basketball';
+import { getAllPeoplePaths, PEOPLE_DIRECTORIES } from '@/lib/people';
 
 // Rebuild the sitemap at most once an hour.
 export const revalidate = 3600;
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [
     posts, categories, threads, authors, historyEntries, proPlayers, coaches, results,
-    hoopsSeasons, hoopsResults, hoopsCoaches,
+    hoopsSeasons, hoopsResults, hoopsCoaches, people,
   ] = await Promise.all([
     supabase
       .from('posts')
@@ -44,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getHoopsSeasons(),
     getHoopsResultPaths(),
     getHoopsCoachPaths(),
+    getAllPeoplePaths(),
   ]);
 
   const now = new Date();
@@ -60,6 +62,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/history/michigan-state`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/coaches`,        lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/results`,        lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/all-americans`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/quarterbacks`,   lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/basketball`,          lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/basketball/seasons`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/basketball/results`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
@@ -197,8 +201,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  /* The All-Americans and the starting quarterbacks. The roots live in
+     staticRoutes above; these are the per-person pages, and the URL comes from
+     PEOPLE_DIRECTORIES so a renamed directory cannot leave a stale path here. */
+  const peopleRoutes: MetadataRoute.Sitemap = people.map((p) => ({
+    url: `${SITE_URL}${PEOPLE_DIRECTORIES[p.kind].root}/${p.slug}`,
+    lastModified: new Date(p.updated_at ?? now),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
   return [
     ...staticRoutes,
+    ...peopleRoutes,
     ...historyRoutes,
     ...hoopsSeasonRoutes,
     ...hoopsGameRoutes,

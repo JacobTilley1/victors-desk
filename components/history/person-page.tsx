@@ -1,0 +1,206 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
+import { getPerson } from '@/lib/people';
+import { directoryOf, personHref, yearsLabel } from '@/lib/people-shared';
+import { SITE, SITE_URL } from '@/lib/constants';
+import type { PersonKind } from '@/lib/database.types';
+
+/**
+ * One person's page, shared by both directories.
+ *
+ * The header prints the name, the years, the one number the directory
+ * ranks by and the rest of the archive's "at a glance" rows; the body is
+ * the write-up with that table removed, so nothing is said twice. Where a
+ * directory has no write-up for someone the page says so plainly rather
+ * than showing an empty column.
+ */
+export default async function PersonPage({
+  kind, slug,
+}: { kind: PersonKind; slug: string }) {
+  const data = await getPerson(kind, slug);
+  if (!data) notFound();
+
+  const { person: p, earlier, later } = data;
+  const dir = directoryOf(kind);
+  const years = yearsLabel(p.first_year, p.last_year);
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: p.name,
+    description: p.dek ?? undefined,
+    affiliation: { '@type': 'SportsTeam', name: 'Michigan Wolverines football' },
+    url: `${SITE_URL}${personHref(kind, p.slug)}`,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE_URL },
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <section className="relative overflow-hidden bg-navy py-14 text-white">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_-20%,rgba(255,203,5,0.24),transparent_58%)]" />
+        <div className="field-grain absolute inset-0 opacity-70" />
+
+        <div className="container-page relative">
+          <nav aria-label="Breadcrumb" className="mb-6">
+            <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-slate-300">
+              <li>
+                <Link href="/history/football" className="transition hover:text-maize">Football</Link>
+              </li>
+              <li aria-hidden className="text-slate-500">/</li>
+              <li>
+                <Link href={dir.root} className="flex items-center gap-1 transition hover:text-maize">
+                  <ArrowLeft size={13} /> {dir.title}
+                </Link>
+              </li>
+            </ol>
+          </nav>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {years && <span className="chip bg-maize text-navy-700 font-mono">{years}</span>}
+            {p.position && <span className="chip bg-white/15">{p.position}</span>}
+            {p.is_highlight && (
+              <span className="chip bg-maize-400/20 text-maize">
+                <Star size={11} />
+                {kind === 'all-american' ? 'Unanimous selection' : 'Multi-year starter'}
+              </span>
+            )}
+          </div>
+
+          <h1 className="mt-3 max-w-3xl font-display text-[36px] font-bold leading-[1.06] tracking-tight sm:text-[46px]">
+            {p.name}
+          </h1>
+
+          {p.dek && (
+            <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-slate-300">{p.dek}</p>
+          )}
+
+          {p.metric > 0 && (
+            <div className="mt-8 border-t border-white/15 pt-6">
+              <p className="font-display text-[34px] font-bold leading-none text-maize">
+                {p.metric}
+              </p>
+              <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                {p.metric_label ?? dir.metricLabel}
+              </p>
+            </div>
+          )}
+        </div>
+        <div className="absolute bottom-0 h-1.5 w-full bg-maize" />
+      </section>
+
+      {/* The archive's own "at a glance" rows. */}
+      {p.facts.length > 0 && (
+        <section className="border-b border-[var(--line)] bg-maize-50/40">
+          <div className="container-page max-w-4xl py-7">
+            <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {p.facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-[10.5px] font-bold uppercase tracking-[0.13em] text-maize-700">
+                    {f.label}
+                  </dt>
+                  <dd className="mt-1 font-display text-[16px] font-bold leading-snug text-navy">
+                    {f.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      <section className="container-page max-w-3xl py-12">
+        {p.summary_html ? (
+          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: p.summary_html }} />
+        ) : (
+          <p className="text-[15px] text-slate-500">
+            A fuller account of {p.name} is on the way. The figures above come from
+            the archive&rsquo;s register.
+          </p>
+        )}
+
+        <p className="mt-8 text-[13px] text-slate-500">
+          Back to{' '}
+          <Link href={dir.root} className="font-bold text-navy-500 hover:underline">
+            every Michigan {dir.noun}
+          </Link>
+          .
+        </p>
+      </section>
+
+      {(earlier || later) && (
+        <section className="border-t border-[var(--line)] bg-slate-50/60">
+          <div className="container-page grid gap-3 py-10 sm:grid-cols-2">
+            {earlier ? (
+              <Link
+                href={personHref(kind, earlier.slug)}
+                className="card-raised group flex items-center gap-3 p-5"
+              >
+                <ArrowLeft size={16} className="shrink-0 text-slate-300 transition group-hover:text-navy" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                    Before him
+                  </p>
+                  <p className="font-display text-[15px] font-bold text-navy">
+                    {earlier.name}
+                    {earlier.first_year ? ` · ${earlier.first_year}` : ''}
+                  </p>
+                </div>
+              </Link>
+            ) : <div />}
+
+            {later && (
+              <Link
+                href={personHref(kind, later.slug)}
+                className="card-raised group flex items-center gap-3 p-5 text-right sm:justify-end"
+              >
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                    After him
+                  </p>
+                  <p className="font-display text-[15px] font-bold text-navy">
+                    {later.name}
+                    {later.first_year ? ` · ${later.first_year}` : ''}
+                  </p>
+                </div>
+                <ArrowRight size={16} className="shrink-0 text-slate-300 transition group-hover:text-navy" />
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+/** Shared metadata builder, so both routes describe a person the same way. */
+export async function personMetadata(kind: PersonKind, slug: string) {
+  const data = await getPerson(kind, slug);
+  if (!data) return { title: 'Not found' };
+
+  const { person: p } = data;
+  const dir = directoryOf(kind);
+  const years = yearsLabel(p.first_year, p.last_year);
+
+  /* Search-phrased: people type "willie heston michigan all american". */
+  const title = `${p.name} — Michigan ${kind === 'all-american' ? 'Football All-American' : 'Starting Quarterback'}`;
+  const description = [
+    p.dek,
+    years ? `Michigan ${years}.` : null,
+    p.metric > 0 ? `${p.metric} ${p.metric_label ?? dir.metricLabel}.` : null,
+  ].filter(Boolean).join(' ');
+
+  return {
+    title,
+    description,
+    alternates: { canonical: personHref(kind, p.slug) },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_URL}${personHref(kind, p.slug)}`,
+      type: 'profile' as const,
+    },
+  };
+}

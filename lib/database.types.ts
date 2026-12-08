@@ -256,3 +256,46 @@ export interface GameAttendance {
   created_at: string;
   updated_at: string;
 }
+
+/** A directory of people: All-Americans, starting quarterbacks (migration 021). */
+export type PersonKind = 'all-american' | 'quarterback';
+
+/** One row of a person's "at a glance" table, in the order it is printed. */
+export interface PersonFact {
+  label: string;
+  value: string;
+}
+
+export interface HistoryPerson {
+  id: string;
+  sport: HistorySport;
+  kind: PersonKind;
+  slug: string;
+  name: string;
+  position: string | null;
+  /** the italic line under the heading: "Center | 1898 | Consensus" */
+  dek: string | null;
+  era: string | null;
+  first_year: number | null;
+  last_year: number | null;
+  /** the figure the directory ranks by — first-team seasons, or starts */
+  metric: number;
+  metric_label: string | null;
+  facts: PersonFact[];
+  summary_html: string;
+  is_highlight: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+/** A year in a directory's season register — who started in 1974. */
+export interface HistoryPersonSeason {
+  id: string;
+  sport: HistorySport;
+  kind: PersonKind;
+  season: number;
+  team_record: string | null;
+  starters_html: string;
+  note: string | null;
+}
