@@ -338,6 +338,44 @@ body {
 }
 
 /* ----------------------------------------------------------------------
+   The ticket stub — "Games I've Attended" on a game page.
+
+   The perforation is a repeating radial gradient: half-circles bitten out of
+   the top and bottom of a thin strip, with a dashed line between them. Done
+   with pseudo-elements rather than an image so it sits on any width and
+   costs nothing to load.
+   ---------------------------------------------------------------------- */
+.ticket {
+  @apply rounded-2xl border border-navy/[0.09]
+         shadow-[0_1px_2px_rgba(0,17,34,0.05),0_2px_6px_-2px_rgba(0,17,34,0.10),0_22px_48px_-22px_rgba(0,17,34,0.45)];
+}
+
+.ticket-perf {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed rgba(0, 39, 77, 0.18);
+  background: #fff;
+}
+/*
+ * The two notches punched out of the sides at the tear line. They are the
+ * page background rather than white, so the bite reads as a hole through
+ * the ticket instead of a dot painted on it.
+ */
+.ticket-perf::before,
+.ticket-perf::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #F6F7F9;
+  box-shadow: inset 0 0 0 1px rgba(0, 39, 77, 0.09);
+}
+.ticket-perf::before { left: -11px; }
+.ticket-perf::after  { right: -11px; }
+
+/* ----------------------------------------------------------------------
    The archive band on the home page.
 
    A ruled sheet. The arcade further down owns the dark treatment, so this one

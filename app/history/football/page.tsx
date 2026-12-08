@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, BookOpen, ClipboardList, Swords, Trophy, Users } from 'lucide-react';
 import SectionCard, { type SectionMotif } from '@/components/history/section-card';
+import AttendedPromo from '@/components/attendance/attended-promo';
 
 export const revalidate = 60;
 
@@ -163,6 +164,8 @@ export default async function FootballHistoryHub() {
             No reference pages yet &mdash; run migration 006 to create them.
           </p>
         )}
+
+        <AttendedPromo sport="football" />
 
         <p className="mt-10 text-[13.5px] text-slate-500">
           Looking for basketball?{' '}

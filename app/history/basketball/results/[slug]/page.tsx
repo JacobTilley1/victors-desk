@@ -4,6 +4,9 @@ import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, Users } from 'lucide-react';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { BB_ROOT, getHoopsGame, hoopsMatchup, hoopsScore, seasonLabel } from '@/lib/basketball';
+import { getProfile } from '@/lib/auth';
+import AttendanceCard from '@/components/attendance/attendance-card';
+import { attendanceCount, getMyAttendance } from '@/lib/attendance';
 
 export const revalidate = 60;
 
@@ -47,6 +50,17 @@ export default async function BasketballGamePage({
   const { game: g, previous, next } = data;
   const score = hoopsScore(g);
   const label = seasonLabel(g.season);
+
+  const [profile, fans, mine] = await Promise.all([
+    getProfile(),
+    attendanceCount('basketball', g.slug),
+    getMyAttendance('basketball', g.slug),
+  ]);
+  const dateLabel = g.game_date
+    ? new Date(`${g.game_date}T12:00:00`).toLocaleDateString('en-US', {
+        month: 'long', day: 'numeric', year: 'numeric',
+      })
+    : null;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -175,6 +189,18 @@ export default async function BasketballGamePage({
           </Link>
         </p>
       </section>
+
+      <AttendanceCard
+        sport="basketball"
+        gameSlug={g.slug}
+        path={`${BB_ROOT}/results/${g.slug}`}
+        signedIn={!!profile}
+        entry={mine}
+        fans={fans}
+        matchup={`Michigan ${hoopsMatchup(g)}`}
+        dateLabel={dateLabel}
+        venue={g.venue}
+      />
 
       {(previous || next) && (
         <section className="border-t border-[var(--line)] bg-slate-50/60">

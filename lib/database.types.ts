@@ -239,3 +239,20 @@ export interface HistoryEntry {
   updated_at: string;
   sport: HistorySport;
 }
+
+/** A game a signed-in fan says they were at. Private to its owner. */
+export interface GameAttendance {
+  id: string;
+  user_id: string;
+  sport: HistorySport;
+  /** history_games.slug — see the note in migration 020 on why it is not a FK */
+  game_slug: string;
+  section: string | null;
+  row_label: string | null;
+  seat: string | null;
+  companions: string | null;
+  rating: number | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}

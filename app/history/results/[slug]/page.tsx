@@ -7,6 +7,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getGame, scoreLine, matchupLine } from '@/lib/results';
 import { getProfile, isAdmin } from '@/lib/auth';
+import AttendanceCard from '@/components/attendance/attendance-card';
+import { attendanceCount, getMyAttendance } from '@/lib/attendance';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Users } from 'lucide-react';
 
@@ -51,6 +53,18 @@ export default async function GamePage({
   const profile = await getProfile();
   const admin = isAdmin(profile);
   const score = scoreLine(g);
+
+  /* Games I've Attended. The tally is public; the entry is the reader's own
+     and comes back null for everyone else. */
+  const [fans, mine] = await Promise.all([
+    attendanceCount('football', g.slug),
+    getMyAttendance('football', g.slug),
+  ]);
+  const dateLabel = g.game_date
+    ? new Date(`${g.game_date}T12:00:00`).toLocaleDateString('en-US', {
+        month: 'long', day: 'numeric', year: 'numeric',
+      })
+    : null;
 
   /*
    * SportsEvent schema. These pages describe a specific game with a date, a
@@ -184,6 +198,18 @@ export default async function GamePage({
           </Link>
         </p>
       </section>
+
+      <AttendanceCard
+        sport="football"
+        gameSlug={g.slug}
+        path={`/history/results/${g.slug}`}
+        signedIn={!!profile}
+        entry={mine}
+        fans={fans}
+        matchup={`Michigan ${matchupLine(g)}`}
+        dateLabel={dateLabel}
+        venue={g.venue}
+      />
 
       {(previous || next) && (
         <section className="border-t border-[var(--line)] bg-slate-50/60">

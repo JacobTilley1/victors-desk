@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, CalendarDays, ClipboardList, Users } from 'lucide-react';
 import SectionCard from '@/components/history/section-card';
+import AttendedPromo from '@/components/attendance/attended-promo';
 import { SITE_URL } from '@/lib/constants';
 import { BB_ROOT, getHoopsCoaches, getHoopsGames, getHoopsSeasons, hoopsRecord, seasonLabel } from '@/lib/basketball';
 
@@ -119,6 +120,8 @@ export default async function BasketballHistoryHub() {
             </div>
           ))}
         </div>
+
+        <AttendedPromo sport="basketball" />
 
         <p className="mt-10 text-[13.5px] text-slate-500">
           Looking for football?{' '}
