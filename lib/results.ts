@@ -95,6 +95,27 @@ export async function getSeries(opponentSlug: string, sport: Sport = 'football')
   return { opponent: games[0].opponent, games, record: tally(games) };
 }
 
+/**
+ * season -> game slug for one opponent.
+ *
+ * Deliberately two columns and nothing else: this is called to decide where
+ * a link should point, not to render anything, and the full rows carry a
+ * write-up each.
+ */
+export async function gameSlugsBySeason(opponentSlug: string, sport: Sport = 'football') {
+  const supabase = createPublicClient(300);
+  const { data } = await supabase
+    .from('history_games')
+    .select('season, slug')
+    .eq('sport', sport)
+    .eq('opponent_slug', opponentSlug)
+    .limit(300);
+
+  const map = new Map<number, string>();
+  for (const r of (data ?? []) as { season: number; slug: string }[]) map.set(r.season, r.slug);
+  return map;
+}
+
 /** Distinct opponents, for the series index. */
 export async function getOpponents(sport: Sport = 'football') {
   const supabase = createPublicClient(600);

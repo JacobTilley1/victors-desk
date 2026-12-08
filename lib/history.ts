@@ -3,6 +3,7 @@ import type { HistoryEntry, HistoryPage } from '@/lib/database.types';
 import type { Sport } from '@/lib/results';
 
 export { isRivalryPage } from '@/lib/history-shared';
+import { RIVALRY_OPPONENT } from '@/lib/history-shared';
 
 /*
  * Explicit column list rather than `*`.
@@ -148,15 +149,34 @@ export async function getHistoryEntry(slug: string, year: number) {
   };
 }
 
-/** Every entry URL, for the sitemap. */
+/**
+ * Every entry URL, for the sitemap.
+ *
+ * Rivalry meetings are left out when the game log has the same game: those
+ * addresses permanently redirect there now, and listing a redirect in a
+ * sitemap asks a crawler to spend its budget learning that.
+ */
 export async function getAllHistoryEntryPaths() {
   const supabase = createPublicClient(900);
-  const { data } = await supabase
-    .from('history_entries')
-    .select('year, updated_at, page:history_pages!history_entries_page_id_fkey ( slug )')
-    .eq('sport', 'football')
-    .order('year', { ascending: false })
-    .limit(2000);
+  const [{ data }, { data: rivalryGames }] = await Promise.all([
+    supabase
+      .from('history_entries')
+      .select('year, updated_at, page:history_pages!history_entries_page_id_fkey ( slug )')
+      .eq('sport', 'football')
+      .order('year', { ascending: false })
+      .limit(2000),
+    supabase
+      .from('history_games')
+      .select('season, opponent_slug')
+      .eq('sport', 'football')
+      .in('opponent_slug', Object.values(RIVALRY_OPPONENT))
+      .limit(500),
+  ]);
+
+  const logged = new Set(
+    ((rivalryGames ?? []) as { season: number; opponent_slug: string }[])
+      .map((g) => `${g.opponent_slug}:${g.season}`),
+  );
 
   return ((data ?? []) as unknown as {
     year: number;
@@ -164,6 +184,10 @@ export async function getAllHistoryEntryPaths() {
     page: { slug: string } | null;
   }[])
     .filter((r) => r.page?.slug)
+    .filter((r) => {
+      const opponent = RIVALRY_OPPONENT[r.page!.slug];
+      return !opponent || !logged.has(`${opponent}:${r.year}`);
+    })
     .map((r) => ({ slug: r.page!.slug, year: r.year, updatedAt: r.updated_at }));
 }
 
@@ -195,7 +219,13 @@ export async function getArchiveLinks(seed: string, limit = 4) {
     year: number;
     title: string | null;
     page: { slug: string; title: string } | null;
-  }[]).filter((r) => r.page?.slug);
+  }[])
+    .filter((r) => r.page?.slug)
+    /* Rivalry meetings now live in the game log and these addresses redirect
+       there. The whole point of this rail is to hand crawlers a direct path
+       into the archive from the most-crawled page on the site, so a hop
+       would defeat it. Seasons only. */
+    .filter((r) => !RIVALRY_OPPONENT[r.page!.slug]);
 
   if (!rows.length) return [];
 

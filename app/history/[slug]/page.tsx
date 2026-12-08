@@ -5,6 +5,8 @@ export const revalidate = 60;
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getHistoryPage, byDecade, isRivalryPage, entryTeaser } from '@/lib/history';
+import { RIVALRY_OPPONENT } from '@/lib/history-shared';
+import { gameSlugsBySeason } from '@/lib/results';
 import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, CalendarDays } from 'lucide-react';
@@ -47,6 +49,15 @@ export default async function HistoryPageView({
   const admin = isAdmin(profile);
 
   const isRivalry = isRivalryPage(page);
+
+  /*
+   * On a rivalry page every meeting also has a game page, which is where the
+   * account lives. Link straight there rather than to a second copy of it.
+   * A year with no game logged yet still falls back to its own entry.
+   */
+  const gameSlugs = isRivalry && RIVALRY_OPPONENT[page.slug]
+    ? await gameSlugsBySeason(RIVALRY_OPPONENT[page.slug])
+    : new Map<number, string>();
   const decades = byDecade(entries);
   const hasFigures =
     page.all_time_wins !== null && page.all_time_losses !== null;
@@ -213,7 +224,13 @@ export default async function HistoryPageView({
 
                 <div className="space-y-3">
                   {rows.map((e) => (
-                    <EntryRow key={e.id} entry={e} isRivalry={isRivalry} slug={page.slug} />
+                    <EntryRow
+                      key={e.id}
+                      entry={e}
+                      isRivalry={isRivalry}
+                      slug={page.slug}
+                      gameSlug={gameSlugs.get(e.year)}
+                    />
                   ))}
                 </div>
               </div>
@@ -246,15 +263,19 @@ function Figure({ value, label, accent }: { value: number; label: string; accent
 }
 
 function EntryRow({
-  entry, isRivalry, slug,
-}: { entry: HistoryEntry; isRivalry: boolean; slug: string }) {
+  entry, isRivalry, slug, gameSlug,
+}: {
+  entry: HistoryEntry; isRivalry: boolean; slug: string;
+  /** set when this meeting has a page in the game log */
+  gameSlug?: string;
+}) {
   /* The same three states as the game logs, from globals.css. */
   const resultStyle =
     entry.result === 'W' ? 'score-win' : entry.result === 'L' ? 'score-loss' : 'score-tie';
 
   return (
     <Link
-      href={`/history/${slug}/${entry.year}`}
+      href={gameSlug ? `/history/results/${gameSlug}` : `/history/${slug}/${entry.year}`}
       id={`y${entry.year}`}
       className={`card-raised group block scroll-mt-[140px] overflow-hidden ${
         entry.is_highlight ? 'card-raised-featured' : ''

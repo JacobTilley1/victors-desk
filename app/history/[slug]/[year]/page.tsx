@@ -2,12 +2,35 @@ import Link from 'next/link';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getHistoryEntry, isRivalryPage, entryTeaser } from '@/lib/history';
+import { RIVALRY_OPPONENT } from '@/lib/history-shared';
+import { gameSlugsBySeason } from '@/lib/results';
 import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, MapPin, User } from 'lucide-react';
+
+/**
+ * Where a rivalry meeting actually lives.
+ *
+ * Every Michigan-Ohio State and Michigan-Michigan State game is a row in the
+ * game log as well as an entry on its rivalry page, and both were rendering
+ * the same account. Two URLs with one body is the near-duplicate pattern
+ * Google declines to index, and it was splitting whatever authority the page
+ * had earned between them.
+ *
+ * The game log is the canonical home, so these addresses redirect to it. A
+ * permanent redirect rather than a 404: some of them are already indexed,
+ * and this hands that over instead of throwing it away.
+ */
+async function gameHomeFor(pageSlug: string, year: number) {
+  const opponent = RIVALRY_OPPONENT[pageSlug];
+  if (!opponent) return null;
+  const slugs = await gameSlugsBySeason(opponent);
+  const slug = slugs.get(year);
+  return slug ? `/history/results/${slug}` : null;
+}
 
 export async function generateMetadata({
   params,
@@ -17,6 +40,18 @@ export async function generateMetadata({
 
   const { page, entry } = data;
   const rivalry = isRivalryPage(page);
+
+  /* The page redirects, so the only metadata that matters is the canonical. */
+  if (rivalry) {
+    const home = await gameHomeFor(page.slug, entry.year);
+    if (home) {
+      return {
+        title: `Michigan vs. ${page.kicker ?? page.title}, ${entry.year}`,
+        alternates: { canonical: home },
+        robots: { index: false, follow: true },
+      };
+    }
+  }
 
   // Titles are written the way people search: "Michigan vs Ohio State 2025".
   const base = rivalry
@@ -54,6 +89,13 @@ export default async function HistoryEntryPage({
   if (!data) notFound();
 
   const { page, entry, older, newer } = data;
+
+  /* A meeting that exists in the game log is served from there. */
+  if (isRivalryPage(page)) {
+    const home = await gameHomeFor(page.slug, entry.year);
+    if (home) permanentRedirect(home);
+  }
+
   const profile = await getProfile();
   const admin = isAdmin(profile);
   const rivalry = isRivalryPage(page);
