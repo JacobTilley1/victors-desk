@@ -2,12 +2,26 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { getPerson } from '@/lib/people';
-import { directoryOf, personHref, yearsLabel } from '@/lib/people-shared';
+import { directoryOf, metricDisplay, personHref, yearsLabel } from '@/lib/people-shared';
 import { SITE, SITE_URL } from '@/lib/constants';
 import type { PersonKind } from '@/lib/database.types';
 
+/** What a page is titled, per directory, phrased the way people search. */
+const TITLE_SUFFIX: Record<PersonKind, string> = {
+  'all-american': 'Football All-American',
+  quarterback: 'Starting Quarterback',
+  'running-back': 'Running Back',
+};
+
+/** What the star on a person's header means, per directory. */
+const HIGHLIGHT_LABEL: Record<PersonKind, string> = {
+  'all-american': 'Unanimous selection',
+  quarterback: 'Multi-year starter',
+  'running-back': 'Two thousand career yards',
+};
+
 /**
- * One person's page, shared by both directories.
+ * One person's page, shared by every directory.
  *
  * The header prints the name, the years, the one number the directory
  * ranks by and the rest of the archive's "at a glance" rows; the body is
@@ -24,6 +38,7 @@ export default async function PersonPage({
   const { person: p, earlier, later } = data;
   const dir = directoryOf(kind);
   const years = yearsLabel(p.first_year, p.last_year);
+  const metric = metricDisplay(p, kind);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -64,7 +79,7 @@ export default async function PersonPage({
             {p.is_highlight && (
               <span className="chip bg-maize-400/20 text-maize">
                 <Star size={11} />
-                {kind === 'all-american' ? 'Unanimous selection' : 'Multi-year starter'}
+                {HIGHLIGHT_LABEL[kind]}
               </span>
             )}
           </div>
@@ -77,10 +92,10 @@ export default async function PersonPage({
             <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-slate-300">{p.dek}</p>
           )}
 
-          {p.metric > 0 && (
+          {metric !== '—' && (
             <div className="mt-8 border-t border-white/15 pt-6">
               <p className="font-display text-[34px] font-bold leading-none text-maize">
-                {p.metric}
+                {metric}
               </p>
               <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {p.metric_label ?? dir.metricLabel}
@@ -185,11 +200,12 @@ export async function personMetadata(kind: PersonKind, slug: string) {
   const years = yearsLabel(p.first_year, p.last_year);
 
   /* Search-phrased: people type "willie heston michigan all american". */
-  const title = `${p.name} — Michigan ${kind === 'all-american' ? 'Football All-American' : 'Starting Quarterback'}`;
+  const metric = metricDisplay(p, kind);
+  const title = `${p.name} — Michigan ${TITLE_SUFFIX[kind]}`;
   const description = [
     p.dek,
     years ? `Michigan ${years}.` : null,
-    p.metric > 0 ? `${p.metric} ${p.metric_label ?? dir.metricLabel}.` : null,
+    metric !== '—' ? `${metric} ${p.metric_label ?? dir.metricLabel}.` : null,
   ].filter(Boolean).join(' ');
 
   return {

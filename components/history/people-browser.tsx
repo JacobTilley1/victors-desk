@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Search, Star, X } from 'lucide-react';
 import type { HistoryPerson, PersonKind } from '@/lib/database.types';
-import { directoryOf, personHref, yearsLabel } from '@/lib/people-shared';
+import { directoryOf, metricDisplay, personHref, yearsLabel } from '@/lib/people-shared';
 
 /**
  * A people directory: All-Americans, starting quarterbacks.
@@ -48,6 +48,17 @@ const FILTERS: Record<PersonKind, { id: string; label: string; test: (p: History
     { id: 'regular', label: 'Twenty or more starts', test: (p) => p.metric >= 20 },
     { id: 'documented', label: 'Documented starts', test: (p) => p.metric > 0 },
     { id: 'modern', label: 'Since 1969', test: (p) => (p.first_year ?? 0) >= 1969 },
+  ],
+  /*
+   * The running-back chips are yardage bands, which is how anyone actually
+   * reads this directory. "Thousand-yard career" is the line the source's
+   * own write-ups keep returning to.
+   */
+  'running-back': [
+    { id: 'two-thousand', label: 'Two thousand yards', test: (p) => p.metric >= 2000 },
+    { id: 'thousand', label: 'Thousand-yard career', test: (p) => p.metric >= 1000 },
+    { id: 'halfbacks', label: 'Halfbacks', test: (p) => (p.position ?? '').includes('HB') },
+    { id: 'fullbacks', label: 'Fullbacks', test: (p) => (p.position ?? '').includes('FB') },
   ],
 };
 
@@ -207,6 +218,7 @@ export default function PeopleBrowser({
 function PersonCard({ kind, person: p }: { kind: PersonKind; person: HistoryPerson }) {
   const dir = directoryOf(kind);
   const years = yearsLabel(p.first_year, p.last_year);
+  const metric = metricDisplay(p, kind);
 
   return (
     <Link
@@ -216,12 +228,16 @@ function PersonCard({ kind, person: p }: { kind: PersonKind; person: HistoryPers
       }`}
     >
       {/* The number this directory ranks by, given the weight it deserves. */}
-      <span className="flex h-[54px] w-[54px] shrink-0 flex-col items-center justify-center rounded-xl bg-navy">
-        <span className="font-display text-[20px] font-bold leading-none text-maize">
-          {p.metric || '—'}
+      <span className="flex h-[54px] w-[58px] shrink-0 flex-col items-center justify-center rounded-xl bg-navy px-1">
+        <span
+          className={`font-display font-bold leading-none text-maize ${
+            metric.length > 4 ? 'text-[15px]' : metric.length > 3 ? 'text-[17px]' : 'text-[20px]'
+          }`}
+        >
+          {metric}
         </span>
         <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-slate-400">
-          {kind === 'all-american' ? 'first team' : 'starts'}
+          {dir.metricShort}
         </span>
       </span>
 

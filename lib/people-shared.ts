@@ -1,4 +1,4 @@
-import type { PersonKind } from '@/lib/database.types';
+import type { HistoryPerson, PersonKind } from '@/lib/database.types';
 
 /**
  * The parts of the people directories with no database in them.
@@ -18,6 +18,14 @@ export const PEOPLE_DIRECTORIES: Record<PersonKind, {
   nounPlural: string;
   /** the label above the number each person is ranked by */
   metricLabel: string;
+  /** the short form on a card badge */
+  metricShort: string;
+  /**
+   * The fact whose stated value should be shown in place of the number,
+   * where a directory's source distinguishes "not established" from zero.
+   * Running-back totals do; selection counts and start counts don't.
+   */
+  metricFact?: string;
   /** what the search box searches */
   searchHint: string;
 }> = {
@@ -27,6 +35,7 @@ export const PEOPLE_DIRECTORIES: Record<PersonKind, {
     noun: 'All-American',
     nounPlural: 'All-Americans',
     metricLabel: 'first-team seasons',
+    metricShort: 'first team',
     searchHint: 'Search a name, a position, a year…',
   },
   quarterback: {
@@ -35,7 +44,18 @@ export const PEOPLE_DIRECTORIES: Record<PersonKind, {
     noun: 'quarterback',
     nounPlural: 'quarterbacks',
     metricLabel: 'documented starts',
+    metricShort: 'starts',
     searchHint: 'Search a name, a season, a coach…',
+  },
+  'running-back': {
+    root: '/history/running-backs',
+    title: 'Running backs',
+    noun: 'running back',
+    nounPlural: 'running backs',
+    metricLabel: 'career rushing yards',
+    metricShort: 'rush yds',
+    metricFact: 'Rushing yards',
+    searchHint: 'Search a name, a position, a year…',
   },
 };
 
@@ -49,4 +69,25 @@ export function yearsLabel(first: number | null, last: number | null) {
   if (first === null) return null;
   if (last === null || last === first) return String(first);
   return `${first}–${last}`;
+}
+
+/**
+ * The number on a person's badge, as the source states it.
+ *
+ * The running-back archive draws a distinction the `metric` column cannot
+ * carry on its own: nineteen men have no established career rushing total,
+ * four are confirmed at exactly zero, and one finished at −2. All five of
+ * those read 0 in the column. So where a directory names a `metricFact`,
+ * that fact's own wording wins, and only a genuinely unknown figure gets a
+ * dash. Guessing zero for "not established" would be the archive saying
+ * something the source refuses to.
+ */
+export function metricDisplay(person: HistoryPerson, kind: PersonKind): string {
+  const dir = PEOPLE_DIRECTORIES[kind];
+  if (dir.metricFact) {
+    const stated = person.facts.find((f) => f.label === dir.metricFact)?.value?.trim();
+    if (!stated || /^not established$/i.test(stated)) return '—';
+    return stated;
+  }
+  return person.metric > 0 ? String(person.metric) : '—';
 }

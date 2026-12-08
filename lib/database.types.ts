@@ -258,7 +258,7 @@ export interface GameAttendance {
 }
 
 /** A directory of people: All-Americans, starting quarterbacks (migration 021). */
-export type PersonKind = 'all-american' | 'quarterback';
+export type PersonKind = 'all-american' | 'quarterback' | 'running-back';
 
 /** One row of a person's "at a glance" table, in the order it is printed. */
 export interface PersonFact {
