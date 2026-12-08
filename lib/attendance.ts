@@ -1,6 +1,16 @@
 import { createClient } from '@/lib/supabase/server';
 import { createPublicClient } from '@/lib/supabase/public';
 import type { GameAttendance, HistorySport } from '@/lib/database.types';
+import type { GameLine } from '@/lib/attendance-shared';
+
+/*
+ * The pure helpers live in lib/attendance-shared.ts and are re-exported here
+ * so server code has one import. A 'use client' component must import them
+ * from the shared module directly — importing this file would drag the
+ * server Supabase client, and next/headers with it, into the browser bundle
+ * and fail the build.
+ */
+export { seatLine, attendanceSummary, type GameLine } from '@/lib/attendance-shared';
 
 /**
  * Games I've Attended.
@@ -92,24 +102,6 @@ export async function attendanceTotals() {
   };
 }
 
-/**
- * The handful of columns the collection page renders for each game.
- *
- * Emphatically NOT getGames(): that selects summary_html, and the football
- * log is ~240 games with a few thousand words each. Pulling the whole
- * archive across the wire to draw a list of scores is how this project ran
- * up a Supabase egress bill once already.
- */
-export type GameLine = {
-  slug: string; season: number; opponent: string;
-  site: 'home' | 'away' | 'neutral';
-  result: 'W' | 'L' | 'T' | null;
-  points_for: number | null; points_against: number | null;
-  overtime: string | null; venue: string | null;
-  game_date: string | null; headline: string | null;
-  stage: string | null; postseason: string | null;
-};
-
 export async function gameLines(sport: HistorySport, slugs: string[]) {
   const map = new Map<string, GameLine>();
   if (slugs.length === 0) return map;
@@ -125,53 +117,4 @@ export async function gameLines(sport: HistorySport, slugs: string[]) {
 
   for (const g of (data ?? []) as GameLine[]) map.set(g.slug, g);
   return map;
-}
-
-/* ------------------------------------------------------------- reckoning */
-
-/** "Section 22, Row 40, Seat 7" from whichever parts were filled in. */
-export function seatLine(a: Pick<GameAttendance, 'section' | 'row_label' | 'seat'>) {
-  const bits = [
-    a.section && `Section ${a.section}`,
-    a.row_label && `Row ${a.row_label}`,
-    a.seat && `Seat ${a.seat}`,
-  ].filter(Boolean);
-  return bits.length ? bits.join(', ') : null;
-}
-
-/**
- * What a fan's collection adds up to.
- *
- * The record is the part people actually want — "you are 14-3 in person" —
- * so it is computed from the games themselves rather than stored.
- */
-export function attendanceSummary(entries: GameAttendance[], games: Map<string, GameLine>) {
-  let wins = 0, losses = 0, ties = 0;
-  const venues = new Set<string>();
-  const seasons = new Set<number>();
-  let rated = 0, ratingTotal = 0;
-
-  for (const e of entries) {
-    const g = games.get(e.game_slug);
-    if (!g) continue;
-    if (g.result === 'W') wins += 1;
-    else if (g.result === 'L') losses += 1;
-    else if (g.result === 'T') ties += 1;
-    if (g.venue) venues.add(g.venue);
-    seasons.add(g.season);
-    if (e.rating) { rated += 1; ratingTotal += e.rating; }
-  }
-
-  const counted = wins + losses + ties;
-  return {
-    games: entries.length,
-    record: ties > 0 ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`,
-    wins,
-    losses,
-    venues: venues.size,
-    seasons: seasons.size,
-    /* A win rate is only honest over the games we could match to the log. */
-    winPct: counted ? Math.round((wins / counted) * 100) : null,
-    averageRating: rated ? (ratingTotal / rated).toFixed(1) : null,
-  };
 }

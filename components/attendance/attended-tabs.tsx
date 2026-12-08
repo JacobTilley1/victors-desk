@@ -4,7 +4,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MapPin, NotebookPen, Star, Ticket, Users } from 'lucide-react';
 import type { GameAttendance } from '@/lib/database.types';
-import { seatLine, type GameLine } from '@/lib/attendance';
+/* The shared module, not lib/attendance: that one reaches a server
+   client, which a client component cannot import. */
+import { seatLine, type GameLine } from '@/lib/attendance-shared';
 
 /**
  * The collection, football and basketball.
