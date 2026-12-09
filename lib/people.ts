@@ -77,11 +77,33 @@ export async function getPerson(
       .limit(1),
   ]);
 
+  /*
+   * The same man's entry in the archive's other directories.
+   *
+   * Willie Heston is an All-American and a running back; Blake Corum is both;
+   * Bob Timberlake is an All-American and a quarterback. Each of those is two
+   * pages about one person, and without this they do not know about each
+   * other — which left Heston's running-back page with nothing at all to link
+   * to, because a page cannot link its own subject's name in its own prose.
+   *
+   * Matched on the name, which is what the directories themselves are keyed
+   * by; the slug differs between them often enough that matching on it would
+   * miss.
+   */
+  const { data: siblings } = await supabase
+    .from('history_people')
+    .select('kind, slug, name')
+    .eq('sport', sport)
+    .eq('name', person.name)
+    .neq('kind', kind)
+    .limit(5);
+
   type Neighbour = { slug: string; name: string; first_year: number | null };
   return {
     person,
     earlier: (before ?? [])[0] as Neighbour | undefined,
     later: (after ?? [])[0] as Neighbour | undefined,
+    alsoIn: (siblings ?? []) as { kind: PersonKind; slug: string; name: string }[],
   };
 }
 

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Trophy } from 'lucide-react';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { recordLabel, winPct } from '@/lib/coaches';
 import { BB_ROOT, getHoopsCoach, hoopsTenure } from '@/lib/basketball';
+import { linkify, windowYear } from '@/lib/crosslink';
 
 export const revalidate = 60;
 
@@ -46,6 +47,14 @@ export default async function BasketballCoachPage({
   if (!data) notFound();
 
   const { coach: c, earlier, later } = data;
+
+  /* Cross-links, basketball dictionary — see lib/crosslink.ts. */
+  const body = await linkify(c.summary_html, {
+    sport: 'basketball',
+    year: windowYear(c.tenure_from, c.tenure_to),
+    selfHref: `/history/basketball/coaches/${c.slug}`,
+    selfName: c.name,
+  });
   const tenure = hoopsTenure(c.tenure_from, c.tenure_to, c.is_current);
   const rec = recordLabel(c);
   const pct = winPct(c);
@@ -132,7 +141,7 @@ export default async function BasketballCoachPage({
 
       <section className="container-page max-w-3xl py-12">
         {c.summary_html ? (
-          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: c.summary_html }} />
+          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: body }} />
         ) : (
           <p className="text-[15px] text-slate-500">A fuller account of this tenure is on the way.</p>
         )}

@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import { getHistoryEntry, isRivalryPage, entryTeaser } from '@/lib/history';
 import { RIVALRY_OPPONENT } from '@/lib/history-shared';
 import { gameSlugsBySeason } from '@/lib/results';
+import { linkify } from '@/lib/crosslink';
 import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, MapPin, User } from 'lucide-react';
@@ -95,6 +96,16 @@ export default async function HistoryEntryPage({
     const home = await gameHomeFor(page.slug, entry.year);
     if (home) permanentRedirect(home);
   }
+
+  /*
+   * Cross-links, applied at render time. The stored write-up is never
+   * touched; see lib/crosslink.ts for why, and for the window this runs in.
+   */
+  const body = await linkify(entry.summary_html, {
+    year: entry.year,
+    selfYear: page.slug === 'seasons' ? entry.year : undefined,
+    selfHref: `/history/${page.slug}/${entry.year}`,
+  });
 
   const profile = await getProfile();
   const admin = isAdmin(profile);
@@ -239,7 +250,7 @@ export default async function HistoryEntryPage({
       {/* ---------- body ---------- */}
       <div className="container-page max-w-3xl py-12">
         {entry.summary_html ? (
-          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: entry.summary_html }} />
+          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: body }} />
         ) : (
           <p className="text-[15px] text-slate-400">No write-up for this one yet.</p>
         )}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { linkify } from '@/lib/crosslink';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, Users } from 'lucide-react';
@@ -48,6 +49,13 @@ export default async function BasketballGamePage({
   if (!data) notFound();
 
   const { game: g, previous, next } = data;
+
+  /* Cross-links, basketball dictionary — see lib/crosslink.ts. */
+  const body = await linkify(g.summary_html, {
+    sport: 'basketball',
+    year: g.season,
+    selfHref: `/history/basketball/results/${g.slug}`,
+  });
   const score = hoopsScore(g);
   const label = seasonLabel(g.season);
 
@@ -174,7 +182,7 @@ export default async function BasketballGamePage({
         )}
 
         {g.summary_html ? (
-          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: g.summary_html }} />
+          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: body }} />
         ) : (
           <p className="text-[15px] text-slate-500">A full account of this game is on the way.</p>
         )}

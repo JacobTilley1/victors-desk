@@ -197,6 +197,20 @@ body {
 }
 .prose-mich p { @apply my-4; }
 .prose-mich a { @apply font-medium text-navy-500 underline decoration-maize decoration-2 underline-offset-2; }
+/*
+ * Archive cross-links, added at render time by lib/crosslink.ts.
+ *
+ * Quieter than an editorial link on purpose. A season write-up can carry a
+ * dozen of these in one paragraph, and at the full maize-underline weight the
+ * page turns into stripes; at this weight the prose still reads as prose and
+ * the links announce themselves on hover.
+ */
+.prose-mich a.xlink {
+  @apply font-normal text-navy-600 decoration-maize-400/70 decoration-1 underline-offset-[3px];
+}
+.prose-mich a.xlink:hover {
+  @apply text-navy decoration-maize decoration-2;
+}
 .prose-mich ul { @apply my-4 list-disc space-y-1.5 pl-6; }
 .prose-mich ol { @apply my-4 list-decimal space-y-1.5 pl-6; }
 .prose-mich blockquote {

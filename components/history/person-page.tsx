@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { getPerson } from '@/lib/people';
 import { directoryOf, metricDisplay, personHref, yearsLabel } from '@/lib/people-shared';
+import { linkify, seasonYears, windowYear } from '@/lib/crosslink';
 import { SITE, SITE_URL } from '@/lib/constants';
 import type { PersonKind } from '@/lib/database.types';
 
@@ -35,10 +36,35 @@ export default async function PersonPage({
   const data = await getPerson(kind, slug);
   if (!data) notFound();
 
-  const { person: p, earlier, later } = data;
+  const { person: p, earlier, later, alsoIn } = data;
   const dir = directoryOf(kind);
   const years = yearsLabel(p.first_year, p.last_year);
   const metric = metricDisplay(p, kind);
+
+  /*
+   * Cross-links, keyed on his last Michigan year so the era rules resolve
+   * names to his contemporaries rather than to a later man of the same name.
+   */
+  const body = await linkify(p.summary_html, {
+    year: windowYear(p.first_year, p.last_year),
+    selfHref: personHref(kind, p.slug),
+    selfName: p.name,
+  });
+
+  /*
+   * Every season between his first and last listed year that has a page.
+   * Capped at twelve: a four-year career is four links, and a span like
+   * 1901-1904 is four more, but a mis-entered year pair must not print a
+   * hundred.
+   */
+  const available = await seasonYears();
+  const seasonLinks: number[] = [];
+  if (p.first_year !== null) {
+    const last = p.last_year ?? p.first_year;
+    for (let y = p.first_year; y <= last && seasonLinks.length < 12; y += 1) {
+      if (available.has(y)) seasonLinks.push(y);
+    }
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -126,9 +152,61 @@ export default async function PersonPage({
         </section>
       )}
 
+      {/*
+        The same man elsewhere in the archive, and his Michigan seasons.
+
+        Both are links a page cannot make for itself from its prose: a page
+        does not link its own subject's name, so Willie Heston's running-back
+        page had no way to reach his All-America page without this.
+
+        Derived from the years already stored on the row, not from the prose,
+        which is what makes it reliable: a page whose write-up names nobody —
+        and sixteen of the running backs name nobody — would otherwise be a
+        dead end with no way back into the archive. Only years that actually
+        have a season page are shown, so none of these can 404.
+      */}
+      {(seasonLinks.length > 0 || alsoIn.length > 0) && (
+        <section className="border-b border-[var(--line)]">
+          <div className="container-page max-w-4xl space-y-3 py-5">
+            {alsoIn.length > 0 && (
+              <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
+                <span className="text-[10.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
+                  Also in this archive
+                </span>
+                {alsoIn.map((o) => (
+                  <Link
+                    key={`${o.kind}-${o.slug}`}
+                    href={personHref(o.kind, o.slug)}
+                    className="text-[13.5px] font-semibold text-navy-500 underline decoration-maize decoration-1 underline-offset-2 transition hover:text-navy hover:decoration-2"
+                  >
+                    {directoryOf(o.kind).title}
+                  </Link>
+                ))}
+              </p>
+            )}
+            {seasonLinks.length > 0 && (
+            <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
+                Michigan seasons
+              </span>
+              {seasonLinks.map((y) => (
+                <Link
+                  key={y}
+                  href={`/history/seasons/${y}`}
+                  className="font-mono text-[13.5px] font-semibold text-navy-500 underline decoration-maize decoration-1 underline-offset-2 transition hover:text-navy hover:decoration-2"
+                >
+                  {y}
+                </Link>
+              ))}
+            </p>
+            )}
+          </div>
+        </section>
+      )}
+
       <section className="container-page max-w-3xl py-12">
         {p.summary_html ? (
-          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: p.summary_html }} />
+          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: body }} />
         ) : (
           <p className="text-[15px] text-slate-500">
             A fuller account of {p.name} is on the way. The figures above come from

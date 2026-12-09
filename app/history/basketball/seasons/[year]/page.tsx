@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { linkify } from '@/lib/crosslink';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -50,6 +51,14 @@ export default async function BasketballSeasonPage({
   const { entry: e, games, older, newer } = data;
   const label = seasonLabel(e.year);
   const { counted, exhibitions } = splitExhibitions(games);
+
+  /* Cross-links, basketball dictionary — see lib/crosslink.ts. */
+  const body = await linkify(e.summary_html, {
+    sport: 'basketball',
+    year: e.year,
+    selfYear: e.year,
+    selfHref: `/history/basketball/seasons/${e.year}`,
+  });
   const splits = siteSplits(games);
 
   const jsonLd = {
@@ -110,7 +119,7 @@ export default async function BasketballSeasonPage({
 
       <section className="container-page max-w-3xl py-12">
         {e.summary_html ? (
-          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: e.summary_html }} />
+          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: body }} />
         ) : (
           <p className="text-[15px] text-slate-500">A write-up of this season is on the way.</p>
         )}

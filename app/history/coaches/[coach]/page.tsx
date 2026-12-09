@@ -6,6 +6,7 @@ export const revalidate = 60;
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getCoach, tenureLabel, recordLabel, winPct } from '@/lib/coaches';
+import { linkify, windowYear } from '@/lib/crosslink';
 import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Trophy } from 'lucide-react';
@@ -49,6 +50,18 @@ export default async function CoachPage({
   if (!data) notFound();
 
   const { coach: c, earlier, later } = data;
+
+  /*
+   * Cross-links. The era year is the end of his tenure, which is when his
+   * write-up is mostly set, and is what tells the two Jim Harbaughs apart:
+   * on a coach page dated 2023 the coaching span wins, on a 1986 quarterback
+   * page the playing span does.
+   */
+  const body = await linkify(c.summary_html, {
+    year: windowYear(c.tenure_from, c.tenure_to),
+    selfHref: `/history/coaches/${c.slug}`,
+    selfName: c.name,
+  });
   const profile = await getProfile();
   const admin = isAdmin(profile);
   const record = recordLabel(c);
@@ -161,7 +174,7 @@ export default async function CoachPage({
 
       <section className="container-page max-w-3xl py-12">
         {c.summary_html ? (
-          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: c.summary_html }} />
+          <div className="prose-mich" dangerouslySetInnerHTML={{ __html: body }} />
         ) : (
           <p className="text-[15px] text-slate-500">
             A fuller account of {c.name}&rsquo;s tenure is on the way.
