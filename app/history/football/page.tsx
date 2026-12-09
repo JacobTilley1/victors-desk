@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
-  ArrowLeft, Award, BookOpen, ClipboardList, Footprints, Hand, Swords, Trophy, Users,
+  ArrowLeft, Award, Blocks, BookOpen, ClipboardList, Footprints, Hand, Shield, Swords, Trophy, Users,
 } from 'lucide-react';
 import SectionCard, { type SectionMotif } from '@/components/history/section-card';
 import AttendedPromo from '@/components/attendance/attended-promo';
@@ -16,7 +16,7 @@ import { SITE, SITE_URL } from '@/lib/constants';
 
 const TITLE = 'Michigan Football History';
 const DESCRIPTION =
-  'A reference archive of Michigan football — every season, the full history of The Game against Ohio State and the Paul Bunyan Trophy, a game-by-game log, every head coach, every All-American, every starting quarterback and every running back.';
+  'A reference archive of Michigan football — every season, the full history of The Game against Ohio State and the Paul Bunyan Trophy, a game-by-game log, every head coach, and every All-American, quarterback, running back, defensive back and offensive lineman on record.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
 const ORDER = [
   'results', 'seasons', 'coaches',
   'all-americans', 'quarterbacks', 'running-backs',
+  'defensive-backs', 'offensive-linemen',
   'the-game', 'michigan-state',
 ];
 
@@ -52,12 +53,15 @@ const ART: Record<string, { icon: React.ReactNode; motif: SectionMotif; unit: st
   'all-americans':  { icon: <Award size={24} />,          motif: 'hashmarks', unit: 'honorees' },
   quarterbacks:     { icon: <Hand size={24} />,           motif: 'yardlines', unit: 'starters' },
   'running-backs':  { icon: <Footprints size={24} />,     motif: 'ledger',    unit: 'ball carriers' },
+  'defensive-backs':   { icon: <Shield size={24} />,      motif: 'hashmarks', unit: 'defensive backs' },
+  'offensive-linemen': { icon: <Blocks size={24} />,      motif: 'sideline',  unit: 'linemen' },
   'the-game':       { icon: <Swords size={24} />,        motif: 'hashmarks', unit: 'meetings' },
   'michigan-state': { icon: <Trophy size={24} />,        motif: 'sideline',  unit: 'meetings' },
 };
 
 export default async function FootballHistoryHub() {
-  const [allPages, games, coaches, counts, allAmericans, quarterbacks, runningBacks] = await Promise.all([
+  const [allPages, games, coaches, counts, allAmericans, quarterbacks, runningBacks,
+    defensiveBacks, offensiveLinemen] = await Promise.all([
     getHistoryPages('football'),
     getGames(),
     getCoaches(),
@@ -65,6 +69,8 @@ export default async function FootballHistoryHub() {
     getPeople('all-american'),
     getPeople('quarterback'),
     getPeople('running-back'),
+    getPeople('defensive-back'),
+    getPeople('offensive-lineman'),
   ]);
 
   const rank = (slug: string) => {
@@ -82,6 +88,8 @@ export default async function FootballHistoryHub() {
     : slug === 'all-americans' ? allAmericans.length
     : slug === 'quarterbacks' ? quarterbacks.length
     : slug === 'running-backs' ? runningBacks.length
+    : slug === 'defensive-backs' ? defensiveBacks.length
+    : slug === 'offensive-linemen' ? offensiveLinemen.length
     : counts.get(slug) ?? 0;
 
   const logged = tally(games);
@@ -133,8 +141,8 @@ export default async function FootballHistoryHub() {
           </h1>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-slate-300">
             Every season, both rivalries that matter most, a game-by-game log, every head
-            coach the program has had, every All-American it has produced, and every
-            quarterback and running back on record.
+            coach the program has had, every All-American it has produced, and the
+            quarterbacks, running backs, defensive backs and linemen on record.
           </p>
 
           {(games.length > 0 || coaches.length > 0) && (

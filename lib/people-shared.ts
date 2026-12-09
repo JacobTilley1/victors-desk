@@ -57,6 +57,28 @@ export const PEOPLE_DIRECTORIES: Record<PersonKind, {
     metricFact: 'Rushing yards',
     searchHint: 'Search a name, a position, a year…',
   },
+  'defensive-back': {
+    root: '/history/defensive-backs',
+    title: 'Defensive backs',
+    noun: 'defensive back',
+    nounPlural: 'defensive backs',
+    metricLabel: 'career interceptions',
+    metricShort: 'int',
+    /* Only 66 of the 140 have an established interception total, and this
+       archive is explicit that a dash is not a zero. */
+    metricFact: 'Interceptions',
+    searchHint: 'Search a name, a position, a year…',
+  },
+  'offensive-lineman': {
+    root: '/history/offensive-linemen',
+    title: 'Offensive linemen',
+    noun: 'offensive lineman',
+    nounPlural: 'offensive linemen',
+    metricLabel: 'documented starts',
+    metricShort: 'starts',
+    metricFact: 'Documented OL starts',
+    searchHint: 'Search a name, a position, a year…',
+  },
 };
 
 export const directoryOf = (kind: PersonKind) => PEOPLE_DIRECTORIES[kind];

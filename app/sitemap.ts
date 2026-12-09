@@ -65,6 +65,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/history/all-americans`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/quarterbacks`,   lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/running-backs`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/defensive-backs`,   lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/history/offensive-linemen`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/basketball`,          lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/basketball/seasons`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/history/basketball/results`,  lastModified: now, changeFrequency: 'weekly', priority: 0.8 },

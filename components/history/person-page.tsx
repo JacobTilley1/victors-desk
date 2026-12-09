@@ -12,6 +12,8 @@ const TITLE_SUFFIX: Record<PersonKind, string> = {
   'all-american': 'Football All-American',
   quarterback: 'Starting Quarterback',
   'running-back': 'Running Back',
+  'defensive-back': 'Defensive Back',
+  'offensive-lineman': 'Offensive Lineman',
 };
 
 /** What the star on a person's header means, per directory. */
@@ -19,6 +21,8 @@ const HIGHLIGHT_LABEL: Record<PersonKind, string> = {
   'all-american': 'Unanimous selection',
   quarterback: 'Multi-year starter',
   'running-back': 'Two thousand career yards',
+  'defensive-back': 'Ten career interceptions',
+  'offensive-lineman': 'Forty documented starts',
 };
 
 /**

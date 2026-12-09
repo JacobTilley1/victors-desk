@@ -60,6 +60,21 @@ const FILTERS: Record<PersonKind, { id: string; label: string; test: (p: History
     { id: 'halfbacks', label: 'Halfbacks', test: (p) => (p.position ?? '').includes('HB') },
     { id: 'fullbacks', label: 'Fullbacks', test: (p) => (p.position ?? '').includes('FB') },
   ],
+  /* Interceptions first, then the two jobs in the secondary. The position
+     field here is a slash list ("CB/PR", "HB/DB"), so a substring test is
+     what matches a man who played more than one. */
+  'defensive-back': [
+    { id: 'ten', label: 'Ten interceptions', test: (p) => p.metric >= 10 },
+    { id: 'picks', label: 'Picked off a pass', test: (p) => p.metric >= 1 },
+    { id: 'corners', label: 'Cornerbacks', test: (p) => /\bCB\b/.test(p.position ?? '') },
+    { id: 'safeties', label: 'Safeties', test: (p) => /\bS\b|Safety/.test(p.position ?? '') },
+  ],
+  'offensive-lineman': [
+    { id: 'forty', label: 'Forty documented starts', test: (p) => p.metric >= 40 },
+    { id: 'twenty', label: 'Twenty or more', test: (p) => p.metric >= 20 },
+    { id: 'centers', label: 'Centers', test: (p) => /\bC\b/.test(p.position ?? '') },
+    { id: 'tackles', label: 'Tackles', test: (p) => /\bT\b|Tackle/.test(p.position ?? '') },
+  ],
 };
 
 export default function PeopleBrowser({

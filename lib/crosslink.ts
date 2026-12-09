@@ -3,6 +3,7 @@ import {
   crosslink, linkSeasonYears, type CrosslinkOptions, type LinkTarget,
 } from '@/lib/crosslink-shared';
 import type { PersonKind } from '@/lib/database.types';
+import { PEOPLE_DIRECTORIES } from '@/lib/people-shared';
 
 export { crosslink, linkSeasonYears } from '@/lib/crosslink-shared';
 export type { LinkTarget, LinkKind } from '@/lib/crosslink-shared';
@@ -72,16 +73,22 @@ export const windowYear = (
 
 /*
  * When a man is in more than one directory — Blake Corum is an All-American
- * and a running back; Bob Timberlake is an All-American and a quarterback —
- * one page has to win. The honour page wins, because that is the page about
- * why he is remembered; the position directories are registers.
+ * and a running back; Tom Harmon is an All-American, a running back AND a
+ * defensive back — one page has to win the name.
+ *
+ * Order matters and is deliberate. The honour page wins first, because that
+ * is the page about why he is remembered; the position registers follow in
+ * the order they joined the archive, so a directory added later never steals
+ * a name from a page that already existed. The "also in this archive" rail on
+ * each page carries the rest.
  */
-const KIND_PRIORITY: PersonKind[] = ['all-american', 'quarterback', 'running-back'];
-const PERSON_ROOT: Record<PersonKind, string> = {
-  'all-american': '/history/all-americans',
-  quarterback: '/history/quarterbacks',
-  'running-back': '/history/running-backs',
-};
+const KIND_PRIORITY: PersonKind[] = [
+  'all-american', 'quarterback', 'running-back',
+  'defensive-back', 'offensive-lineman',
+];
+/* One source of truth for where a directory lives — see people-shared.ts.
+   A second copy here went stale the moment a fourth directory arrived. */
+const personRoot = (kind: PersonKind) => PEOPLE_DIRECTORIES[kind].root;
 
 /*
  * The two sports keep separate dictionaries and separate URL roots.
@@ -187,7 +194,7 @@ async function buildCache(sport: LinkSport): Promise<Cache> {
     const v = best.get(name)!;
     targets.push({
       phrase: name,
-      href: `${PERSON_ROOT[v.kind]}/${v.slug}`,
+      href: `${personRoot(v.kind)}/${v.slug}`,
       kind: 'player',
       firstYear: v.first !== null && Number.isFinite(v.first) ? v.first : null,
       lastYear: v.last !== null && Number.isFinite(v.last) ? v.last : null,
