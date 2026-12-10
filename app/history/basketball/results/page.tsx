@@ -54,7 +54,7 @@ export default async function BasketballResultsIndex() {
               <li><Link href="/history" className="transition hover:text-maize">History</Link></li>
               <li aria-hidden className="text-slate-500">/</li>
               <li>
-                <Link href={BB_ROOT} className="flex items-center gap-1 transition hover:text-maize">
+                <Link prefetch={false} href={BB_ROOT} className="flex items-center gap-1 transition hover:text-maize">
                   <ArrowLeft size={13} /> Basketball
                 </Link>
               </li>
@@ -110,7 +110,7 @@ export default async function BasketballResultsIndex() {
               <div key={season} className="mb-12">
                 <div className="mb-4 flex flex-wrap items-center gap-3">
                   <h2 className="font-display text-[22px] font-bold text-navy">
-                    <Link href={`${BB_ROOT}/seasons/${season}`} className="hover:underline">
+                    <Link prefetch={false} href={`${BB_ROOT}/seasons/${season}`} className="hover:underline">
                       {seasonLabel(season)}
                     </Link>
                   </h2>
@@ -122,7 +122,7 @@ export default async function BasketballResultsIndex() {
                     const score = hoopsScore(g);
                     return (
                       <li key={g.slug}>
-                        <Link
+                        <Link prefetch={false}
                           href={`${BB_ROOT}/results/${g.slug}`}
                           className="row-raised group flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3"
                         >
@@ -167,7 +167,7 @@ export default async function BasketballResultsIndex() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {opponents.map((o) => (
-                <Link
+                <Link prefetch={false}
                   key={o.slug}
                   href={`${BB_ROOT}/results/vs/${o.slug}`}
                   className="chip border border-[var(--line)] bg-white text-navy hover:bg-maize-50"

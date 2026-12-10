@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -7,9 +8,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getGame, scoreLine, matchupLine } from '@/lib/results';
 import { linkify } from '@/lib/crosslink';
-import { getProfile, isAdmin } from '@/lib/auth';
-import AttendanceCard from '@/components/attendance/attendance-card';
-import { attendanceCount, getMyAttendance } from '@/lib/attendance';
+import AttendanceCardLive from '@/components/attendance/attendance-card-live';
+import { attendanceCount } from '@/lib/attendance';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Users } from 'lucide-react';
 
@@ -44,6 +44,11 @@ export async function generateMetadata({
   };
 }
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function GamePage({
   params,
 }: { params: { slug: string } }) {
@@ -57,16 +62,13 @@ export default async function GamePage({
     year: g.season,
     selfHref: `/history/results/${g.slug}`,
   });
-  const profile = await getProfile();
-  const admin = isAdmin(profile);
   const score = scoreLine(g);
 
   /* Games I've Attended. The tally is public; the entry is the reader's own
      and comes back null for everyone else. */
-  const [fans, mine] = await Promise.all([
-    attendanceCount('football', g.slug),
-    getMyAttendance('football', g.slug),
-  ]);
+  /* Only the public tally. The viewer's own entry is fetched by
+     AttendanceCardLive, so this page stays cacheable. */
+  const fans = await attendanceCount('football', g.slug);
   const dateLabel = g.game_date
     ? new Date(`${g.game_date}T12:00:00`).toLocaleDateString('en-US', {
         month: 'long', day: 'numeric', year: 'numeric',
@@ -176,11 +178,10 @@ export default async function GamePage({
               <Fact label="Attendance" value={g.attendance.toLocaleString()} icon />
             )}
 
-            {admin && (
+            <AdminOnly>
               <Link href="/history/results/manage" className="btn-primary btn-sm ml-auto">
                 <PenLine size={14} /> Edit
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
         </div>
         <div className="absolute bottom-0 h-1.5 w-full bg-maize" />
@@ -206,12 +207,10 @@ export default async function GamePage({
         </p>
       </section>
 
-      <AttendanceCard
+      <AttendanceCardLive
         sport="football"
         gameSlug={g.slug}
         path={`/history/results/${g.slug}`}
-        signedIn={!!profile}
-        entry={mine}
         fans={fans}
         matchup={`Michigan ${matchupLine(g)}`}
         dateLabel={dateLabel}

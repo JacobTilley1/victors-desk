@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -8,7 +9,6 @@ import { getHistoryEntry, isRivalryPage, entryTeaser } from '@/lib/history';
 import { RIVALRY_OPPONENT } from '@/lib/history-shared';
 import { gameSlugsBySeason } from '@/lib/results';
 import { linkify } from '@/lib/crosslink';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, MapPin, User } from 'lucide-react';
 
@@ -80,6 +80,11 @@ export async function generateMetadata({
   };
 }
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function HistoryEntryPage({
   params,
 }: { params: { slug: string; year: string } }) {
@@ -107,8 +112,6 @@ export default async function HistoryEntryPage({
     selfHref: `/history/${page.slug}/${entry.year}`,
   });
 
-  const profile = await getProfile();
-  const admin = isAdmin(profile);
   const rivalry = isRivalryPage(page);
 
   const won = entry.result === 'W';
@@ -237,11 +240,10 @@ export default async function HistoryEntryPage({
               </p>
             )}
 
-            {admin && (
+            <AdminOnly>
               <Link href={`/history/${page.slug}/edit`} className="btn-primary btn-sm ml-auto">
                 <PenLine size={13} /> Edit
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
         </div>
         <div className="absolute bottom-0 h-1.5 w-full bg-maize" />

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -6,7 +7,6 @@ export const revalidate = 60;
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getSeries, recordString, scoreLine, matchupLine } from '@/lib/results';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, PenLine } from 'lucide-react';
 import type { HistoryGame } from '@/lib/database.types';
@@ -34,6 +34,11 @@ export async function generateMetadata({
   };
 }
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function SeriesPage({
   params,
 }: { params: { opponent: string } }) {
@@ -41,8 +46,6 @@ export default async function SeriesPage({
   if (!data) notFound();
 
   const { opponent, games, record } = data;
-  const profile = await getProfile();
-  const admin = isAdmin(profile);
 
   const newest = games[0].season;
   const oldest = games[games.length - 1].season;
@@ -112,11 +115,10 @@ export default async function SeriesPage({
                 Span logged
               </p>
             </div>
-            {admin && (
+            <AdminOnly>
               <Link href="/history/results/manage" className="btn-primary btn-sm ml-auto">
                 <PenLine size={14} /> Log a game
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
 
           {/*

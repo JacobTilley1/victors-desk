@@ -2,7 +2,10 @@ import Link from 'next/link';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
-import { createClient } from '@/lib/supabase/server';
+/* The public client, not the server one. Author pages show nothing
+   per-viewer, but the server client reads cookies to carry a session, and
+   that alone made these routes render at the origin on every request. */
+import { createPublicClient } from '@/lib/supabase/public';
 import Avatar from '@/components/avatar';
 import EmptyState from '@/components/empty-state';
 import { Users, PenLine } from 'lucide-react';
@@ -23,7 +26,7 @@ export const metadata = {
 };
 
 export default async function AuthorsPage() {
-  const supabase = createClient();
+  const supabase = createPublicClient(300);
 
   const { data } = await supabase
     .from('profiles')

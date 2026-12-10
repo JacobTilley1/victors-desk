@@ -3,7 +3,10 @@ import Link from 'next/link';
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+/* The public client, not the server one. Author pages show nothing
+   per-viewer, but the server client reads cookies to carry a session, and
+   that alone made these routes render at the origin on every request. */
+import { createPublicClient } from '@/lib/supabase/public';
 import Avatar from '@/components/avatar';
 import PostCard from '@/components/post-card';
 import { ArrowLeft } from 'lucide-react';
@@ -11,13 +14,13 @@ import { formatDate } from '@/lib/utils';
 import type { Profile, PostWithAuthor } from '@/lib/database.types';
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+  const supabase = createPublicClient(300);
   const { data } = await supabase.from('profiles').select('display_name').eq('id', params.id).maybeSingle();
   return { title: data?.display_name ?? 'Writer' };
 }
 
 export default async function AuthorPage({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+  const supabase = createPublicClient(300);
 
   const { data: row } = await supabase.from('profiles').select('*').eq('id', params.id).maybeSingle();
   if (!row) notFound();

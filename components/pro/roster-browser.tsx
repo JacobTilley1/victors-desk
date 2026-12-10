@@ -264,7 +264,7 @@ function PlayerCard({
     .join(' · ');
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/pro/${p.slug}`}
       className={`card-raised group flex h-full items-start gap-3.5 p-4 ${
         p.is_highlight ? 'card-raised-featured' : ''

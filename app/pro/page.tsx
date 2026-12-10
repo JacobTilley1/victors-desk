@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 import type { Metadata } from 'next';
 import { ArrowRight, PenLine } from 'lucide-react';
 
@@ -6,7 +7,6 @@ import { ArrowRight, PenLine } from 'lucide-react';
 export const revalidate = 60;
 
 import { getProArticles, getProPlayers, getProSettings, standing } from '@/lib/pro';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import type { ProPlayer } from '@/lib/database.types';
 
@@ -26,14 +26,17 @@ export const metadata: Metadata = {
   },
 };
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function ProHub() {
-  const [players, articles, settings, profile] = await Promise.all([
+  const [players, articles, settings] = await Promise.all([
     getProPlayers(),
     getProArticles(4),
     getProSettings(),
-    getProfile(),
   ]);
-  const admin = isAdmin(profile);
 
   const of = (league: 'nfl' | 'nba') => players.filter((p) => p.league === league);
   const onRoster = (list: ProPlayer[]) => list.filter((p) => standing(p) !== 'free-agent').length;
@@ -117,11 +120,10 @@ export default async function ProHub() {
                 Pro Blue
               </h1>
             </div>
-            {admin && (
+            <AdminOnly>
               <Link href="/pro/manage" className="btn-primary btn-sm">
                 <PenLine size={14} /> Manage
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
 
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-slate-300">

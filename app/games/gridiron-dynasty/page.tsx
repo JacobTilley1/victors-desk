@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getProfile } from '@/lib/auth';
+import SignedInSwitch, { SignedOutOnly } from '@/components/signed-in-switch';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, Save, Maximize2, Info } from 'lucide-react';
 
@@ -18,7 +18,6 @@ export const metadata = {
 };
 
 export default async function GridironDynastyPage() {
-  const profile = await getProfile();
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -53,15 +52,14 @@ export default async function GridironDynastyPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {profile ? (
-              <span className="chip bg-emerald-500/15 text-emerald-300">
-                <Save size={12} /> Saving to {profile.display_name.split(' ')[0]}
-              </span>
-            ) : (
-              <Link href="/login?next=/games/gridiron-dynasty" rel="nofollow" className="btn-primary btn-sm">
+            <SignedInSwitch
+              in={(name) => <span className="chip bg-emerald-500/15 text-emerald-300">
+                <Save size={12} /> Saving to {name.split(' ')[0]}
+              </span>}
+              out={<Link href="/login?next=/games/gridiron-dynasty" rel="nofollow" className="btn-primary btn-sm">
                 <Save size={13} /> Sign in to save
-              </Link>
-            )}
+              </Link>}
+            />
             <a
               href="/games/gridiron-dynasty.html"
               target="_blank"
@@ -112,11 +110,9 @@ export default async function GridironDynastyPage() {
                 account when you&rsquo;re signed in, so a career survives a refresh either way —
                 sign in and you can pick it back up from any browser.
               </p>
-              {!profile && (
-                <Link href="/login?next=/games/gridiron-dynasty" rel="nofollow" className="btn-primary btn-sm mt-4">
+              <SignedOutOnly><Link href="/login?next=/games/gridiron-dynasty" rel="nofollow" className="btn-primary btn-sm mt-4">
                   Sign in with Google
-                </Link>
-              )}
+                </Link></SignedOutOnly>
             </div>
           </div>
 

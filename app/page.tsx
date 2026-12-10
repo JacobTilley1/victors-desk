@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import WriteCta from '@/components/write-cta';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -15,7 +16,6 @@ import ArcadeStrip from '@/components/games/arcade-strip';
 import HistoryStrip from '@/components/history-strip';
 import AdUnit from '@/components/ads/ad-unit';
 import { getPublishedPosts, getRecentThreads, getCommentCounts, getSiteStats, getMostRead } from '@/lib/queries';
-import { getProfile } from '@/lib/auth';
 import { TEAMS } from '@/lib/constants';
 import { formatDate, relative } from '@/lib/utils';
 
@@ -24,11 +24,10 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const [{ posts }, threads, stats, profile, mostRead] = await Promise.all([
+  const [{ posts }, threads, stats, mostRead] = await Promise.all([
     getPublishedPosts({ limit: 10 }),
     getRecentThreads(5),
     getSiteStats(),
-    getProfile(),
     getMostRead(5),
   ]);
 
@@ -294,21 +293,8 @@ export default async function HomePage() {
               )}
             </div>
 
-            {/* Write CTA */}
-            {(!profile || profile.author_status !== 'approved') && (
-              <div className="card relative overflow-hidden bg-navy p-6 text-white">
-                <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-maize/20 blur-2xl" />
-                <PenLine className="text-maize" size={22} />
-                <h3 className="mt-3 font-display text-lg font-bold">Write for the Desk</h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-300">
-                  Know the program inside out? Pitch us. Approved writers publish under
-                  their own byline.
-                </p>
-                <Link href={profile ? '/account' : '/login'} className="btn-primary btn-sm mt-4">
-                  {profile ? 'Apply to write' : 'Sign in to apply'}
-                </Link>
-              </div>
-            )}
+            {/* Write CTA — per-viewer, so it decides for itself. */}
+            <WriteCta />
 
             {mostRead.length > 0 && (
               <div className="card overflow-hidden">

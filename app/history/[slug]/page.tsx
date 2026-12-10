@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -7,7 +8,6 @@ import type { Metadata } from 'next';
 import { getHistoryPage, byDecade, isRivalryPage, entryTeaser } from '@/lib/history';
 import { RIVALRY_OPPONENT } from '@/lib/history-shared';
 import { gameSlugsBySeason } from '@/lib/results';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, CalendarDays } from 'lucide-react';
 import type { HistoryEntry } from '@/lib/database.types';
@@ -38,6 +38,11 @@ export async function generateMetadata({
   };
 }
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function HistoryPageView({
   params,
 }: { params: { slug: string } }) {
@@ -45,8 +50,6 @@ export default async function HistoryPageView({
   if (!data) notFound();
 
   const { page, entries } = data;
-  const profile = await getProfile();
-  const admin = isAdmin(profile);
 
   const isRivalry = isRivalryPage(page);
 
@@ -126,7 +129,11 @@ export default async function HistoryPageView({
             from the entries on the page — a count of what's been logged reads
             as a series record and would be wrong.
           */}
-          {(hasFigures || page.span_label || admin) && (
+          {/* The band shows whatever figures exist. The admin invitation to
+              add them is inside <AdminOnly> further down, so this condition no
+              longer needs to know who is looking — which is what let this
+              route go back to being cacheable. */}
+          {(hasFigures || page.span_label) && (
             <div className="mt-8 border-t border-white/15 pt-6">
               <div className="flex flex-wrap items-end gap-8">
                 {hasFigures && (
@@ -150,11 +157,10 @@ export default async function HistoryPageView({
                   </div>
                 )}
 
-                {admin && (
-                  <Link href={`/history/${page.slug}/edit`} className="btn-primary btn-sm ml-auto">
+                <AdminOnly>
+                  <Link prefetch={false} href={`/history/${page.slug}/edit`} className="btn-primary btn-sm ml-auto">
                     <PenLine size={14} /> Edit page
-                  </Link>
-                )}
+                  </Link></AdminOnly>
               </div>
 
               {page.all_time_note && (
@@ -204,11 +210,10 @@ export default async function HistoryPageView({
               This page is built and ready — entries get added one at a time and the page
               grows with them.
             </p>
-            {admin && (
-              <Link href={`/history/${page.slug}/edit`} className="btn-primary btn-sm mt-5">
+            <AdminOnly>
+              <Link prefetch={false} href={`/history/${page.slug}/edit`} className="btn-primary btn-sm mt-5">
                 <PenLine size={14} /> Add the first entry
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
         ) : (
           <div className="space-y-12">
@@ -274,7 +279,7 @@ function EntryRow({
     entry.result === 'W' ? 'score-win' : entry.result === 'L' ? 'score-loss' : 'score-tie';
 
   return (
-    <Link
+    <Link prefetch={false}
       href={gameSlug ? `/history/results/${gameSlug}` : `/history/${slug}/${entry.year}`}
       id={`y${entry.year}`}
       className={`card-raised group block scroll-mt-[140px] overflow-hidden ${

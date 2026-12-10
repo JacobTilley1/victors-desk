@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -8,7 +9,6 @@ import {
   getGames, getOpponents, bySeason, tally, recordString, scoreLine, matchupLine,
 } from '@/lib/results';
 import { getHistoryPage } from '@/lib/history';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, PenLine, Star, Swords } from 'lucide-react';
 import type { HistoryGame } from '@/lib/database.types';
@@ -26,14 +26,17 @@ export const metadata: Metadata = {
   },
 };
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function ResultsIndex() {
-  const [games, opponents, page, profile] = await Promise.all([
+  const [games, opponents, page] = await Promise.all([
     getGames(),
     getOpponents(),
     getHistoryPage('results'),
-    getProfile(),
   ]);
-  const admin = isAdmin(profile);
   const record = tally(games);
 
   const jsonLd = {
@@ -82,11 +85,10 @@ export default async function ResultsIndex() {
             <Figure value={String(games.length)} label="Games logged" accent />
             {games.length > 0 && <Figure value={recordString(record)} label="Record here" />}
             {opponents.length > 0 && <Figure value={String(opponents.length)} label="Opponents" />}
-            {admin && (
+            <AdminOnly>
               <Link href="/history/results/manage" className="btn-primary btn-sm ml-auto">
                 <PenLine size={14} /> Log a game
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
           <p className="mt-4 text-[12.5px] text-slate-400">
             This is a count of what&rsquo;s been logged here, not Michigan&rsquo;s all-time
@@ -113,7 +115,7 @@ export default async function ResultsIndex() {
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {opponents.map((o) => (
-                <Link
+                <Link prefetch={false}
                   key={o.slug}
                   href={`/history/results/vs/${o.slug}`}
                   className="chip border border-[var(--line)] bg-white text-navy-700 hover:bg-maize-50"
@@ -134,11 +136,10 @@ export default async function ResultsIndex() {
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               This page is built and ready. Games get added one at a time.
             </p>
-            {admin && (
+            <AdminOnly>
               <Link href="/history/results/manage" className="btn-primary btn-sm mt-5">
                 <PenLine size={14} /> Log the first game
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
         ) : (
           <div className="space-y-12">
@@ -147,7 +148,7 @@ export default async function ResultsIndex() {
               return (
                 <div key={season} id={`s${season}`} className="scroll-mt-[120px]">
                   <div className="mb-5 flex items-center gap-4">
-                    <Link
+                    <Link prefetch={false}
                       href={`/history/seasons/${season}`}
                       className="font-display text-[26px] font-bold text-navy hover:text-navy-500"
                     >
@@ -192,7 +193,7 @@ function GameRow({ game: g }: { game: HistoryGame }) {
     g.result === 'W' ? 'score-win' : g.result === 'L' ? 'score-loss' : 'score-tie';
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/history/results/${g.slug}`}
       className={`row-raised group flex flex-wrap items-center gap-3 px-5 py-3.5 ${
         g.is_highlight ? 'border-maize' : ''

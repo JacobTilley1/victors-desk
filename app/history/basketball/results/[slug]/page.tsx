@@ -5,9 +5,8 @@ import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, Users } from 'lucide-react';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { BB_ROOT, getHoopsGame, hoopsMatchup, hoopsScore, seasonLabel } from '@/lib/basketball';
-import { getProfile } from '@/lib/auth';
-import AttendanceCard from '@/components/attendance/attendance-card';
-import { attendanceCount, getMyAttendance } from '@/lib/attendance';
+import AttendanceCardLive from '@/components/attendance/attendance-card-live';
+import { attendanceCount } from '@/lib/attendance';
 
 export const revalidate = 60;
 
@@ -59,11 +58,9 @@ export default async function BasketballGamePage({
   const score = hoopsScore(g);
   const label = seasonLabel(g.season);
 
-  const [profile, fans, mine] = await Promise.all([
-    getProfile(),
-    attendanceCount('basketball', g.slug),
-    getMyAttendance('basketball', g.slug),
-  ]);
+  /* Only the public tally. The viewer's own entry is fetched by
+     AttendanceCardLive, so this page stays cacheable. */
+  const fans = await attendanceCount('basketball', g.slug);
   const dateLabel = g.game_date
     ? new Date(`${g.game_date}T12:00:00`).toLocaleDateString('en-US', {
         month: 'long', day: 'numeric', year: 'numeric',
@@ -198,12 +195,10 @@ export default async function BasketballGamePage({
         </p>
       </section>
 
-      <AttendanceCard
+      <AttendanceCardLive
         sport="basketball"
         gameSlug={g.slug}
         path={`${BB_ROOT}/results/${g.slug}`}
-        signedIn={!!profile}
-        entry={mine}
         fans={fans}
         matchup={`Michigan ${hoopsMatchup(g)}`}
         dateLabel={dateLabel}

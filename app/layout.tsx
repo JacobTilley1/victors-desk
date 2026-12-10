@@ -8,7 +8,6 @@ import { Inter, Bitter } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/nav';
 import Footer from '@/components/footer';
-import { getProfile } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -51,8 +50,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const profile = await getProfile();
+/*
+ * No cookies() in here, ever.
+ *
+ * This layout used to call getProfile() to hand the viewer to <Nav>. Reading
+ * cookies in a Server Component makes its route dynamic, and in the ROOT
+ * layout that was every route on the site: nothing could be cached, so every
+ * request — readers, crawlers and Next's own link prefetches — re-rendered at
+ * the origin and sent the whole document to the edge. Nav now asks
+ * /api/me for the viewer itself.
+ */
+export default function RootLayout({ children }: { children: React.ReactNode }) {
 
   const siteJsonLd = {
     '@context': 'https://schema.org',
@@ -104,7 +112,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
-        <Nav profile={profile} />
+        <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
         {/*

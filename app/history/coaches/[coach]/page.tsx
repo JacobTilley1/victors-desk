@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -7,7 +8,6 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getCoach, tenureLabel, recordLabel, winPct } from '@/lib/coaches';
 import { linkify, windowYear } from '@/lib/crosslink';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Trophy } from 'lucide-react';
 
@@ -43,6 +43,11 @@ export async function generateMetadata({
   };
 }
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function CoachPage({
   params,
 }: { params: { coach: string } }) {
@@ -62,8 +67,6 @@ export default async function CoachPage({
     selfHref: `/history/coaches/${c.slug}`,
     selfName: c.name,
   });
-  const profile = await getProfile();
-  const admin = isAdmin(profile);
   const record = recordLabel(c);
   const pct = winPct(c);
 
@@ -143,11 +146,10 @@ export default async function CoachPage({
               )}
             </div>
 
-            {admin && (
+            <AdminOnly>
               <Link href="/history/coaches/manage" className="btn-primary btn-sm ml-auto">
                 <PenLine size={14} /> Edit
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
 
           <div className="mt-8 flex flex-wrap items-end gap-8 border-t border-white/15 pt-6">

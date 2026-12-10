@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getProfile } from '@/lib/auth';
+import SignedInSwitch, { SignedOutOnly } from '@/components/signed-in-switch';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, Maximize2, Info, BookOpen, Users, Save } from 'lucide-react';
 
@@ -19,7 +19,6 @@ export const metadata = {
 };
 
 export default async function FridayNightLegacyPage() {
-  const profile = await getProfile();
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -54,19 +53,18 @@ export default async function FridayNightLegacyPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {profile ? (
-              <span className="chip bg-emerald-500/15 text-emerald-300">
-                <Save size={12} /> Progress saved to {profile.display_name.split(' ')[0]}
-              </span>
-            ) : (
-              <Link
+            <SignedInSwitch
+              in={(name) => <span className="chip bg-emerald-500/15 text-emerald-300">
+                <Save size={12} /> Progress saved to {name.split(' ')[0]}
+              </span>}
+              out={<Link
                 href="/login?next=/games/friday-night-legacy"
                 rel="nofollow"
                 className="btn-primary btn-sm"
               >
                 <Save size={13} /> Sign in to keep your progress
-              </Link>
-            )}
+              </Link>}
+            />
             <a
               href="/games/friday-night-legacy/index.html"
               target="_blank"

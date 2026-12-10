@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getProfile } from '@/lib/auth';
+import SignedInSwitch, { SignedOutOnly } from '@/components/signed-in-switch';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, Save, Maximize2, Info, Users, Eye } from 'lucide-react';
 
@@ -18,7 +18,6 @@ export const metadata = {
 };
 
 export default async function KeepersNightmarePage() {
-  const profile = await getProfile();
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -54,15 +53,14 @@ export default async function KeepersNightmarePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {profile ? (
-              <span className="chip bg-emerald-500/15 text-emerald-300">
-                <Save size={12} /> Scores saved to {profile.display_name.split(' ')[0]}
-              </span>
-            ) : (
-              <Link href="/login?next=/games/keepers-nightmare" rel="nofollow" className="btn-primary btn-sm">
+            <SignedInSwitch
+              in={(name) => <span className="chip bg-emerald-500/15 text-emerald-300">
+                <Save size={12} /> Scores saved to {name.split(' ')[0]}
+              </span>}
+              out={<Link href="/login?next=/games/keepers-nightmare" rel="nofollow" className="btn-primary btn-sm">
                 <Save size={13} /> Sign in to keep scores
-              </Link>
-            )}
+              </Link>}
+            />
             <a
               href="/games/keepers-nightmare.html"
               target="_blank"
@@ -157,11 +155,9 @@ export default async function KeepersNightmarePage() {
                 you&rsquo;re signed in. Everything in the game is fictional &mdash; no real clubs or
                 players.
               </p>
-              {!profile && (
-                <Link href="/login?next=/games/keepers-nightmare" rel="nofollow" className="btn-primary btn-sm mt-4">
+              <SignedOutOnly><Link href="/login?next=/games/keepers-nightmare" rel="nofollow" className="btn-primary btn-sm mt-4">
                   Sign in with Google
-                </Link>
-              )}
+                </Link></SignedOutOnly>
             </div>
           </div>
         </div>

@@ -7,7 +7,7 @@ import { Menu, X, PenLine, Shield, LayoutGrid, LogOut, User, BarChart3, Search a
 import Logo from '@/components/logo';
 import Avatar from '@/components/avatar';
 import GoogleButton from '@/components/google-button';
-import type { Profile } from '@/lib/database.types';
+import { useProfile } from '@/lib/use-profile';
 
 const LINKS = [
   { href: '/', label: 'Home' },
@@ -19,7 +19,17 @@ const LINKS = [
   { href: '/authors', label: 'Writers' },
 ];
 
-export default function Nav({ profile }: { profile: Profile | null }) {
+/*
+ * The viewer is fetched here rather than passed in from the root layout.
+ *
+ * It used to be a prop, which meant the layout called cookies() during every
+ * render, which made every route on the site uncacheable — see
+ * app/api/me/route.ts. The nav's LINKS are unconditional and still render on
+ * the server, so nothing a crawler follows has moved; only the account menu
+ * waits for the fetch.
+ */
+export default function Nav() {
+  const { profile, loading } = useProfile();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -99,7 +109,14 @@ export default function Nav({ profile }: { profile: Profile | null }) {
             </Link>
           )}
 
-          {profile ? (
+          {loading ? (
+            /* Identity not known yet. A placeholder of the same size keeps
+               the header from jumping when the answer arrives. */
+            <span
+              aria-hidden
+              className="h-[38px] w-[38px] rounded-full border border-[var(--line)] bg-slate-50"
+            />
+          ) : profile ? (
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setMenu((v) => !v)}
@@ -179,7 +196,7 @@ export default function Nav({ profile }: { profile: Profile | null }) {
                 <PenLine size={15} /> Write a post
               </Link>
             )}
-            {!profile && (
+            {!loading && !profile && (
               <div className="pt-2">
                 <GoogleButton next={pathname} />
               </div>

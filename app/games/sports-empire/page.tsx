@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getProfile } from '@/lib/auth';
+import SignedInSwitch, { SignedOutOnly } from '@/components/signed-in-switch';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, Save, Maximize2, Info } from 'lucide-react';
 
@@ -18,7 +18,6 @@ export const metadata = {
 };
 
 export default async function SportsEmpirePage() {
-  const profile = await getProfile();
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -53,15 +52,14 @@ export default async function SportsEmpirePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {profile ? (
-              <span className="chip bg-emerald-500/15 text-emerald-300">
-                <Save size={12} /> Saving to {profile.display_name.split(' ')[0]}
-              </span>
-            ) : (
-              <Link href="/login?next=/games/sports-empire" rel="nofollow" className="btn-primary btn-sm">
+            <SignedInSwitch
+              in={(name) => <span className="chip bg-emerald-500/15 text-emerald-300">
+                <Save size={12} /> Saving to {name.split(' ')[0]}
+              </span>}
+              out={<Link href="/login?next=/games/sports-empire" rel="nofollow" className="btn-primary btn-sm">
                 <Save size={13} /> Sign in to save
-              </Link>
-            )}
+              </Link>}
+            />
             <a
               href="/games/sports-empire.html"
               target="_blank"
@@ -113,11 +111,9 @@ export default async function SportsEmpirePage() {
                 closed, at half rate, for up to eight hours. A legacy upgrade raises that to
                 twenty-four.
               </p>
-              {!profile && (
-                <Link href="/login?next=/games/sports-empire" rel="nofollow" className="btn-primary btn-sm mt-4">
+              <SignedOutOnly><Link href="/login?next=/games/sports-empire" rel="nofollow" className="btn-primary btn-sm mt-4">
                   Sign in with Google
-                </Link>
-              )}
+                </Link></SignedOutOnly>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getProfile } from '@/lib/auth';
+import SignedInSwitch, { SignedOutOnly } from '@/components/signed-in-switch';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, Save, Maximize2, Info, Timer, ListChecks } from 'lucide-react';
 
@@ -18,7 +18,6 @@ export const metadata = {
 };
 
 export default async function FourthAndLongPage() {
-  const profile = await getProfile();
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -54,15 +53,14 @@ export default async function FourthAndLongPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {profile ? (
-              <span className="chip bg-emerald-500/15 text-emerald-300">
-                <Save size={12} /> Scores saved to {profile.display_name.split(' ')[0]}
-              </span>
-            ) : (
-              <Link href="/login?next=/games/fourth-and-long" rel="nofollow" className="btn-primary btn-sm">
+            <SignedInSwitch
+              in={(name) => <span className="chip bg-emerald-500/15 text-emerald-300">
+                <Save size={12} /> Scores saved to {name.split(' ')[0]}
+              </span>}
+              out={<Link href="/login?next=/games/fourth-and-long" rel="nofollow" className="btn-primary btn-sm">
                 <Save size={13} /> Sign in to keep scores
-              </Link>
-            )}
+              </Link>}
+            />
             <a
               href="/games/fourth-and-long.html"
               target="_blank"
@@ -140,15 +138,13 @@ export default async function FourthAndLongPage() {
                 you&rsquo;re signed in. Questions and answers come from Pro Football Reference and
                 the Pro Football Hall of Fame, current through the 2025 season.
               </p>
-              {!profile && (
-                <Link
+              <SignedOutOnly><Link
                   href="/login?next=/games/fourth-and-long"
                   rel="nofollow"
                   className="btn-primary btn-sm mt-4"
                 >
                   Sign in with Google
-                </Link>
-              )}
+                </Link></SignedOutOnly>
             </div>
           </div>
         </div>

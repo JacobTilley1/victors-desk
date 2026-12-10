@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -6,7 +7,6 @@ export const revalidate = 60;
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getProPlayer, getTeammates, leagueLabel, draftLine } from '@/lib/pro';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine } from 'lucide-react';
 
@@ -39,14 +39,18 @@ export async function generateMetadata({
   };
 }
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function ProPlayerPage({
   params,
 }: { params: { slug: string } }) {
   const p = await getProPlayer(params.slug);
   if (!p) notFound();
 
-  const [others, profile] = await Promise.all([getTeammates(p), getProfile()]);
-  const admin = isAdmin(profile);
+  const [others] = await Promise.all([getTeammates(p)]);
   const league = leagueLabel(p.league);
   const draft = draftLine(p);
 
@@ -130,11 +134,10 @@ export default async function ProPlayerPage({
               </p>
             </div>
 
-            {admin && (
+            <AdminOnly>
               <Link href="/pro/manage" className="btn-primary btn-sm ml-auto">
                 <PenLine size={14} /> Edit
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
 
           <div className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-3">

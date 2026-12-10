@@ -236,7 +236,15 @@ function PersonCard({ kind, person: p }: { kind: PersonKind; person: HistoryPers
   const metric = metricDisplay(p, kind);
 
   return (
+    /*
+     * prefetch is off deliberately. Next prefetches every <Link> that scrolls
+     * into view, and a directory page renders up to 189 of these — so
+     * scrolling one used to pull that many RSC payloads from the origin. The
+     * href is unchanged, so crawling and clicking are unaffected; only
+     * speculative fetching stops.
+     */
     <Link
+      prefetch={false}
       href={personHref(kind, p.slug)}
       className={`card-raised group flex h-full items-start gap-4 p-4 ${
         p.is_highlight ? 'card-raised-featured' : ''

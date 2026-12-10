@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
 export const revalidate = 60;
@@ -6,7 +7,6 @@ export const revalidate = 60;
 import type { Metadata } from 'next';
 import { getCoaches, byEra, tenureLabel, recordLabel, winPct } from '@/lib/coaches';
 import { getHistoryPage } from '@/lib/history';
-import { getProfile, isAdmin } from '@/lib/auth';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, Trophy } from 'lucide-react';
 import type { HistoryCoach } from '@/lib/database.types';
@@ -24,13 +24,16 @@ export const metadata: Metadata = {
   },
 };
 
+/*
+ * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
+ * which checks in the browser, so this route stays statically renderable and
+ * the edge can serve it. See app/api/me/route.ts.
+ */
 export default async function CoachesIndex() {
-  const [coaches, page, profile] = await Promise.all([
+  const [coaches, page] = await Promise.all([
     getCoaches(),
     getHistoryPage('coaches'),
-    getProfile(),
   ]);
-  const admin = isAdmin(profile);
 
   const titles = coaches.reduce((n, c) => n + (c.national_titles ?? 0), 0);
   const b1g = coaches.reduce((n, c) => n + (c.big_ten_titles ?? 0), 0);
@@ -93,11 +96,10 @@ export default async function CoachesIndex() {
             <Figure value={coaches.length} label="Coaches logged" accent />
             {titles > 0 && <Figure value={titles} label="National titles" />}
             {b1g > 0 && <Figure value={b1g} label="Big Ten titles" />}
-            {admin && (
+            <AdminOnly>
               <Link href="/history/coaches/manage" className="btn-primary btn-sm ml-auto">
                 <PenLine size={14} /> Manage coaches
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
         </div>
         <div className="absolute bottom-0 h-1.5 w-full bg-maize" />
@@ -118,11 +120,10 @@ export default async function CoachesIndex() {
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               This page is built and ready — coaches get added one at a time.
             </p>
-            {admin && (
+            <AdminOnly>
               <Link href="/history/coaches/manage" className="btn-primary btn-sm mt-5">
                 <PenLine size={14} /> Add the first coach
-              </Link>
-            )}
+              </Link></AdminOnly>
           </div>
         ) : (
           <div className="space-y-12">
