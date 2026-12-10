@@ -4,9 +4,9 @@
  * One place describing every game, shared by /games, the home page and the
  * structured data, so adding a game is a single entry rather than three.
  *
- * `thumb` is a 960x360 PNG in /public/games/thumbs. The four arcade games use
- * real captures from the games themselves; the four interface games have
- * drawn marquee art, because there is no canvas to screenshot.
+ * `thumb` is a 1020x680 PNG in /public/games/thumbs. The arcade games use
+ * real captures from the games themselves; the interface games have drawn
+ * marquee art, because there is no canvas to screenshot.
  */
 
 export type GameKind = 'arcade' | 'career' | 'daily' | 'idle' | 'story';
@@ -43,6 +43,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 };
 
 export const GAMES: Game[] = [
+  {
+    slug: 'saturday-recruiting',
+    smoothArt: true,
+    name: 'Saturday Recruiting',
+    kicker: 'College football recruiting sim',
+    tagline: '138 real programs. One signing class at a time.',
+    blurb:
+      'Pick any real college football program and recruit. Make offers, land a class, play the season, chase a national title — the quick version of Gridiron Dynasty, built to be finished in an afternoon rather than a month.',
+    kind: 'career',
+    labels: ['Football'],
+    savesCareer: true,
+    added: '2026-12-09',
+  },
   {
     slug: 'friday-night-legacy',
     smoothArt: true,

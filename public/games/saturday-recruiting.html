@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saturday Recruiting | The Victors' Desk</title><meta name="description" content="A simple college football recruiting dynasty simulator with real programs and fictional players."><style>:root{--team:#00274c;--accent:#ffcb05;--ink:#182536;--muted:#677381;--line:#dce2e8;--bg:#f1f3f5;--panel:white;--good:#167344;--bad:#b33735}*{box-sizing:border-box}body{margin:0;font:14px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:4px;font-weight:bold}button:hover:not(:disabled){filter:brightness(.95)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--team);color:white;border-color:var(--team)}button.light{background:#fff;color:var(--team)}button.small{padding:5px 9px;font-size:12px}button.danger{color:var(--bad)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #77aef0;outline-offset:2px}a{color:var(--team)}header{background:#122336;color:#fff;border-bottom:4px solid var(--accent)}.header-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;gap:15px}.wordmark{font-size:20px;font-weight:900;letter-spacing:-.7px}.eyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:bold;opacity:.7}.header-right{display:flex;align-items:center;gap:8px}main{max-width:1120px;margin:auto;padding:18px 16px 35px}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.15;letter-spacing:-.7px}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:15px}p{margin-top:8px}small,.muted{color:var(--muted)}.setup{max-width:900px;margin:35px auto}.setup h1{font-size:34px}.setup .intro{max-width:630px;font-size:15px}.panel{background:white;border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:15px}.panel.pad{padding:19px}.panel-title{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel-body{padding:15px}.form-row{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:18px 0}.form-row label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:bold}.form-row input,.form-row select,select.filter{border:1px solid #c6cfd8;border-radius:4px;background:white;padding:9px 10px;color:var(--ink)}.schools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:400px;overflow:auto;padding:2px}.school{display:flex;gap:10px;align-items:center;text-align:left;font-weight:normal;border-left:4px solid var(--school);width:100%;min-height:51px}.school.selected{outline:2px solid #2673b9;outline-offset:-2px;background:#edf6ff}.school .details{flex:1;min-width:0}.school strong{display:block}.school small{font-size:11px}.swatch{width:12px;height:12px;background:var(--school);border:1px solid #0002;flex:none;display:inline-block;border-radius:2px;vertical-align:middle;margin-right:7px}.hero{background:var(--team);color:white;border-top:5px solid var(--accent);padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-radius:5px 5px 0 0;position:relative}.hero p{opacity:.83;font-size:13px}.hero h1{font-size:30px}.hero .phase{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1px;margin-bottom:6px;opacity:.85}.stats{display:grid;grid-template-columns:repeat(5,1fr);background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 5px 5px;margin-bottom:15px}.stat{padding:12px 15px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat span{display:block;font-size:11px;font-weight:bold;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}.stat b{font-size:23px;letter-spacing:-.5px;display:block}.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:15px}.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:11px 15px;white-space:nowrap;color:var(--muted)}.tabs button.active{border-color:var(--team);color:var(--ink);background:white}.two{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(230px,1fr);gap:15px;align-items:start}.scroll{overflow-x:auto}.data{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}.data th{background:#f6f8fa;color:#596979;text-transform:uppercase;font-size:10px;letter-spacing:.6px;font-weight:bold;padding:10px 12px;border-bottom:1px solid var(--line)}.data td{padding:10px 12px;border-bottom:1px solid #e9edf0;vertical-align:middle}.data tr:last-child td{border-bottom:0}.data tbody tr:hover{background:#f9fafc}.data tr.selected,.data tr.highlight{background:#edf5ff}.data td.num,.data th.num{text-align:right;font-variant-numeric:tabular-nums}.data .pos{font-weight:bold;color:#526374}.grade{font-weight:bold;font-size:13px;min-width:34px;display:inline-block;text-align:center;padding:3px 5px;border-radius:3px;background:#e9edf1;color:#425267}.grade.a{background:#dbf0e2;color:#145c39}.grade.b{background:#e4edf9;color:#285b92}.grade.c{background:#fff0d3;color:#865d13}.grade.d{background:#f7e2df;color:#a14b40}.good{color:var(--good);font-weight:bold}.bad{color:var(--bad);font-weight:bold}.offer{font-weight:bold;padding:5px 10px;min-width:76px}.offer.on{background:#e5effe;color:#1a5387;border-color:#9ebde3}.recruit-summary{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 15px;background:#f6f8fa;border-bottom:1px solid var(--line)}.recruit-summary b{font-size:22px;display:block;line-height:1.2}.recruit-summary .metric{min-width:110px}.recruit-summary .metric span{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:bold}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 15px;border-top:1px solid var(--line)}.actions .push{margin-left:auto}.note{font-size:12px;color:var(--muted);line-height:1.5}.rules{padding:14px 15px}.rules p{margin-top:7px}.rules table{margin-top:12px}.feed{padding:0;list-style:none;margin:0}.feed li{padding:10px 15px;border-bottom:1px solid var(--line);font-size:12px}.feed li:last-child{border:0}.score{font-size:15px;font-weight:bold;font-variant-numeric:tabular-nums}.notice{border-left:3px solid var(--team);padding:10px 13px;background:#f5f7fa;margin-bottom:15px;font-size:13px}.empty{padding:22px 15px;color:var(--muted);text-align:center}.bracket{display:flex;flex-wrap:wrap;gap:10px;padding:12px}.round{flex:1;min-width:175px}.round h3{margin:0 0 8px}.match{padding:9px;border:1px solid var(--line);border-radius:4px;margin-bottom:7px}.match div{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:3px}.match .winner{font-weight:bold;color:var(--good)}footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 25px}.reserve-line{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--line)}.reserve-line:last-child{border:0}.reserve-line span{font-size:12px}.pill{display:inline-block;padding:3px 7px;background:#e8edf3;font-size:11px;border-radius:3px;color:#415266;font-weight:bold}.split{display:flex;justify-content:space-between;gap:10px;align-items:center}.nowrap{white-space:nowrap}.champ{background:#fff9e4;border:1px solid #ead897;padding:15px;margin-bottom:15px;border-radius:4px}.champ strong{color:#775610}.modal-back{position:fixed;inset:0;background:#10203388;display:flex;align-items:center;justify-content:center;padding:15px;z-index:5}.modal{background:white;border-radius:6px;max-width:420px;width:100%;padding:22px}.modal .actions{padding:15px 0 0;margin-top:15px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:760px){.two{grid-template-columns:1fr}.schools{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:16px}.hero h1{font-size:25px}.stats{grid-template-columns:repeat(5,minmax(0,1fr))}.stat{padding:10px 6px}.stat b{font-size:19px}.stat span{font-size:9px}.data th,.data td{padding:9px 8px}.header-inner{padding:12px 10px}.wordmark{font-size:17px}.header-right button{font-size:11px;padding:6px 8px}main{padding:12px 9px}.tabs button{padding:10px}.setup{margin:10px auto}.setup h1{font-size:26px}.form-row{gap:8px}.form-row label{flex:1}.form-row input,.form-row select{max-width:100%;width:100%}.panel-title{padding:11px}.recruit-summary{gap:12px}.recruit-summary .metric{min-width:90px}.recruit-summary b{font-size:19px}.hero .primary{font-size:12px}}@media(max-width:390px){.schools{grid-template-columns:1fr}.stats .stat b{font-size:16px}.header-right button{padding:5px}.header-inner{gap:5px}}
+
+.hero,button.primary{color:var(--team-text,#fff)}.hero .light{color:#182536}.header-right{flex-wrap:wrap;justify-content:flex-end}@media(max-width:760px){#save-status{display:none}.header-inner{align-items:flex-start}.header-right{max-width:55%}}
+
+.two>*{min-width:0}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.scroll{max-width:100%}.hero>div{min-width:0}.tabs{max-width:100%}.stat{min-width:0}}
+
+.linkname{border:0;background:transparent;padding:0;color:#245b91;font-weight:bold;text-align:left;cursor:pointer}.linkname:hover{text-decoration:underline}.poschip{display:inline-block;color:#596979;background:#eef1f4;padding:2px 5px;border-radius:3px;font-size:10px;font-weight:bold;margin-right:5px;vertical-align:middle}.wide-modal{max-width:760px;max-height:90vh;overflow:auto}.coach-filter{padding:10px 15px;display:flex;gap:8px;flex-wrap:wrap}.coach-filter input,.coach-filter select{border:1px solid #c6cfd8;border-radius:4px;padding:8px 10px;max-width:100%}.award-winner{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}.award-winner:last-child{border:0}.award-winner>div{flex:1}.subtle{color:var(--muted);font-size:12px}.job-card{padding:15px;border-bottom:1px solid var(--line)}.job-card:last-child{border:0}.job-card p{margin:5px 0}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:12px 0}.statgrid>div{padding:9px;background:#f6f8fa;border:1px solid var(--line);border-radius:4px}.statgrid b{display:block;font-size:19px}.statgrid small{display:block;font-size:11px}.stats{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(3){border-right:0}.stat:nth-child(-n+3){border-bottom:1px solid var(--line)}.wide-modal{padding:15px}.coach-filter input{width:100%}}
+</style></head><body><header><div class="header-inner"><div><div class="eyebrow">The Victors' Desk</div><div class="wordmark">Saturday Recruiting</div></div><div class="header-right" id="header-actions"></div></div></header><main id="app" aria-live="polite"></main><footer>Saturday Recruiting · Original fan-made simulation · Not affiliated with the NCAA or any college · Fictional ratings and athletes</footer><div id="modal-root"></div><input type="file" id="import-save" accept="application/json,.json" hidden><script>
+// School | state | primary/secondary color | initial game prestige (fictional balance rating)
+const TEAM_TEXT = {
+'Big Ten': `Michigan|MI|00274C|FFCB05|95
+Ohio State|OH|BB0000|A7B1B7|96
+Penn State|PA|041E42|FFFFFF|88
+Michigan State|MI|18453B|FFFFFF|76
+Oregon|OR|154733|FEE123|94
+Washington|WA|4B2E83|B7A57A|84
+USC|CA|990000|FFC72C|88
+UCLA|CA|2774AE|FFD100|75
+Wisconsin|WI|C5050C|FFFFFF|80
+Iowa|IA|000000|FFCD00|83
+Minnesota|MN|7A0019|FFCC33|76
+Nebraska|NE|E41C38|F5F1E7|80
+Illinois|IL|13294B|E84A27|80
+Northwestern|IL|4E2A84|FFFFFF|71
+Indiana|IN|990000|FFFFFF|84
+Purdue|IN|000000|CEB888|69
+Maryland|MD|E03A3E|FFD520|74
+Rutgers|NJ|CC0033|FFFFFF|73`,
+'SEC': `Alabama|AL|9E1B32|FFFFFF|95
+Auburn|AL|0C2340|E87722|83
+Georgia|GA|BA0C2F|000000|96
+Florida|FL|0021A5|FA4616|85
+Tennessee|TN|FF8200|FFFFFF|89
+Vanderbilt|TN|000000|CFAE70|75
+Kentucky|KY|0033A0|FFFFFF|75
+South Carolina|SC|73000A|000000|83
+LSU|LA|461D7C|FDD023|91
+Arkansas|AR|9D2235|FFFFFF|78
+Ole Miss|MS|CE1126|14213D|88
+Mississippi State|MS|660000|FFFFFF|73
+Missouri|MO|000000|F1B82D|83
+Texas|TX|BF5700|FFFFFF|95
+Texas A&M|TX|500000|FFFFFF|88
+Oklahoma|OK|841617|FDF9D8|89`,
+'ACC': `Boston College|MA|98002E|BC9B6A|74
+California|CA|003262|FDB515|74
+Clemson|SC|F56600|522D80|91
+Duke|NC|012169|FFFFFF|77
+Florida State|FL|782F40|CEB888|87
+Georgia Tech|GA|B3A369|003057|80
+Louisville|KY|AD0000|000000|83
+Miami|FL|005030|F47321|90
+NC State|NC|CC0000|FFFFFF|79
+North Carolina|NC|7BAFD4|13294B|82
+Pittsburgh|PA|003594|FFB81C|79
+SMU|TX|CC0035|0033A0|84
+Stanford|CA|8C1515|FFFFFF|73
+Syracuse|NY|F76900|000E54|78
+Virginia|VA|232D4B|F84C1E|76
+Virginia Tech|VA|630031|CF4420|81
+Wake Forest|NC|000000|9E7E38|74`,
+'Big 12': `Arizona|AZ|AB0520|0C234B|77
+Arizona State|AZ|8C1D40|FFC627|83
+Baylor|TX|154734|FFB81C|79
+BYU|UT|002E5D|FFFFFF|85
+Cincinnati|OH|E00122|000000|76
+Colorado|CO|000000|CFB87C|81
+Houston|TX|C8102E|FFFFFF|73
+Iowa State|IA|C8102E|F1BE48|83
+Kansas|KS|0051BA|E8000D|77
+Kansas State|KS|512888|D1D1D1|83
+Oklahoma State|OK|FF7300|000000|79
+TCU|TX|4D1979|FFFFFF|82
+Texas Tech|TX|CC0000|000000|87
+UCF|FL|000000|BA9B37|79
+Utah|UT|CC0000|FFFFFF|86
+West Virginia|WV|002855|EAAA00|79`,
+'American': `Army|NY|000000|D4BF91|75
+Charlotte|NC|046A38|B9975B|62
+East Carolina|NC|592A8A|FDC82F|71
+Florida Atlantic|FL|003366|CC0000|67
+Memphis|TN|003087|898D8D|77
+Navy|MD|00205B|C5B783|74
+North Texas|TX|00853E|FFFFFF|71
+Rice|TX|00205B|C1C6C8|65
+Temple|PA|9D2235|FFFFFF|62
+Tulane|LA|006747|7BAFD4|78
+Tulsa|OK|003366|C8102E|64
+UAB|AL|1E6B52|F4C300|66
+USF|FL|006747|CFC493|74
+UTSA|TX|0C2340|F15A22|75`,
+'Conference USA': `Delaware|DE|00539F|FFD200|63
+FIU|FL|081E3F|B6862C|61
+Jacksonville State|AL|CC0000|FFFFFF|70
+Kennesaw State|GA|FFC629|000000|59
+Liberty|VA|002D62|C8102E|74
+Middle Tennessee|TN|0066CC|FFFFFF|64
+Missouri State|MO|5E0009|FFFFFF|62
+New Mexico State|NM|861F41|FFFFFF|63
+Sam Houston|TX|F78E1E|FFFFFF|65
+Western Kentucky|KY|C60C30|FFFFFF|72`,
+'MAC': `Akron|OH|041E42|A89968|59
+Ball State|IN|BA0C2F|FFFFFF|63
+Bowling Green|OH|FE5000|4F2C1D|69
+Buffalo|NY|005BBB|FFFFFF|68
+Central Michigan|MI|6A0032|FFC82E|66
+Eastern Michigan|MI|046A38|FFFFFF|65
+Kent State|OH|002664|EAAB00|57
+Miami (OH)|OH|C3142D|FFFFFF|60
+Ohio|OH|00694E|FFFFFF|72
+Sacramento State|CA|043927|C4B581|62
+Toledo|OH|003E7E|FFDA00|73
+UMass|MA|881C1C|FFFFFF|58
+Western Michigan|MI|6C4023|B5A167|68`,
+'Mountain West': `Air Force|CO|003087|8A8D8F|72
+Hawaii|HI|024731|FFFFFF|64
+Nevada|NV|003366|A2AAAD|64
+New Mexico|NM|BA0C2F|A7A8AA|66
+San Jose State|CA|0055A2|E5A823|69
+UNLV|NV|CF0A2C|666666|75
+Wyoming|WY|492F24|FFC425|69
+UTEP|TX|FF8200|041E42|61
+Northern Illinois|IL|BA0C2F|000000|68
+North Dakota State|ND|0A5640|FFC72A|72`,
+'Pac-12': `Boise State|ID|0033A0|D64309|82
+Colorado State|CO|1E4D2B|C8C372|70
+Fresno State|CA|DB0032|13284C|74
+Oregon State|OR|DC4405|000000|74
+San Diego State|CA|A6192E|000000|73
+Texas State|TX|501214|8D734A|72
+Utah State|UT|0F2439|FFFFFF|68
+Washington State|WA|981E32|5E6A71|76`,
+'Sun Belt': `Appalachian State|NC|000000|FFCC00|74
+Arkansas State|AR|CC092F|000000|68
+Coastal Carolina|SC|006F71|A27752|70
+Georgia Southern|GA|011E41|B4A169|69
+Georgia State|GA|0039A6|C60C30|64
+James Madison|VA|450084|CBB677|77
+Louisiana|LA|CE181E|FFFFFF|73
+Louisiana-Monroe|LA|800029|BD9B60|61
+Louisiana Tech|LA|003087|CB333B|66
+Marshall|WV|00B140|FFFFFF|72
+Old Dominion|VA|003057|7C93AD|66
+South Alabama|AL|00205B|BF0D3E|70
+Southern Miss|MS|000000|FFAB00|65
+Troy|AL|8A2432|A7A8AA|71`,
+'Independent': `Notre Dame|IN|0C2340|C99700|94
+UConn|CT|000E2F|FFFFFF|65`
+};
+const TEAMS = Object.entries(TEAM_TEXT).flatMap(([conf,lines])=>lines.trim().split('\n').map(line=>{const [name,state,color,accent,prestige]=line.split('|');return {name,state,color:'#'+color,accent:'#'+accent,prestige:+prestige,conf,id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')};}));
+const META=Object.fromEntries(TEAMS.map(t=>[t.id,t]));
+const CONF=Object.keys(TEAM_TEXT);
+const POWER=['Big Ten','SEC','ACC','Big 12'];
+
+// Original, standalone recruiting simulation. All athletes and ratings are fictional.
+const VERSION=3, STORAGE='victorsdesk-saturday-recruiting-v2';
+const POSITIONS=['QB','RB','WR','TE','OL','DL','LB','DB','K','P'];
+const POS_NAMES={QB:'Quarterback',RB:'Running back',WR:'Wide receiver',TE:'Tight end',OL:'Offensive line',DL:'Defensive line',LB:'Linebacker',DB:'Defensive back',K:'Kicker',P:'Punter'};
+const GRADES=['F','D-','D','D+','C-','C','C+','B-','B','B+','A-','A','A+'];
+const FIRST='Aaron Adrian Aiden Alex Andrew Antonio Ashton Austin Blake Brandon Brayden Bryce Caleb Cameron Carson Carter Chase Chris Christian CJ Cole Cooper Daniel Darius David DeAndre Devin Donovan Dylan Elijah Ethan Evan Gabriel Grant Isaiah Jace Jack Jackson Jacob Jaden James Jamal Jared Jayden Jeremiah Jordan Joshua Julian Justin Kai Keegan Kevin KJ Landon Leo Logan Lucas Malik Marcus Mason Micah Miles Myles Nathan Noah Nolan Owen Parker Patrick Preston Quentin Reed Ryan Samuel Sean Seth Silas Spencer Tate Terrance Theo Thomas Tony Trey Tristan Tyler Victor Wesley Xavier Zach'.split(' ');
+const LAST='Adams Alexander Allen Anderson Armstrong Bailey Baker Banks Bennett Brooks Brown Bryant Butler Campbell Carter Clark Coleman Collins Cook Cooper Cox Davis Dixon Edwards Ellis Evans Fields Fisher Foster Freeman Garcia Gibson Gordon Graham Grant Gray Green Griffin Hall Hamilton Harris Harrison Hayes Henderson Hill Howard Hughes Jackson James Jenkins Johnson Jones Kelly King Knight Lee Lewis Long Martin Mason Matthews Mitchell Moore Morgan Morris Murphy Nelson Owens Palmer Parker Patterson Perry Phillips Porter Price Reed Reynolds Richardson Rivera Roberts Robinson Rogers Ross Sanders Scott Simmons Smith Stewart Stone Taylor Thomas Thompson Turner Walker Wallace Ward Washington Watson Wells White Williams Wilson Woods Wright Young'.split(' ');
+const RIVALRIES=[['Michigan','Ohio State'],['Michigan State','Penn State'],['Oregon','Washington'],['USC','UCLA'],['Wisconsin','Minnesota'],['Iowa','Nebraska'],['Illinois','Northwestern'],['Indiana','Purdue'],['Alabama','Auburn'],['Georgia','Florida'],['Texas','Texas A&M'],['Ole Miss','Mississippi State'],['Tennessee','Vanderbilt'],['Arkansas','Missouri'],['Kentucky','South Carolina'],['North Carolina','Duke'],['Virginia','Virginia Tech'],['California','Stanford'],['NC State','Wake Forest'],['Miami','Florida State'],['Arizona','Arizona State'],['BYU','Utah'],['Kansas','Kansas State'],['Baylor','TCU'],['Houston','Texas Tech'],['Army','Navy'],['Memphis','Tulane'],['USF','Florida Atlantic'],['Rice','UTSA'],['Ohio','Miami (OH)'],['Akron','Kent State'],['Bowling Green','Toledo'],['Central Michigan','Western Michigan'],['Nevada','UNLV'],['New Mexico','UTEP'],['Oregon State','Washington State'],['Boise State','Fresno State'],['Georgia Southern','Appalachian State'],['Louisiana','Louisiana-Monroe'],['Troy','South Alabama'],['FIU','Liberty']];
+const CROSS_RIVALS=[['Notre Dame','USC'],['Florida','Florida State'],['Clemson','South Carolina'],['Georgia','Georgia Tech'],['Kentucky','Louisville'],['Iowa','Iowa State'],['Colorado','Colorado State'],['Air Force','Navy']];
+const idsByName=Object.fromEntries(TEAMS.map(t=>[t.name,t.id]));
+let S=null;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const rnd=()=>Math.random(),rand=(a,b)=>Math.floor(rnd()*(b-a+1))+a,pick=a=>a[rand(0,a.length-1)],mean=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nameGen=()=>pick(FIRST)+' '+pick(LAST);
+const school=id=>S.teams[id],rec=t=>`${t.w}-${t.l}`;
+const grade=n=>GRADES[clamp(Math.round(n),0,12)];
+const rating=n=>42+n*4.7;
+const percent=n=>`${+(n*100).toFixed(2)}%`;
+const offerChance=(prestige,count)=>count===0?0:clamp((11-count)/10,0,1)*prestige/100;
+function player(pos,level,yr=1){return {id:++S.uid,name:nameGen(),pos,level:clamp(Math.round(level),0,12),yr};}
+function refresh(t){let u=Object.fromEntries(POSITIONS.map(p=>[p,rating(t.starters[p].level)]));t.off=Math.round(u.QB*.25+u.RB*.15+u.WR*.20+u.TE*.10+u.OL*.30);t.def=Math.round(u.DL*.34+u.LB*.28+u.DB*.38);t.ovr=Math.round(t.off*.47+t.def*.47+u.K*.035+u.P*.025);}
+function teamGrade(t){return grade((t.ovr-42)/4.7);}
+function initialLevel(p){return clamp(Math.round(2+(p-45)*.145)+rand(-2,2),1,12);}
+function resetStats(t){Object.assign(t,{w:0,l:0,cw:0,cl:0,pf:0,pa:0,quality:0,sos:0,games:[],title:false});}
+function log(msg){S.feed.unshift(msg);S.feed=S.feed.slice(0,50);}
+function newGame(id){if(!META[id])throw Error('Unknown team');S={version:VERSION,uid:0,year:2026,user:id,phase:'recruiting',teams:{},prospects:[],selected:[],results:[],growth:[],history:[],feed:[],week:0,schedule:[],post:null};for(const m of TEAMS){let t={id:m.id,prestige:m.prestige,starters:{},reserves:[]};for(let p of POSITIONS)t.starters[p]=player(p,initialLevel(m.prestige),rand(1,4));for(let i=0;i<2;i++)t.reserves.push(player(pick(POSITIONS),initialLevel(m.prestige)-1,rand(1,3)));resetStats(t);refresh(t);S.teams[m.id]=t;}S.prospects=makeProspects();log(`Welcome to ${META[id].name}. Build your first class.`);}
+function recruitGrade(){let roll=rnd();return roll<.04?12:roll<.11?11:roll<.22?10:roll<.38?9:roll<.56?8:roll<.72?7:roll<.84?6:roll<.94?5:4;}
+function makeProspects(){return POSITIONS.map(p=>player(p,recruitGrade(),1));}
+function toggleOffer(id){if(S.phase!=='recruiting'||!S.prospects.some(p=>p.id===id))return;S.selected=S.selected.includes(id)?S.selected.filter(x=>x!==id):[...S.selected,id];}
+function addReserve(t,p){t.reserves.push(p);t.reserves.sort((a,b)=>b.level-a.level||a.yr-b.yr);return t.reserves.splice(2);}
+function sign(t,prospects,selected){let targets=prospects.filter(p=>selected.includes(p.id));let chance=offerChance(t.prestige,targets.length);let result=[];for(let p of targets){let roll=rnd(),success=roll<chance,old=t.starters[p.pos];let cut=[];if(success){t.starters[p.pos]=p;cut=addReserve(t,old);}result.push({player:p,old,success,chance,cut:cut.map(x=>x.name)});}refresh(t);return result;}
+function cpuTargets(t,prospects){let candidates=prospects.map(p=>({p,delta:p.level-t.starters[p.pos].level+(t.starters[p.pos].yr===4?.7:0)})).filter(x=>x.delta>0).sort((a,b)=>b.delta-a.delta);let n=Math.min(candidates.length,rand(1,4));return candidates.slice(0,n).map(x=>x.p.id);}
+function finishRecruiting(){if(S.phase!=='recruiting')return;S.results=sign(school(S.user),S.prospects,S.selected);for(let t of Object.values(S.teams)){if(t.id===S.user)continue;let prospects=makeProspects();sign(t,prospects,cpuTargets(t,prospects));}S.phase='signing';log(`Signing day: ${S.results.filter(x=>x.success).length} of ${S.results.length} targets signed.`);}
+function swapReserve(id){if(!['recruiting','signing'].includes(S.phase))return;let t=school(S.user),i=t.reserves.findIndex(p=>p.id===id);if(i<0)return;let p=t.reserves[i];t.reserves[i]=t.starters[p.pos];t.starters[p.pos]=p;refresh(t);log(`${p.name} is now the starting ${p.pos}.`);}
+function pairKey(a,b){return [a,b].sort().join('|');}
+function confRounds(conf){let ids=TEAMS.filter(t=>t.conf===conf).map(t=>t.id);let left=new Set(ids);let pairs=[];for(let [a,b] of RIVALRIES){a=idsByName[a];b=idsByName[b];if(left.has(a)&&left.has(b)){pairs.push([a,b]);left.delete(a);left.delete(b);}}let l=shuffle([...left]);if(l.length%2)l.push(null);for(let i=0;i<l.length;i+=2)pairs.push([l[i],l[i+1]]);pairs=shuffle(pairs);let ring=[...pairs.map(p=>p[0]),...pairs.map(p=>p[1]).reverse()];let rounds=[];for(let r=0;r<ring.length-1;r++){let games=[];for(let i=0;i<ring.length/2;i++){let a=ring[i],b=ring[ring.length-1-i];if(a&&b)games.push([a,b]);}rounds.push(games);ring.splice(1,0,ring.pop());}let n=Math.min(8,rounds.length);let selected=[...shuffle(rounds.slice(1)).slice(0,n-1),rounds[0]];if(ids.length===8){let split=selected.shift();selected.unshift(split.slice(0,2));selected.splice(selected.length-1,0,split.slice(2));}return selected;}
+function matchOpen(ids,used,force=[]){for(let trial=0;trial<250;trial++){let remaining=new Set(ids),pairs=[];for(let [a,b] of force){if(remaining.has(a)&&remaining.has(b)&&!used.has(pairKey(a,b))){pairs.push([a,b]);remaining.delete(a);remaining.delete(b);}}let ok=true;while(remaining.size){let a=pick([...remaining]);let opt=[...remaining].filter(b=>b!==a&&!used.has(pairKey(a,b))&&(META[a].conf!==META[b].conf||META[a].conf==='Independent'));if(!opt.length){ok=false;break;}let b=pick(opt);pairs.push([a,b]);remaining.delete(a);remaining.delete(b);}if(ok)return pairs;} // Extremely small unmatched groups can need a repeat/non-conference exception.
+ let l=shuffle(ids);let result=[];while(l.length){let a=l.pop();let i=l.findIndex(b=>!used.has(pairKey(a,b))&&META[a].conf!==META[b].conf);if(i<0)i=l.findIndex(b=>!used.has(pairKey(a,b)));if(i<0)i=0;let b=l.splice(i,1)[0];result.push([a,b]);}return result;}
+function makeSchedule(){let all=TEAMS.map(t=>t.id), used=new Set(), weeks=Array.from({length:12},()=>[]);let home=Object.fromEntries(all.map(id=>[id,0]));let cg={};for(let c of CONF.filter(c=>c!=='Independent'))cg[c]=confRounds(c);function add(w,a,b){let h=home[a]<home[b]?a:home[b]<home[a]?b:rnd()<.5?a:b;let away=h===a?b:a;weeks[w].push({id:`${w}-${h}-${away}`,week:w+1,h,a:away,conf:META[h].conf===META[away].conf&&META[h].conf!=='Independent',hs:null,as:null});home[h]++;used.add(pairKey(a,b));}
+ // Reserve conference opponents before choosing non-conference matchups.
+ for(let w=4;w<12;w++)for(let c of Object.keys(cg)){let r=cg[c][w-4];if(r)for(let [a,b] of r)add(w,a,b);}
+ for(let w of [4,5,6,7,8,9,10,11,0,1,2,3]){let present=new Set(weeks[w].flatMap(g=>[g.h,g.a]));let free=all.filter(id=>!present.has(id));let force=w===0?CROSS_RIVALS.map(([a,b])=>[idsByName[a],idsByName[b]]):[];for(let [a,b] of matchOpen(free,used,force))add(w,a,b);}return weeks;}
+function startSeason(){if(S.phase!=='signing')return;for(let t of Object.values(S.teams)){Object.assign(t,{w:0,l:0,cw:0,cl:0,pf:0,pa:0,quality:0,sos:0,games:[],title:false});refresh(t);}S.schedule=makeSchedule();S.phase='season';S.week=0;S.post=null;log(`${S.year} season underway.`);}
+function expected(h,a,neutral=false){let x=school(h),y=school(a);return (x.off-y.def+y.off*-1+x.def)*.59+(neutral?0:3.1);}
+function drives(off,def,home){let points=0,tds=0,fgs=0, diff=off-def;let td=clamp(.27+diff*.0105+home*.018,.055,.65);let fg=clamp(.14+diff*.0015,.055,.22);let poss=rand(10,13);for(let i=0;i<poss;i++){let r=rnd();if(r<td){points+=rnd()<.018?6:7;tds++;}else if(r<td+fg){points+=3;fgs++;}else if(r>.997)points+=2;}return {points,tds,fgs};}
+function play(g,neutral=false){if(g.hs!==null)return;let h=school(g.h),a=school(g.a);let hc=coachImpact(h),ac=coachImpact(a);let hd=drives(h.off+hc,a.def+ac,neutral?0:1),ad=drives(a.off+ac,h.def+hc,0);let hscore=hd.points,ascore=ad.points;let ot=false;if(hscore===ascore){ot=true;let prob=1/(1+Math.exp(-expected(g.h,g.a,neutral)/12));let d=rnd()<prob?hd:ad,extra=rnd()<.65?7:3;d.points+=extra;if(extra===7)d.tds++;else d.fgs++;hscore=hd.points;ascore=ad.points;}recordGamePlayers(h,a,hd,ad);recordGamePlayers(a,h,ad,hd);g.hs=hscore;g.as=ascore;g.ot=ot;g.winner=hscore>ascore?g.h:g.a;for(let [t,o,pf,pa] of [[h,a,hscore,ascore],[a,h,ascore,hscore]]){let win=pf>pa;t.w+=win?1:0;t.l+=win?0:1;if(g.conf){t.cw+=win?1:0;t.cl+=win?0:1;}t.pf+=pf;t.pa+=pa;t.sos+=o.ovr;t.quality+=win?Math.max(0,o.ovr-65)*.22:0;t.games.push({opp:o.id,pf,pa,home:t.id===g.h,neutral,conf:g.conf,label:g.label||`Week ${g.week}`,ot});}if(g.h===S.user||g.a===S.user){let t=school(S.user),other=g.h===S.user?a:h;let our=g.h===S.user?hscore:ascore,opp=g.h===S.user?ascore:hscore;log(`${g.label||'Week '+g.week}: ${our>opp?'W':'L'} ${our}–${opp} ${neutral?'vs.':g.h===S.user?'vs.':'at'} ${META[other.id].name}${ot?' (OT)':''}.`);}}
+function pollScore(t){let n=t.w+t.l;if(!n)return t.ovr+ t.prestige*.13;let win=t.w/n;return t.ovr*.39+win*52+Math.min(n,12)*.6+t.quality*.36+(t.sos/n-70)*.55+clamp((t.pf-t.pa)/n,-25,25)*.13+(t.title?3:0);}
+function rankings(){let champ=S.post?.champion;return Object.values(S.teams).sort((a,b)=>(b.id===champ)-(a.id===champ)||pollScore(b)-pollScore(a)||b.ovr-a.ovr);}
+function conference(conf){let ts=Object.values(S.teams).filter(t=>META[t.id].conf===conf);let pct=t=>t.cw/(t.cw+t.cl||1);ts.sort((a,b)=>pct(b)-pct(a)||pollScore(b)-pollScore(a));for(let i=0;i<ts.length;){let j=i+1;while(j<ts.length&&pct(ts[j])===pct(ts[i]))j++;let group=ts.slice(i,j);let set=new Set(group.map(t=>t.id));const h2h=t=>{let games=t.games.filter(g=>g.conf&&set.has(g.opp));return games.length?games.filter(g=>g.pf>g.pa).length/games.length:.5};group.sort((a,b)=>h2h(b)-h2h(a)||pollScore(b)-pollScore(a));ts.splice(i,group.length,...group);i=j;}return ts;}
+function simWeek(){if(S.phase!=='season')return;for(let g of S.schedule[S.week])play(g);S.week++;if(S.week===12)beginPost();}
+function postGame(h,a,label,conf=false){return {id:`post-${label}-${h}-${a}`,h,a,hs:null,as:null,conf,label};}
+function beginPost(){S.phase='postseason';let games=CONF.filter(c=>c!=='Independent').map(c=>{let [a,b]=conference(c);return postGame(a.id,b.id,c+' Championship');});S.post={stage:'conference',games,rounds:[],champs:[],seeds:[],bowlGames:[],champion:null};log('Regular season complete. Conference championship weekend is next.');}
+function postseasonAdvance(){if(S.phase!=='postseason')return;let p=S.post;for(let g of p.games)play(g,p.stage!=='first');if(p.stage==='conference'){p.champs=p.games.map(g=>g.winner);for(let id of p.champs)school(id).title=true;p.rounds.push({name:'Conference championships',games:p.games});let order=rankings().map(t=>t.id);let auto=[...p.champs].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).slice(0,5);let qualify=[...auto];for(let id of order)if(!qualify.includes(id)&&qualify.length<12)qualify.push(id);qualify.sort((a,b)=>order.indexOf(a)-order.indexOf(b));p.seeds=qualify;let bowls=order.filter(id=>!qualify.includes(id)&&school(id).w>=6).slice(0,80);for(let i=0;i+1<bowls.length;i+=2){p.bowlGames.push(postGame(bowls[i],bowls[i+1],BOWL_NAMES[i/2]));}p.stage='first';p.games=[postGame(qualify[4],qualify[11],'Playoff first round'),postGame(qualify[5],qualify[10],'Playoff first round'),postGame(qualify[6],qualify[9],'Playoff first round'),postGame(qualify[7],qualify[8],'Playoff first round')];log(`${META[qualify[0]].name} earns the No. 1 playoff seed.`);}
+ else if(p.stage==='first'){for(let g of p.bowlGames)play(g,true);p.rounds.push({name:'First round',games:p.games});let w=p.games.map(g=>g.winner),s=p.seeds;p.stage='quarter';p.games=[postGame(s[0],w[3],'Quarterfinal · Daisy Bowl'),postGame(s[3],w[0],'Quarterfinal · Amber Bowl'),postGame(s[1],w[2],'Quarterfinal · Citrus Grove Bowl'),postGame(s[2],w[1],'Quarterfinal · Copper Bowl')];}
+ else if(p.stage==='quarter'){p.rounds.push({name:'Quarterfinals',games:p.games});let w=p.games.map(g=>g.winner);p.stage='semi';p.games=[postGame(w[0],w[1],'Semifinal · Magnolia Bowl'),postGame(w[2],w[3],'Semifinal · Golden Plains Bowl')];}
+ else if(p.stage==='semi'){p.rounds.push({name:'Semifinals',games:p.games});p.stage='final';p.games=[postGame(p.games[0].winner,p.games[1].winner,'National Championship')];}
+ else{p.rounds.push({name:'National championship',games:p.games});p.champion=p.games[0].winner;S.phase='complete';completeSeason();}}
+function completeSeason(){let t=school(S.user);let rank=rankings().findIndex(x=>x.id===S.user)+1;let h={year:S.year,w:t.w,l:t.l,cw:t.cw,cl:t.cl,rank:S.post.champion===S.user?1:rank,confTitle:t.title,champ:S.post.champion===S.user,national:S.post.champion,signed:S.results.filter(x=>x.success).length,off:t.off,def:t.def,prestigeBefore:t.prestige,pf:t.pf,pa:t.pa,ovr:t.ovr,playoff:S.post.seeds.includes(S.user)};for(let team of Object.values(S.teams)){let before=team.prestige;let regWins=team.games.slice(0,12).filter(g=>g.pf>g.pa).length;let delta=(regWins-6)+(team.title?3:0)+(S.post.champion===team.id?5:0);team.prestige=clamp(before+delta,30,99);if(team.id===S.user){h.prestigeAfter=team.prestige;h.prestigeChange=team.prestige-before;}}S.history.unshift(h);log(`${META[S.post.champion].name} wins the national championship. Your season: ${rec(t)}.`);}
+function nextYear(){if(S.phase!=='complete')return;S.growth=[];for(let t of Object.values(S.teams)){let user=t.id===S.user;for(let pos of POSITIONS){let p=t.starters[pos];if(p.yr===4){if(user)S.growth.push({name:p.name,pos,from:p.level,to:null,status:'Graduated'});delete t.starters[pos];}else{let old=p.level;p.level=Math.min(12,p.level+rand(0,2));p.yr++;if(user)S.growth.push({name:p.name,pos,from:old,to:p.level,status:'Starter'});}}t.reserves=t.reserves.filter(p=>{if(p.yr===4){if(user)S.growth.push({name:p.name,pos:p.pos,from:p.level,to:null,status:'Graduated (reserve)'});return false;}let old=p.level;p.level=Math.min(12,p.level+rand(0,2));p.yr++;if(user)S.growth.push({name:p.name,pos:p.pos,from:old,to:p.level,status:'Reserve'});return true;});for(let pos of POSITIONS){if(!t.starters[pos]){let idx=t.reserves.findIndex(p=>p.pos===pos);let p=idx>=0?t.reserves.splice(idx,1)[0]:player(pos,clamp(initialLevel(t.prestige)-3,1,7),1);t.starters[pos]=p;if(user)S.growth.push({name:p.name,pos,from:null,to:p.level,status:idx>=0?'Promoted reserve':'New walk-on'});}}resetStats(t);refresh(t);}S.year++;S.phase='recruiting';S.prospects=makeProspects();S.selected=[];S.results=[];S.week=0;S.schedule=[];S.post=null;log(`${S.year} offseason. Player development complete.`);}
+function simRest(){while(S.phase==='season')simWeek();while(S.phase==='postseason')postseasonAdvance();}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(S));return true;}catch(e){return false;}}
+function validateSave(data){return data&&data.version===VERSION&&META[data.user]&&Object.keys(data.teams||{}).length===TEAMS.length&&TEAMS.every(t=>data.teams[t.id]&&POSITIONS.every(p=>data.teams[t.id].starters?.[p])&&Array.isArray(data.teams[t.id].reserves)&&data.teams[t.id].reserves.length<=2)&&['recruiting','signing','season','postseason','complete'].includes(data.phase)&&Array.isArray(data.prospects)&&Array.isArray(data.history)&&Array.isArray(data.feed)&&Number.isInteger(data.year);}
+function load(){try{let data=JSON.parse(localStorage.getItem(STORAGE)||'null');if(validateSave(data)){S=data;return true;}}catch(e){}return false;}
+
+const $=id=>document.getElementById(id);
+let tab='recruiting',setupConf='All conferences',setupQuery='',chosen='michigan',standConf='',saveOK=true;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const teamName=id=>esc(META[id]?.name||id);
+const sw=id=>`<span class="swatch" style="--school:${META[id].color}"></span>`;
+const gradeTag=n=>`<span class="grade ${grade(n).charAt(0).toLowerCase()}">${grade(n)}</span>`;
+const yearName=n=>['','FR','SO','JR','SR'][n]||'';
+const signedCount=()=>S.results.filter(r=>r.success).length;
+const pctPrestige=t=>(t.prestige/100).toFixed(2);
+const diffTag=d=>`<span class="${d>0?'good':d<0?'bad':'muted'}">${d>0?'+':''}${d}</span>`;
+function phaseName(){return {recruiting:'Offseason recruiting',signing:'Recruiting results',season:`Regular season · Week ${S.week+1}`,postseason:'Postseason · '+({conference:'Conference titles',first:'Playoff round 1',quarter:'Quarterfinals',semi:'Semifinals',final:'National championship'}[S.post?.stage]||''),complete:'Season complete'}[S.phase];}
+function btn(label,act,cls='',disabled=false){return `<button type="button" class="${cls}" data-action="${act}" ${disabled?'disabled':''}>${label}</button>`;}
+function panel(title,content,right=''){return `<section class="panel"><div class="panel-title"><h2>${title}</h2>${right}</div>${content}</section>`;}
+function table(head,rows){return `<div class="scroll"><table class="data"><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;}
+function renderSetup(){document.documentElement.style.setProperty('--team','#00274c');document.documentElement.style.setProperty('--accent','#ffcb05');document.documentElement.style.setProperty('--team-text','#ffffff');$('header-actions').innerHTML=btn('Import save','import','small light');$('app').innerHTML=`<section class="setup"><div class="eyebrow">The Victors’ Desk presents</div><h1>Saturday Recruiting</h1><p class="intro">A college football dynasty built around one decision: who do you recruit? Pick a real program, improve your starters, and instantly simulate your way to a national championship.</p><div class="panel pad" style="margin-top:20px"><h2>Choose your program</h2><p class="note">138 FBS schools · 2026 conference alignment · fictional players</p><div class="form-row"><label>Coach name<input id="coach-name" maxlength="48" value="${esc(setupCoach)}" placeholder="Your name"></label><label>Conference<select id="setup-conf">${['All conferences',...CONF].map(c=>`<option ${setupConf===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Find a school<input id="setup-query" placeholder="Search schools…" value="${esc(setupQuery)}"></label></div><div class="schools" id="schools"></div><div class="actions" style="padding-left:0;padding-right:0;margin-top:15px"><div id="chosen-info"></div>${btn('Start dynasty','start','primary push')}</div></div><p class="note">No logos, no injuries, no play-calling, no competing offers. All results and ratings are simulated.</p></section>`;renderSchools();}
+function renderSchools(){const schools=TEAMS.filter(t=>(setupConf==='All conferences'||t.conf===setupConf)&&t.name.toLowerCase().includes(setupQuery.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name));$('schools').innerHTML=schools.length?schools.map(t=>`<button class="school ${chosen===t.id?'selected':''}" style="--school:${t.color}" data-action="choose:${t.id}" aria-pressed="${chosen===t.id}"><span class="details"><strong>${esc(t.name)}</strong><small>${esc(t.conf)}</small></span><strong>${(t.prestige/100).toFixed(2)}</strong></button>`).join(''):'<p class="empty">No schools match.</p>';$('chosen-info').innerHTML=`<strong>${sw(chosen)}${teamName(chosen)}</strong><br><small>Starting prestige ${(META[chosen].prestige/100).toFixed(2)}</small>`;}
+function saveRender(){saveOK=save();render();}
+function currentTab(){if(tab==='recruiting'&&!['recruiting','signing'].includes(S.phase))return 'schedule';return tab;}
+function mainButton(){switch(S.phase){case'recruiting':return btn('Recruiting board','tab:recruiting','light');case'signing':return btn('Start season','season-start','light');case'season':return btn('Sim next game','week','light');case'postseason':return btn('Sim next round','post','light');case'complete':return btn('Next offseason','next','light');}}
+function render(){if(!S){renderSetup();return;}let t=school(S.user),m=META[S.user];document.documentElement.style.setProperty('--team',m.color);document.documentElement.style.setProperty('--accent',m.accent);let rgb=m.color.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);document.documentElement.style.setProperty('--team-text',.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?'#182536':'#ffffff');$('header-actions').innerHTML=`<span class="eyebrow" id="save-status">${saveOK?'Autosaved':'Save unavailable'}</span>${btn('Export save','export','small light')}${btn('Import save','import','small light')}${btn('New game','reset','small light')}`;tab=currentTab();let rank=rankings().findIndex(x=>x.id===S.user)+1;let recDisplay=['recruiting','signing'].includes(S.phase)?'0–0':rec(t);let rankDisplay=['recruiting','signing'].includes(S.phase)?'—':'#'+rank;let tabs=[['recruiting','Recruiting'],['roster','Roster'],['schedule','Schedule'],['standings','Standings'],['history','History'],['coaches','Coaches'],['awards','Awards'],['hof','Hall of Fame'],['bowls','Bowls'],['jobs','Jobs']].filter(x=>x[0]!=='recruiting'||['recruiting','signing'].includes(S.phase));$('app').innerHTML=`<section class="hero"><div><div class="phase">${S.year} · ${phaseName()}</div><h1>${teamName(t.id)}</h1><p>${esc(m.conf)} · Coach ${esc(userCoach().name)} · Age ${userCoach().age}</p></div><div>${mainButton()}</div></section><section class="stats">${[['School prestige',pctPrestige(t)],['Coach prestige',userCoach().prestige],['Record',recDisplay],['Overall',teamGrade(t)],['Offense',grade((t.off-42)/4.7)],['Rank',rankDisplay]].map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</section><nav class="tabs" aria-label="Game screens">${tabs.map(([key,label])=>btn(label,'tab:'+key,key===tab?'active':'')).join('')}</nav><div id="view"></div>`;({recruiting:renderRecruiting,roster:renderRoster,schedule:renderSchedule,standings:renderStandings,history:renderHistory,coaches:renderCoaches,awards:renderAwards,hof:renderHof,bowls:renderBowls,jobs:renderJobs}[tab]||renderSchedule)();}
+function feed(){return panel('Activity',`<ul class="feed">${S.feed.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);}
+function reserves(){let t=school(S.user);return panel('Reserves',`<div class="panel-body note">${t.reserves.length}/2 flexible slots. Reserves do not affect game simulation. Swap a matching position during the offseason.</div>${t.reserves.map(p=>`<div class="reserve-line"><div>${posChip(p.pos)}${playerLink(p)}<br><span class="muted">${yearName(p.yr)}</span></div>${gradeTag(p.level)}${['recruiting','signing'].includes(S.phase)?btn('Start','swap:'+p.id,'small'):''}</div>`).join('')||'<div class="empty">No reserves.</div>'}`);}
+function rules(t){return panel('Recruiting odds',`<div class="rules"><p>Each offer is rolled <strong>independently</strong>. Your prestige is <strong>${pctPrestige(t)}</strong>.</p><p class="note">Probability = (100% − 10 percentage points for each additional offer) × prestige.</p>${table(['Targets','Chance each'],Array.from({length:10},(_,i)=>`<tr ${S.selected.length===i+1?'class="highlight"':''}><td>${i+1}</td><td>${percent(offerChance(t.prestige,i+1))}</td></tr>`))}<p class="note">Successful recruits immediately replace the starter. Displaced players may occupy one of two reserve slots.</p></div>`);}
+function renderRecruiting(){let t=school(S.user);if(S.phase==='signing'){let rows=S.results.map(r=>`<tr><td>${posChip(r.player.pos)}${esc(r.player.name)} ${gradeTag(r.player.level)}</td><td>${percent(r.chance)}</td><td class="${r.success?'good':'bad'}">${r.success?'SIGNED':'DECLINED'}</td><td>${esc(t.starters[r.player.pos].name)}</td></tr>`);$('view').innerHTML=`<div class="two"><div>${panel('Signing results',`<div class="recruit-summary"><div class="metric"><span>Signed</span><b>${signedCount()} / ${S.results.length}</b></div><div class="metric"><span>Team grade</span><b>${teamGrade(t)}</b></div></div>${rows.length?table(['Recruit','Chance','Result','Starter now'],rows):'<div class="empty">No offers made this offseason.</div>'}<div class="actions">${btn('View roster','tab:roster')}${btn('Start season','season-start','primary push')}</div>`)}${rosterPanel(t)}</div><aside>${reserves()}${feed()}</aside></div>`;return;}
+let n=S.selected.length,prob=offerChance(t.prestige,n);let rows=S.prospects.map(p=>{let incumbent=t.starters[p.pos],selected=S.selected.includes(p.id),delta=p.level-incumbent.level;return `<tr class="${selected?'selected':''}"><td>${posChip(p.pos)}${playerLink(incumbent)}<br><small>${yearName(incumbent.yr)}</small></td><td>${gradeTag(incumbent.level)}</td><td><strong>${esc(p.name)}</strong></td><td>${gradeTag(p.level)}</td><td>${diffTag(delta)}</td><td>${btn(selected?'Selected':'Offer','offer:'+p.id,'offer '+(selected?'on':''))}</td></tr>`;});$('view').innerHTML=`<div class="two"><div>${panel(`${S.year} recruiting class`,`<div class="panel-body"><p style="margin:0">Choose any of the ten available recruits. Every position has one candidate. More offers reduce the chance of signing each player.</p></div><div class="recruit-summary"><div class="metric"><span>Selected</span><b>${n} / 10</b></div><div class="metric"><span>Chance per offer</span><b>${n?percent(prob):'—'}</b></div><div class="metric"><span>Expected signings</span><b>${(n*prob).toFixed(2)}</b></div></div>${table(['Current starter','Grade','Available recruit','Grade','Change','Offer'],rows)}<div class="actions">${btn('Clear offers','clear','',!n)}<span class="note">${n?'Each player has their own signing roll.':'Select recruits or skip this class.'}</span>${btn(n?'Submit '+n+' offer'+(n===1?'':'s'):'Skip recruiting','submit','primary push')}</div>`)}${growthPanel()}</div><aside>${rules(t)}${reserves()}${feed()}</aside></div>`;}
+function growthPanel(){return S.growth.length?panel('Offseason development',table(['Player','Previous','New','Change / status'],S.growth.map(g=>`<tr><td>${posChip(g.pos)}${esc(g.name)}</td><td>${g.from===null?'—':gradeTag(g.from)}</td><td>${g.to===null?'—':gradeTag(g.to)}</td><td>${g.from!==null&&g.to!==null?diffTag(g.to-g.from):esc(g.status)}</td></tr>`))):'';}
+function rosterPanel(t){return panel('Starting lineup',table(['Position','Player','Year','Grade'],POSITIONS.map(pos=>{let p=t.starters[pos];return `<tr><td class="pos">${pos} <small>${POS_NAMES[pos]}</small></td><td><strong>${esc(p.name)}</strong></td><td>${yearName(p.yr)}</td><td>${gradeTag(p.level)}</td></tr>`;})));}
+function renderRoster(){let t=school(S.user);$('view').innerHTML=`<div class="two"><div>${rosterPanel(t)}${growthPanel()}</div><aside>${panel('Team grades',`<div class="panel-body">${[['Offense',t.off],['Defense',t.def],['Overall',t.ovr]].map(([label,x])=>`<div class="split" style="padding:8px 0"><strong>${label}</strong>${gradeTag((x-42)/4.7)}</div>`).join('')}<p class="note">Only the ten starters count. WR, OL, DL, LB and DB represent entire position units for simplicity.</p></div>`)}${reserves()}${feed()}</aside></div>`;}
+function gameRow(g,idx){let own=g.h===S.user,opp=own?g.a:g.h,our=own?g.hs:g.as,them=own?g.as:g.hs,done=g.hs!==null;return `<tr><td>${idx}</td><td>${own?'vs.':'at'} ${sw(opp)}<strong>${teamName(opp)}</strong></td><td>${g.conf?'Conference':'Nonconference'}</td><td>${teamGrade(school(opp))}</td><td>${done?`<span class="${our>them?'good':'bad'}">${our>them?'W':'L'} ${our}–${them}${g.ot?' OT':''}</span>`:'—'}</td></tr>`;}
+function bracket(){let p=S.post;if(!p)return '';let rounds=p.rounds.filter(r=>r.name!=='Conference championships');if(p.stage!=='conference'&&S.phase!=='complete')rounds=[...rounds,{name:{first:'First round',quarter:'Quarterfinals',semi:'Semifinals',final:'National championship'}[p.stage],games:p.games}];return p.seeds.length?panel('National playoff',`<div class="panel-body note">${p.seeds.map((id,i)=>`${i+1}. ${teamName(id)}`).join(' · ')}</div><div class="bracket">${rounds.map(r=>`<div class="round"><h3>${r.name}</h3>${r.games.map(g=>`<div class="match"><div class="${g.winner===g.h?'winner':''}"><span>${teamName(g.h)}</span><span>${g.hs??'—'}</span></div><div class="${g.winner===g.a?'winner':''}"><span>${teamName(g.a)}</span><span>${g.as??'—'}</span></div></div>`).join('')}</div>`).join('')}</div>`):'';}
+function renderSchedule(){let t=school(S.user),regular=S.schedule.map((week,i)=>{let g=week.find(x=>x.h===S.user||x.a===S.user);return g?gameRow(g,i+1):'';});let past=t.games.slice(12);let next=S.phase==='season'?S.schedule[S.week].find(g=>g.h===S.user||g.a===S.user):null;let controls=S.phase==='season'?`${btn('Sim next game','week','primary')}${btn('Sim entire season','rest')}`:S.phase==='postseason'?`${btn('Sim next round','post','primary')}${btn('Sim rest of postseason','rest')}`:S.phase==='complete'?btn('Begin next offseason','next','primary'):btn('Go to recruiting','tab:recruiting','primary');let outcome=S.phase==='complete'?`<div class="champ"><strong>${S.post.champion===S.user?'National champions!':teamName(S.post.champion)+' wins the national championship.'}</strong><p>${teamName(t.id)} finishes ${rec(t)} · Prestige ${pctPrestige(t)} (${S.history[0].prestigeChange>=0?'+':''}${S.history[0].prestigeChange} pts)</p></div>`:'';$('view').innerHTML=`${outcome}<div class="two"><div>${panel(`${S.year} schedule`,`${next?`<div class="panel-body"><strong>Next: ${next.h===S.user?'vs.':'at'} ${teamName(next.h===S.user?next.a:next.h)}</strong><p class="note">Week ${S.week+1} · Results appear instantly.</p></div>`:''}${S.phase==='postseason'?`<div class="panel-body"><strong>${phaseName()}</strong><p class="note">All matchups in this round resolve together.</p></div>`:''}${regular.length?table(['Week','Opponent','Type','Grade','Result'],regular):'<div class="empty">Your schedule is generated after recruiting.</div>'}<div class="actions">${controls}</div>`)}${past.length&&S.schedule.length?panel('Postseason results',table(['Round','Opponent','Result'],past.map(g=>`<tr><td>${esc(g.label)}</td><td>${sw(g.opp)}${teamName(g.opp)}</td><td class="${g.pf>g.pa?'good':'bad'}">${g.pf>g.pa?'W':'L'} ${g.pf}–${g.pa}${g.ot?' OT':''}</td></tr>`))):''}${S.post?.stage==='conference'?panel('Conference title games',table(['Championship','Team 1','Team 2'],S.post.games.map(g=>`<tr><td>${esc(g.label)}</td><td>${teamName(g.h)}</td><td>${teamName(g.a)}</td></tr>`))):''}${bracket()}</div><aside>${panel('Season summary',`<div class="panel-body"><div class="split"><span>Conference</span><strong>${t.cw}–${t.cl}</strong></div><div class="split"><span>Points scored</span><strong>${t.pf}</strong></div><div class="split"><span>Points allowed</span><strong>${t.pa}</strong></div><p class="note">National rankings and conference standings update with each simulated week.</p></div>`)}${feed()}</aside></div>`;}
+function renderStandings(){let m=META[S.user];if(!standConf)standConf=m.conf;let ts=standConf==='Top 25'?rankings().slice(0,25):standConf==='All FBS'?rankings():standConf==='Independent'?rankings().filter(t=>META[t.id].conf==='Independent'):conference(standConf);let national=new Map(rankings().map((t,i)=>[t.id,i+1]));$('view').innerHTML=panel(standConf==='Top 25'?'National Top 25':standConf==='All FBS'?'All FBS rankings':esc(standConf)+' standings',table(['Rank','School','Overall','Conf.','Grade','Prestige','PF','PA'],ts.map(t=>`<tr class="${t.id===S.user?'highlight':''}"><td>${national.get(t.id)}</td><td>${sw(t.id)}<strong>${teamName(t.id)}</strong>${t.title?' <span class="pill">Champion</span>':''}</td><td>${['recruiting','signing'].includes(S.phase)?'0–0':rec(t)}</td><td>${['recruiting','signing'].includes(S.phase)?'0–0':t.cw+'–'+t.cl}</td><td>${teamGrade(t)}</td><td>${pctPrestige(t)}</td><td>${['recruiting','signing'].includes(S.phase)?0:t.pf}</td><td>${['recruiting','signing'].includes(S.phase)?0:t.pa}</td></tr>`)),`<label class="sr-only" for="stand-conf">Conference</label><select class="filter" id="stand-conf">${['Top 25','All FBS',...CONF].map(c=>`<option ${c===standConf?'selected':''}>${esc(c)}</option>`).join('')}</select>`);}
+function renderHistory(){let h=S.history, wins=h.reduce((x,y)=>x+y.w,0),loss=h.reduce((x,y)=>x+y.l,0);$('view').innerHTML=`${panel('Dynasty history',`<div class="recruit-summary"><div class="metric"><span>Career record</span><b>${wins}–${loss}</b></div><div class="metric"><span>Conference titles</span><b>${h.filter(x=>x.confTitle).length}</b></div><div class="metric"><span>National titles</span><b>${h.filter(x=>x.champ).length}</b></div></div>${h.length?table(['Season','School','Record','Conf.','Rank','Recruits','Prestige','Titles','National champion'],h.map(x=>`<tr><td><strong>${x.year}</strong></td><td>${teamName(x.team||S.user)}</td><td>${x.w}–${x.l}</td><td>${x.cw}–${x.cl}</td><td>#${x.rank}</td><td>${x.signed}</td><td>${(x.prestigeBefore/100).toFixed(2)} → ${(x.prestigeAfter/100).toFixed(2)}</td><td>${x.champ?'National':x.confTitle?'Conference':x.playoff?'Playoff':'—'}</td><td>${teamName(x.national)}</td></tr>`)):'<div class="empty">Complete a season to begin your history.</div>'}`)}${panel('Prestige rules',`<div class="panel-body"><p>Each regular-season win above six adds one prestige point; each win below six costs one. A conference title adds three points, and a national title adds five more. Prestige stays between 0.30 and 0.99.</p><p class="note">Players advance one year each offseason and independently improve 0, 1, or 2 letter-grade steps, capped at A+. Seniors graduate after their fourth season. Eligible reserves fill vacancies before fictional walk-ons are created.</p></div>`)}`;}
+function modal(title,body,action,label){$('modal-root').innerHTML=`<div class="modal-back"><section class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><p>${esc(body)}</p><div class="actions">${btn('Cancel','close-modal')}${btn(label,action,'primary push')}</div></section></div>`;}
+function closeModal(){$('modal-root').innerHTML='';}
+function exportSave(){let blob=new Blob([JSON.stringify(S)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=`saturday-recruiting-${S.user}-${S.year}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function action(raw){let [a,b]=raw.split(':');switch(a){case'choose':chosen=b;renderSchools();return;case'start':newGame(chosen);tab='recruiting';standConf='';saveRender();return;case'tab':tab=b;render();return;case'offer':toggleOffer(+b);break;case'clear':S.selected=[];break;case'submit':modal('Finalize recruiting?',S.selected.length?`You are making ${S.selected.length} independent offers at ${percent(offerChance(school(S.user).prestige,S.selected.length))} each. Signed players will become starters.`:'You are skipping recruiting for this year.','confirm-submit','Confirm');return;case'confirm-submit':closeModal();finishRecruiting();tab='recruiting';break;case'swap':swapReserve(+b);break;case'season-start':startSeason();tab='schedule';break;case'week':simWeek();tab='schedule';break;case'post':postseasonAdvance();tab='schedule';break;case'rest':simRest();tab='schedule';break;case'next':if(S.phase==='complete'&&!S.jobDecision){tab='jobs';render();return;}nextYear();tab='recruiting';break;case'export':exportSave();return;case'import':$('import-save').click();return;case'reset':modal('Start a new dynasty?','This replaces your local save. Export your current dynasty first if you want to keep it.','confirm-reset','New game');return;case'confirm-reset':closeModal();try{localStorage.removeItem(STORAGE);}catch(e){}try{window.__vdAccountWipe&&window.__vdAccountWipe();}catch(e){}S=null;renderSetup();return;case'close-modal':closeModal();return;default:return;}saveRender();}
+// Career expansion: original fictional coaches, bowls, statistics and awards.
+const BOWL_NAMES=['Harbor Lights Bowl','Sunshine Grove Bowl','Peach Orchard Bowl','Cottonfield Bowl','Desert Star Bowl','Cypress Bowl','Founders Bell Bowl','Mountain West Classic Bowl','Gulf Coast Bowl','Blue Ridge Vista Bowl','Palm Coast Bowl','Evergreen Summit Bowl','Red Rock Bowl','Music City Classic Bowl','Bayfront Bowl','Pioneer Ridge Bowl','Prairie Lantern Bowl','Lakefront Bowl','River City Bowl','Lone Prairie Bowl','Coastal Classic Bowl','Pine Forest Bowl','Silver State Bowl','Ocean Breeze Bowl','Golden Gate Classic Bowl','Heartland Harvest Bowl','Painted Canyon Bowl','Orange Orchard Bowl','Great Lakes Bowl','Crescent City Bowl','Capitol Lantern Bowl','High Plains Bowl','Steel Valley Bowl','Atlantic Shore Bowl','Maple Ridge Bowl','Sunset Mesa Bowl','Winter Harbor Bowl','Garden Shore Bowl','Southern Cross Bowl','Frontier Trail Bowl'];
+let setupCoach='Coach Taylor',coachSearch='',coachFilter='All coaches',awardYear=0,hofSearch='';
+const copy=x=>JSON.parse(JSON.stringify(x));
+const COACH_POINTS={win:1,ten:5,appearance:10,playoffWin:5,bowlWin:2,national:25};
+const STAT_KEYS={QB:['gp','comp','att','passYds','passTD','int','rushYds','rushTD'],RB:['gp','carries','rushYds','rushTD','rec','recYds','recTD'],WR:['gp','rec','recYds','recTD'],TE:['gp','rec','recYds','recTD'],OL:['gp','blocks','sacksAllowed','pancakes'],DL:['gp','tackles','tfl','sacks','ff'],LB:['gp','tackles','tfl','sacks','int','ff'],DB:['gp','tackles','int','pd','ff'],K:['gp','fgm','fga','xpm','xpa','points'],P:['gp','punts','puntYds','inside20']};
+const STAT_LABEL={gp:'Games',comp:'Completions',att:'Attempts',passYds:'Pass yards',passTD:'Pass TD',int:'INT',rushYds:'Rush yards',rushTD:'Rush TD',carries:'Carries',rec:'Receptions',recYds:'Rec yards',recTD:'Rec TD',blocks:'Block snaps',sacksAllowed:'Sacks allowed',pancakes:'Pancakes',tackles:'Tackles',tfl:'TFL',sacks:'Sacks',ff:'Forced fumbles',pd:'Pass breakups',fgm:'FG made',fga:'FG attempts',xpm:'XP made',xpa:'XP attempts',points:'Points',punts:'Punts',puntYds:'Punt yards',inside20:'Inside 20'};
+function makeCoach(state,t,opts={}){let age=opts.age??rand(31,69),prestige=opts.prestige??clamp(Math.round(t.prestige*.68+age*.44-12+rand(-9,9)),25,98);let id='c'+(++state.coachUid);return {id,name:opts.name||nameGen(),age,prestige,school:t.id,active:true,user:!!opts.user,w:0,l:0,pw:0,pl:0,bw:0,bl:0,ten:0,appearances:0,confTitles:0,national:0,points:0,seasons:[],jobs:[{team:t.id,from:state.year,to:null}],retiredYear:null};}
+function initCareer(state,legacy=false){state.version=3;state.coachUid=0;state.coaches={};state.alumni={};state.hof=[];state.awards=[];state.jobOffers=[];state.jobDecision=null;state.carousel=[];state.legacy=legacy;for(let t of Object.values(state.teams)){let isUser=t.id===state.user,c=makeCoach(state,t,isUser?{age:30,prestige:40,name:legacy?'Your Coach':setupCoach.trim().slice(0,48)||'Your Coach',user:true}:{});state.coaches[c.id]=c;t.coach=c.id;if(isUser)state.userCoach=c.id;for(let p of [...Object.values(t.starters),...t.reserves])if(isUser)p.tracked=true;}if(legacy){let c=state.coaches[state.userCoach];for(let h of [...state.history].reverse()){h.team=state.user;c.w+=h.w;c.l+=h.l;c.ten+=+(h.w>=10);c.appearances+=+!!h.playoff;c.confTitles+=+!!h.confTitle;c.national+=+!!h.champ;c.points+=h.w+(h.w>=10?5:0)+(h.playoff?10:0)+(h.champ?25:0);c.seasons.push({year:h.year,team:state.user,w:h.w,l:h.l,playoff:!!h.playoff,pw:null,pl:null,bowl:null,conf:!!h.confTitle,national:!!h.champ,points:null});}if(state.phase==='complete')state.jobOffers=[];}return state;}
+const oldNewGame=newGame;newGame=function(id){oldNewGame(id);initCareer(S);};
+const oldValidate=validateSave;validateSave=function(data){if(data?.version===2){data.version=3;if(!oldValidate(data)){data.version=2;return false;}initCareer(data,true);}return oldValidate(data)&&data.coaches&&data.coaches[data.userCoach]&&data.teams[data.user].coach===data.userCoach&&Object.values(data.teams).every(t=>data.coaches[t.coach]?.school===t.id)&&Array.isArray(data.hof)&&Array.isArray(data.awards);};
+function userCoach(){return S.coaches[S.userCoach];}
+function coachImpact(t){return ((S.coaches[t.coach]?.prestige??50)-50)*.085;}
+function playerStats(p){p.career??={};p.season??={};p.years??=[];p.honors??=[];return p;}
+function accrue(p,line){playerStats(p);for(let [k,v] of Object.entries({gp:1,...line})){p.career[k]=(p.career[k]||0)+v;p.season[k]=(p.season[k]||0)+v;}}
+function recordGamePlayers(t,o,d,opp){let p=t.starters,q=p.QB,rb=p.RB,wr=p.WR,te=p.TE,ol=p.OL,dl=p.DL,lb=p.LB,db=p.DB,k=p.K,punt=p.P;let skill=x=>x.level;let pressure=(o.def-t.off)/5;let att=clamp(rand(23,38)+Math.round(pressure),17,49),comp=clamp(Math.round(att*clamp(.48+skill(q)*.018+rand(-6,6)/100,.35,.83)),1,att);let passYds=Math.max(comp*4,Math.round(comp*(8+skill(q)*.39+rand(-2,3))));let passTD=0,rbTD=0,qTD=0;for(let i=0;i<d.tds;i++){let v=rnd();if(v<.60)passTD++;else if(v<.91)rbTD++;else qTD++;}if(passTD>comp){rbTD+=passTD-comp;passTD=comp;}let teRec=Math.min(comp,rand(2,7)),rbRec=Math.min(comp-teRec,rand(1,5)),wrRec=comp-teRec-rbRec;let teYds=Math.round(passYds*(teRec/comp)*.85),rbYds=Math.round(passYds*(rbRec/comp)*.64),wrYds=passYds-teYds-rbYds;let wrTD=0,teTD=0,rbRecTD=0;for(let i=0;i<passTD;i++){let r=rnd();if(r<.72)wrTD++;else if(r<.90&&teRec)teTD++;else if(rbRec)rbRecTD++;else wrTD++;}let picks=clamp(rand(0,2)+(skill(q)<5&&rnd()<.4?1:0)-(skill(q)>10&&rnd()<.6?1:0),0,3);let carries=rand(17,29),rush=Math.round(carries*clamp(3.3+skill(rb)*.25-pressure*.15+rand(-12,12)/10,1.6,8));accrue(q,{comp,att,passYds,passTD,int:picks,rushYds:rand(-12,35)+qTD*5,rushTD:qTD});accrue(rb,{carries,rushYds:rush,rushTD:rbTD,rec:rbRec,recYds:rbYds,recTD:rbRecTD});accrue(wr,{rec:wrRec,recYds:wrYds,recTD:wrTD});accrue(te,{rec:teRec,recYds:teYds,recTD:teTD});accrue(ol,{blocks:att+carries+rand(5,15),sacksAllowed:clamp(rand(0,4)-Math.floor(skill(ol)/5),0,5),pancakes:rand(0,2)+Math.floor(skill(ol)/3)});accrue(dl,{tackles:rand(2,7),tfl:rand(0,2),sacks:rand(0,Math.floor(skill(dl)/4)+1),ff:+(rnd()<.12+skill(dl)*.008)});accrue(lb,{tackles:rand(4,10)+Math.floor(skill(lb)/4),tfl:rand(0,2),sacks:+(rnd()<.15+skill(lb)*.025),int:+(rnd()<.08+skill(lb)*.013),ff:+(rnd()<.10+skill(lb)*.009)});accrue(db,{tackles:rand(2,7),int:+(rnd()<.12+skill(db)*.025),pd:rand(0,2)+ +(skill(db)>9&&rnd()<.4),ff:+(rnd()<.09)});let missed=+(rnd()<.38-skill(k)*.018),xp=Math.min(d.tds,Math.max(0,d.points-6*d.tds-3*d.fgs));accrue(k,{fgm:d.fgs,fga:d.fgs+missed,xpm:xp,xpa:d.tds,points:3*d.fgs+xp});let punts=clamp(rand(3,7)-Math.floor(d.tds/3),1,8);accrue(punt,{punts,puntYds:Math.round(punts*(36+skill(punt)*.75+rand(-4,4))),inside20:rand(0,Math.min(punts,3))});}
+function posChip(pos){return `<span class="poschip">${esc(pos)}</span>`;}
+function playerLink(p){return `<button class="linkname" data-action="player:${p.id}">${esc(p.name)}</button>`;}
+function trackTeam(t){for(let p of [...Object.values(t.starters),...t.reserves]){p.tracked=true;playerStats(p);}}
+function archivePlayer(p,t){if(!p.tracked&&!S.hof.includes(p.id))return;playerStats(p);S.alumni[p.id]={...copy(p),team:t.id,archivedYear:S.year};}
+function archiveTracked(){for(let t of Object.values(S.teams))for(let p of [...Object.values(t.starters),...t.reserves])archivePlayer(p,t);}
+function findPlayer(id){for(let t of Object.values(S.teams)){let p=[...Object.values(t.starters),...t.reserves].find(x=>x.id===id);if(p)return {p,t,active:true};}let p=S.alumni[id];return p?{p,t:school(p.team),active:false}:null;}
+const oldSign=sign;sign=function(t,prospects,selected){if(t.id===S.user)trackTeam(t);let before=[...Object.values(t.starters),...t.reserves];let r=oldSign(t,prospects,selected);if(t.id===S.user)trackTeam(t);let keep=new Set([...Object.values(t.starters),...t.reserves].map(p=>p.id));for(let p of before)if(!keep.has(p.id))archivePlayer(p,t);return r;};
+function awardScore(p,t){let a=p.season||{},g=a.gp||1;let val={QB:(a.passYds||0)/30+(a.passTD||0)*5-(a.int||0)*3+(a.rushYds||0)/15+(a.rushTD||0)*5,RB:(a.rushYds||0)/13+(a.rushTD||0)*7+(a.recYds||0)/25+(a.recTD||0)*5,WR:(a.recYds||0)/10+(a.recTD||0)*9,TE:(a.recYds||0)/10+(a.recTD||0)*9,OL:(a.pancakes||0)*2.5-(a.sacksAllowed||0)*3+(a.blocks||0)/22,DL:(a.sacks||0)*8+(a.tfl||0)*3+(a.tackles||0)+(a.ff||0)*5,LB:(a.tackles||0)*1.4+(a.tfl||0)*3+(a.sacks||0)*7+(a.int||0)*9+(a.ff||0)*5,DB:(a.int||0)*13+(a.pd||0)*4+(a.tackles||0)+(a.ff||0)*5,K:(a.points||0)*1.5-(Math.max(0,(a.fga||0)-(a.fgm||0)))*4,P:(a.puntYds||0)/(a.punts||1)*3+(a.inside20||0)*2};return (val[p.pos]||0)/Math.sqrt(g)*Math.sqrt(12)+p.level*3+t.w*1.5;}
+function finishAwards(){let candidates=Object.values(S.teams).flatMap(t=>Object.values(t.starters).filter(p=>p.season?.gp).map(p=>({p,t,score:awardScore(p,t)})));let winners=POSITIONS.map(pos=>{let x=candidates.filter(x=>x.p.pos===pos).sort((a,b)=>b.score-a.score)[0];return x?{award:POS_NAMES[pos]+' of the Year',pos,...x}:null;}).filter(Boolean);let weights={QB:1,RB:1,WR:1,TE:.93,OL:.90,DL:1,LB:1,DB:1,K:.80,P:.75};let normalized=x=>{let scores=candidates.filter(y=>y.p.pos===x.pos).map(y=>y.score),avg=mean(scores),sd=Math.sqrt(mean(scores.map(v=>(v-avg)**2)))||1;return ((x.score-avg)/sd)*weights[x.pos]+x.t.w*.06+x.p.level*.025;};let overall=[...winners].sort((a,b)=>normalized(b)-normalized(a))[0];if(overall)winners.unshift({...overall,award:'Gridiron Crown · National Player of the Year'});let out=[];for(let x of winners){playerStats(x.p);x.p.tracked=true;x.p.honors.push({year:S.year,award:x.award});out.push({id:x.p.id,name:x.p.name,pos:x.p.pos,team:x.t.id,award:x.award,grade:x.p.level,stats:copy(x.p.season)});}S.awards.unshift({year:S.year,winners:out});for(let t of Object.values(S.teams))for(let p of [...Object.values(t.starters),...t.reserves]){playerStats(p);if(p.season.gp)p.years.push({year:S.year,team:t.id,stats:copy(p.season),level:p.level});}archiveTracked();}
+function coachSeason(t){let c=S.coaches[t.coach],pl=S.post.seeds.includes(t.id),play=t.games.filter(g=>/^(Playoff|Quarterfinal|Semifinal|National Championship)/.test(g.label)),bowl=t.games.filter(g=>BOWL_NAMES.includes(g.label)||/^Bowl \d/.test(g.label)),pw=play.filter(g=>g.pf>g.pa).length,bw=bowl.filter(g=>g.pf>g.pa).length,nat=S.post.champion===t.id;let pts=t.w+(t.w>=10?5:0)+(pl?10:0)+pw*5+bw*2+(nat?25:0);let before=c.prestige;let expectedWins=clamp(Math.round((t.prestige-30)/10)+3,3,10);let gain=clamp(t.w-expectedWins,-5,6)+(t.w>=10?2:0)+(pl?3:0)+pw+(t.title?2:0)+(nat?5:0);c.prestige=clamp(c.prestige+gain,10,99);c.w+=t.w;c.l+=t.l;c.pw+=pw;c.pl+=play.length-pw;c.bw+=bw;c.bl+=bowl.length-bw;c.ten+=+(t.w>=10);c.appearances+=+pl;c.confTitles+=+!!t.title;c.national+=+nat;c.points+=pts;c.seasons.push({year:S.year,team:t.id,w:t.w,l:t.l,playoff:pl,pw,pl:play.length-pw,bowl:bowl.length?bw?'Win':'Loss':null,conf:!!t.title,national:nat,points:pts,prestigeBefore:before,prestigeAfter:c.prestige});}
+function planCarousel(){let c=userCoach(),retire=[],dismiss=[];for(let t of Object.values(S.teams)){if(t.id===S.user)continue;let a=S.coaches[t.coach];if(a.age>=76||(a.age>=60&&rnd()<clamp((a.age-59)*.022,.03,.40)))retire.push(t.id);else if(t.w<=3&&rnd()<.55||t.prestige>=80&&t.w<=6&&rnd()<.35)dismiss.push(t.id);}let vacant=[...retire,...dismiss],pool=Object.values(S.teams).filter(t=>t.id!==S.user&&t.prestige<=c.prestige+18&&t.prestige>=Math.max(30,c.prestige-27));if(pool.length<2){let extra=Object.values(S.teams).filter(t=>t.id!==S.user&&!pool.includes(t)).sort((a,b)=>Math.abs(a.prestige-c.prestige)-Math.abs(b.prestige-c.prestige));pool.push(...extra.slice(0,2-pool.length));}let ranked=shuffle(pool).sort((a,b)=>Number(vacant.includes(b.id))-Number(vacant.includes(a.id))||Math.abs(a.prestige-c.prestige)-Math.abs(b.prestige-c.prestige));S.jobOffers=ranked.slice(0,Math.min(rand(2,5),ranked.length)).map(t=>({team:t.id,reason:retire.includes(t.id)?'Coach retiring':dismiss.includes(t.id)?'Coaching vacancy':'Interested in a new direction'}));S.pendingRetire=retire;S.pendingDismiss=dismiss;S.jobDecision=null;}
+const oldComplete=completeSeason;completeSeason=function(){oldComplete();S.history[0].team=S.user;for(let t of Object.values(S.teams))coachSeason(t);finishAwards();planCarousel();log(`${userCoach().name} earned ${userCoach().seasons.at(-1).points} career points. ${S.jobOffers.length} job offer(s) available.`);};
+function leaveCoach(t,retired=false){let c=S.coaches[t.coach];if(!c)return;c.jobs.at(-1).to=S.year;c.school=null;c.active=!retired;if(retired)c.retiredYear=S.year;t.coach=null;S.carousel.push({year:S.year,coach:c.id,from:t.id,to:null,type:retired?'Retired':'Departed'});}
+function hireCoach(c,t){let old=c.school;if(old){let prev=school(old);if(prev.coach===c.id)prev.coach=null;c.jobs.at(-1).to=S.year;}c.school=t.id;c.active=true;c.jobs.push({team:t.id,from:S.year+1,to:null});t.coach=c.id;S.carousel.push({year:S.year,coach:c.id,from:old,to:t.id,type:old?'Hired away':'Hired'});}
+function executeCarousel(){S.carousel=[];let target=S.jobDecision&&S.jobDecision!=='stay'?S.jobDecision:null;let old=school(S.user);for(let id of S.pendingRetire||[])if(id!==S.user)leaveCoach(school(id),true);for(let id of S.pendingDismiss||[])if(school(id).coach&&id!==S.user)leaveCoach(school(id));if(target&&S.jobOffers.some(o=>o.team===target)){let t=school(target);if(t.coach)leaveCoach(t);hireCoach(userCoach(),t);S.user=target;log(`You have accepted the head coaching job at ${META[target].name}.`);}let vacancies=Object.values(S.teams).filter(t=>!t.coach).sort((a,b)=>b.prestige-a.prestige),filled=new Set();let guard=0;while(vacancies.length&&guard++<300){let t=vacancies.shift();if(t.coach)continue;let pool=Object.values(S.coaches).filter(c=>c.active&&!c.user&&!filled.has(c.id)&&c.prestige>=t.prestige-18&&(!c.school||school(c.school).prestige+8<t.prestige));let c=pool.length&&rnd()<.78?pick(pool.sort((a,b)=>b.prestige-a.prestige).slice(0,5)):null;if(c){let from=c.school;hireCoach(c,t);filled.add(c.id);if(from)vacancies.push(school(from));}else{c=makeCoach(S,t,{age:rand(32,53)});c.jobs[0].from=S.year+1;S.coaches[c.id]=c;t.coach=c.id;filled.add(c.id);S.carousel.push({year:S.year,coach:c.id,from:null,to:t.id,type:'First head coaching job'});}}for(let t of Object.values(S.teams))if(!t.coach){let c=makeCoach(S,t);c.jobs[0].from=S.year+1;S.coaches[c.id]=c;t.coach=c.id;}for(let c of Object.values(S.coaches))if(c.active){c.age++;if(!c.school&&c.age>=73){c.active=false;c.retiredYear=S.year;}}trackTeam(school(S.user));}
+const oldNextYear=nextYear;nextYear=function(){if(S.phase!=='complete')return;archiveTracked();executeCarousel();for(let t of Object.values(S.teams))for(let p of [...Object.values(t.starters),...t.reserves]){playerStats(p);p.season={};}oldNextYear();trackTeam(school(S.user));S.jobOffers=[];S.jobDecision=null;S.pendingRetire=[];S.pendingDismiss=[];};
+function statsText(p,stats){return STAT_KEYS[p.pos].filter(k=>k!=='gp').slice(0,5).map(k=>`${(stats[k]||0).toLocaleString()} ${STAT_LABEL[k]}`).join(' · ');}
+function statsGrid(p,stats){return `<div class="statgrid">${STAT_KEYS[p.pos].map(k=>`<div><small>${STAT_LABEL[k]}</small><b>${(stats[k]||0).toLocaleString()}</b></div>`).join('')}${p.pos==='P'?`<div><small>Avg yards</small><b>${((stats.puntYds||0)/(stats.punts||1)).toFixed(1)}</b></div>`:''}</div>`;}
+function detailModal(title,body){$('modal-root').innerHTML=`<div class="modal-back"><section class="modal wide-modal" role="dialog" aria-modal="true"><div class="split"><h2>${esc(title)}</h2>${btn('Close','close-modal','small')}</div>${body}</section></div>`;}
+function playerProfile(id){let x=findPlayer(id);if(!x)return;let {p,t,active}=x;playerStats(p);let inducted=S.hof.includes(id);detailModal(p.name,`<p>${posChip(p.pos)} ${teamName(t.id)} · ${active?yearName(p.yr):'Former player'} · ${gradeTag(p.level)}</p><h3 style="margin-top:18px">Career statistics</h3>${statsGrid(p,p.career)}${active?`<h3>Current season</h3>${statsGrid(p,p.season)}`:''}${p.years.length?`<h3>Season history</h3>${table(['Year','School','Grade','Games','Production'],p.years.map(y=>`<tr><td>${y.year}</td><td>${teamName(y.team)}</td><td>${grade(y.level)}</td><td>${y.stats.gp}</td><td>${esc(statsText(p,y.stats))}</td></tr>`))}`:''}${p.honors.length?`<h3>Awards</h3><p>${p.honors.map(h=>esc(h.year+' '+h.award)).join(' · ')}</p>`:''}<div class="actions">${btn(inducted?'Already inducted':'Add to Hall of Fame','induct:'+id,'primary',inducted)}</div>`);}
+rosterPanel=function(t){return panel('Starting lineup',table(['Player','Year','Grade','Season production'],POSITIONS.map(pos=>{let p=playerStats(t.starters[pos]);return `<tr><td>${posChip(pos)}${playerLink(p)}</td><td>${yearName(p.yr)}</td><td>${gradeTag(p.level)}</td><td class="subtle">${p.season.gp?esc(statsText(p,p.season)):'—'}</td></tr>`;})));};
+function coachPct(c){return c.w+c.l?((100*c.w/(c.w+c.l)).toFixed(1)+'%'):'—';}
+function coachProfile(id){let c=S.coaches[id];if(!c)return;detailModal(c.name,`<p>${c.user?'Your coach · ':''}Age ${c.age} · ${c.school?teamName(c.school):c.active?'Free agent':'Retired'} · Prestige ${c.prestige}</p><div class="statgrid">${[['Career record',c.w+'–'+c.l],['Win percentage',coachPct(c)],['Playoff record',c.pw+'–'+c.pl],['Bowl record',c.bw+'–'+c.bl],['Career points',c.points],['10-win seasons',c.ten],['Playoff trips',c.appearances],['Conference titles',c.confTitles],['National titles',c.national]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>${c.school&&['season','postseason'].includes(S.phase)?`<p class="note">Current season: ${rec(school(c.school))}. Career leaderboard points update when the season is complete.</p>`:''}<h3>Coaching history</h3>${table(['School','Years'],c.jobs.map(j=>`<tr><td>${sw(j.team)}${teamName(j.team)}</td><td>${j.from}–${j.to??'Present'}</td></tr>`))}<h3 style="margin-top:15px">Season records</h3>${c.seasons.length?table(['Year','School','Record','Playoffs','Bowl','Title','Points'],[...c.seasons].reverse().map(x=>`<tr><td>${x.year}</td><td>${teamName(x.team)}</td><td>${x.w}–${x.l}</td><td>${x.playoff?x.pw===null?'Qualified':x.pw+'–'+x.pl:'—'}</td><td>${x.bowl||'—'}</td><td>${x.national?'National':x.conf?'Conference':'—'}</td><td>${x.points??'—'}</td></tr>`)):'<p class="note">No completed seasons yet.</p>'}`);}
+function renderCoaches(){let all=Object.values(S.coaches).sort((a,b)=>b.points-a.points||b.w-a.w||b.prestige-a.prestige||a.name.localeCompare(b.name)),ranks=new Map(all.map((c,i)=>[c.id,i+1]));let cs=all.filter(c=>(coachFilter==='All coaches'||coachFilter==='Active'&&c.active&&c.school||coachFilter==='Free agents'&&c.active&&!c.school||coachFilter==='Retired'&&!c.active)&&(`${c.name} ${c.school?META[c.school].name:''}`.toLowerCase().includes(coachSearch.toLowerCase())));let u=userCoach();$('view').innerHTML=panel('Coaching leaderboard',`<div class="recruit-summary"><div class="metric"><span>Your rank</span><b>#${ranks.get(u.id)}</b></div><div class="metric"><span>Career points</span><b>${u.points}</b></div><div class="metric"><span>Coach prestige</span><b>${u.prestige}</b></div><div class="metric"><span>Record</span><b>${u.w}–${u.l}</b></div></div><div class="coach-filter"><input id="coach-search" placeholder="Find coach or school…" value="${esc(coachSearch)}"><select id="coach-filter">${['All coaches','Active','Free agents','Retired'].map(x=>`<option ${x===coachFilter?'selected':''}>${x}</option>`).join('')}</select></div>${table(['Rank','Coach','School / status','Age','Prestige','Record','Win %','Playoffs','Titles','Points'],cs.map(c=>`<tr class="${c.user?'highlight':''}"><td>${ranks.get(c.id)}</td><td>${btn(esc(c.name),'coach:'+c.id,'linkname')}${c.user?' <span class="pill">YOU</span>':''}</td><td>${c.school?sw(c.school)+teamName(c.school):c.active?'Free agent':'Retired'}</td><td>${c.age}</td><td>${c.prestige}</td><td>${c.w}–${c.l}</td><td>${coachPct(c)}</td><td>${c.pw}–${c.pl}</td><td>${c.national}</td><td><strong>${c.points}</strong></td></tr>`))}<div class="panel-body note">Points: +1 per win, +5 for a 10-win season, +10 for a playoff berth, +5 per playoff win, +2 per non-playoff bowl win and +25 for a national title. Bonuses stack. Records start when your dynasty begins.</div>${S.legacy?'<div class="notice">Imported old save: older CPU coaching and player statistics were not recorded by version 1. Career points before the upgrade omit unavailable postseason details.</div>':''}`);}
+function renderAwards(){let year=awardYear&&S.awards.find(a=>a.year===awardYear)||S.awards[0];$('view').innerHTML=panel('National awards',year?`<div class="panel-body split"><span>Season awards are announced after the national championship.</span><select class="filter" id="award-year">${S.awards.map(a=>`<option ${a.year===year.year?'selected':''}>${a.year}</option>`).join('')}</select></div>${year.winners.map((a,i)=>`<div class="award-winner"><div><small>${esc(a.award)}</small><h3>${esc(a.name)} ${posChip(a.pos)}</h3><p>${sw(a.team)}${teamName(a.team)} · ${gradeTag(a.grade)}</p><p class="note">${esc(statsText(a,a.stats))}</p></div>${findPlayer(a.id)?btn('Profile','player:'+a.id,'small'):''}</div>`).join('')}`:'<div class="empty">Complete a season to see the Gridiron Crown and ten positional awards.</div>');}
+function renderHof(){let current=Object.values(school(S.user).starters).concat(school(S.user).reserves);let ids=new Set([...Object.keys(S.alumni).map(Number),...current.map(p=>p.id),...S.hof]);let all=[...ids].map(findPlayer).filter(Boolean).filter(x=>x.p.name.toLowerCase().includes(hofSearch.toLowerCase())||META[x.t.id].name.toLowerCase().includes(hofSearch.toLowerCase())).sort((a,b)=>(b.p.career?.gp||0)-(a.p.career?.gp||0));let saved=all.filter(x=>S.hof.includes(x.p.id)),others=all.filter(x=>!S.hof.includes(x.p.id));let rows=xs=>xs.map(({p,t,active})=>`<tr><td>${posChip(p.pos)}${playerLink(p)}</td><td>${teamName(t.id)}</td><td>${active?'Active':'Alumnus'}</td><td>${p.career?.gp||0}</td><td class="subtle">${esc(statsText(p,p.career||{}))}</td><td>${S.hof.includes(p.id)?'<span class="good">Inducted</span>':btn('Induct','induct:'+p.id,'small')}</td></tr>`);$('view').innerHTML=panel('Hall of Fame',`<div class="panel-body"><strong>${S.hof.length} inductees</strong><p class="note">Induct any player you want to remember. Their career statistics, seasonal records and awards stay available after graduation or departure.</p></div>${saved.length?table(['Player','School','Status','Games','Career production','Honor'],rows(saved)):'<div class="empty">No inductees yet.</div>'}`)+panel('Players and alumni',`<div class="coach-filter"><input id="hof-search" placeholder="Find a player or school…" value="${esc(hofSearch)}"></div>${others.length?table(['Player','School','Status','Games','Career production','Honor'],rows(others)):'<div class="empty">No matching players.</div>'}`);}
+function renderBowls(){let p=S.post;let bowls=p?.bowlGames||[];let playoffs=p?.rounds.flatMap(r=>r.games).filter(g=>/Bowl/.test(g.label)&&!BOWL_NAMES.includes(g.label))||[];if(p?.games&&p.stage!=='conference'&&S.phase!=='complete')playoffs.push(...p.games.filter(g=>/Bowl/.test(g.label)));let games=[...bowls,...playoffs];$('view').innerHTML=panel(`${S.year} bowl games`,games.length?table(['Bowl','Team 1','Team 2','Score','Winner'],games.map(g=>`<tr><td><strong>${esc(g.label)}</strong></td><td>${sw(g.h)}${teamName(g.h)}</td><td>${sw(g.a)}${teamName(g.a)}</td><td>${g.hs===null?'Scheduled':g.hs+'–'+g.as}</td><td>${g.winner?teamName(g.winner):'—'}</td></tr>`)):'<div class="empty">Bowl matchups are announced after conference championship games.</div>')+panel('Bowl eligibility','<div class="panel-body note">Teams with at least six wins that miss the playoff are paired into fictional bowl games. All games are simulated during the postseason. Playoff quarterfinals and semifinals also use fictional bowl titles.</div>');}
+function renderJobs(){let c=userCoach();$('view').innerHTML=panel('Coaching offers',`<div class="panel-body"><h3>${esc(c.name)} · Prestige ${c.prestige}</h3><p class="note">Job offers depend on your coaching reputation, available openings and school prestige. You may stay at your current school or accept one offer after the season.</p></div>${S.phase==='complete'?`<div class="job-card"><div class="split"><div><strong>${sw(S.user)}Stay at ${teamName(S.user)}</strong><p class="note">Keep your current roster and program.</p></div>${btn(S.jobDecision==='stay'?'Selected':'Stay','job:stay',S.jobDecision==='stay'?'primary':'')}</div></div>${S.jobOffers.map(o=>{let t=school(o.team);return `<div class="job-card"><div class="split"><div><strong>${sw(t.id)}${teamName(t.id)}</strong><p>${esc(META[t.id].conf)} · Prestige ${pctPrestige(t)} · ${rec(t)} · ${teamGrade(t)}</p><p class="note">${esc(o.reason)}</p></div>${btn(S.jobDecision===t.id?'Selected':'Accept offer','job:'+t.id,S.jobDecision===t.id?'primary':'')}</div></div>`;}).join('')}<div class="actions">${btn('Begin next offseason','next','primary push',!S.jobDecision)}</div>`:'<div class="empty">Offers arrive after the season ends.</div>'}`)+panel('Latest coaching carousel',S.carousel.length?table(['Coach','Move','From','To'],S.carousel.map(x=>`<tr><td>${btn(esc(S.coaches[x.coach].name),'coach:'+x.coach,'linkname')}</td><td>${esc(x.type)}</td><td>${x.from?teamName(x.from):'—'}</td><td>${x.to?teamName(x.to):'—'}</td></tr>`)):'<div class="empty">Coaching changes appear after the offseason begins.</div>');}
+const oldAction=action;action=function(raw){let [a,b]=raw.split(':');if(a==='coach'){coachProfile(b);return;}if(a==='player'){playerProfile(+b);return;}if(a==='induct'){let x=findPlayer(+b);if(!x||S.hof.includes(+b))return;x.p.tracked=true;S.hof.push(+b);archivePlayer(x.p,x.t);saveRender();playerProfile(+b);return;}if(a==='job'){if(S.phase==='complete'&&(b==='stay'||S.jobOffers.some(x=>x.team===b))){S.jobDecision=b;saveRender();}return;}oldAction(raw);};
+document.addEventListener('change',e=>{if(e.target.id==='coach-filter'){coachFilter=e.target.value;renderCoaches();}if(e.target.id==='award-year'){awardYear=+e.target.value;renderAwards();}});document.addEventListener('input',e=>{if(e.target.id==='coach-search'){let pos=e.target.selectionStart;coachSearch=e.target.value;renderCoaches();$('coach-search').focus();$('coach-search').setSelectionRange(pos,pos);}if(e.target.id==='hof-search'){let pos=e.target.selectionStart;hofSearch=e.target.value;renderHof();$('hof-search').focus();$('hof-search').setSelectionRange(pos,pos);}});
+
+document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(b&&!b.disabled)action(b.dataset.action);});document.addEventListener('change',e=>{if(e.target.id==='setup-conf'){setupConf=e.target.value;renderSchools();}if(e.target.id==='stand-conf'){standConf=e.target.value;renderStandings();}if(e.target.id==='import-save'){let file=e.target.files[0];if(!file)return;file.text().then(str=>{let data=JSON.parse(str);if(!validateSave(data))throw Error('This save is incompatible.');S=data;tab=S.phase==='recruiting'||S.phase==='signing'?'recruiting':'schedule';standConf='';saveRender();}).catch(err=>alert('Unable to import save: '+err.message));e.target.value='';}});document.addEventListener('input',e=>{if(e.target.id==='coach-name'){setupCoach=e.target.value;}if(e.target.id==='setup-query'){setupQuery=e.target.value;renderSchools();}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+if(load()){tab=['recruiting','signing'].includes(S.phase)?'recruiting':'schedule';render();}else renderSetup();
+
+</script>
+<script>
+/* ===========================================================
+   The Victors' Desk — account-backed saves.
+
+   The same two tiers as Gridiron Dynasty and Hardwood Dynasty, for the same
+   reason. localStorage is written first, synchronously, by the game's own
+   save() — so a career survives a refresh whatever the network is doing. The
+   account copy goes after, and its real outcome is shown rather than
+   discarded.
+
+   The game boots from localStorage immediately (the last line of the script
+   above), because waiting on a fetch to draw the first screen would make a
+   signed-out player pay for a feature they are not using. The account copy
+   is fetched afterwards and adopted only if it is genuinely newer, which is
+   what makes "start on the laptop, finish on the phone" work without ever
+   clobbering the save already in front of you.
+   =========================================================== */
+(function () {
+  var GAME = 'saturday-recruiting';
+  var KEY = 'career';
+  var API = '/api/games/saves';
+
+  var acct = { signedIn: false, name: null, ok: null, error: null };
+  window.__vdSaveStatus = function () { return acct; };
+
+  /* ---------------------------------------------------------- status */
+  function paint() {
+    var el = document.getElementById('save-status');
+    if (!el) return;
+    if (!acct.signedIn) { el.textContent = saveOK ? 'Saved on this device' : 'Save unavailable'; return; }
+    if (acct.ok === false) { el.textContent = 'On this device · sync failed'; return; }
+    if (acct.ok === null) { el.textContent = 'Saved on this device'; return; }
+    el.textContent = 'Saved to ' + (acct.name || 'your account');
+  }
+
+  /* render() rewrites the header every time, so repaint after each one. */
+  if (typeof render === 'function') {
+    var _render = render;
+    render = function () { var r = _render.apply(this, arguments); paint(); return r; };
+  }
+
+  /* ------------------------------------------------------- the writes */
+  var timer = null;
+  var lastSent = null;
+
+  function push() {
+    if (!acct.signedIn || !S) return;
+    var body;
+    try { body = JSON.stringify(S); } catch (e) { return; }
+    if (body === lastSent) return;             /* nothing actually changed */
+    fetch(API, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ game: GAME, key: KEY, value: S })
+    }).then(function (r) {
+      if (r.status === 401) { acct.signedIn = false; acct.ok = null; paint(); return; }
+      acct.ok = r.ok;
+      if (r.ok) { lastSent = body; } else { acct.error = 'HTTP ' + r.status; }
+      paint();
+    }).catch(function (e) {
+      acct.ok = false; acct.error = String(e); paint();
+    });
+  }
+
+  /* Debounced: one week of a season calls save() several times, and the
+     account only needs the state it settles on. */
+  function schedulePush() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(push, 1200);
+  }
+
+  if (typeof save === 'function') {
+    var _save = save;
+    save = function () {
+      /* Stamped before the local write, so the copy on disk and the copy
+         sent to the account carry the same timestamp — which is what the
+         newer-wins comparison below depends on. */
+      if (S) S.savedAt = Date.now();
+      var ok = _save.apply(this, arguments);
+      if (ok) schedulePush();
+      return ok;
+    };
+  }
+
+  /* A last chance on the way out, for a career closed mid-season. */
+  window.addEventListener('pagehide', function () {
+    if (!acct.signedIn || !S || !navigator.sendBeacon) return;
+    try {
+      navigator.sendBeacon(
+        API,
+        new Blob([JSON.stringify({ game: GAME, key: KEY, value: S })],
+          { type: 'application/json' })
+      );
+    } catch (e) {}
+  });
+
+  /* Called by the game's "New game" confirmation, so starting over does not
+     leave the old career waiting in the account to be adopted back. */
+  window.__vdAccountWipe = function () {
+    lastSent = null;
+    if (!acct.signedIn) return;
+    fetch(API + '?game=' + GAME + '&key=' + KEY,
+      { method: 'DELETE', credentials: 'same-origin' }).catch(function () {});
+  };
+
+  /* -------------------------------------------------------- the read */
+  function adopt(remote) {
+    /* Checked with the game's own validator, so a save from an older
+       version or a different shape is ignored rather than crashing the
+       board on the first render. */
+    if (typeof validateSave === 'function' && !validateSave(remote)) return false;
+    var localAt = (S && S.savedAt) || 0;
+    var remoteAt = remote.savedAt || 0;
+    if (S && remoteAt <= localAt) return false;    /* ours is newer: keep it */
+
+    S = remote;
+    try { localStorage.setItem(STORAGE, JSON.stringify(S)); } catch (e) {}
+    try { lastSent = JSON.stringify(S); } catch (e) {}
+    tab = ['recruiting', 'signing'].indexOf(S.phase) >= 0 ? 'recruiting' : 'schedule';
+    render();
+    return true;
+  }
+
+  fetch(API + '?game=' + GAME, { credentials: 'same-origin' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (who) {
+      if (!who || !who.ok) { paint(); return null; }
+      acct.signedIn = true;
+      acct.name = who.name || null;
+      paint();
+      return fetch(API + '?game=' + GAME + '&key=' + KEY, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; });
+    })
+    .then(function (got) {
+      if (!got) return;
+      if (!got.value) {
+        /* Signed in with nothing stored yet: seed the account from what is
+           already on this device, so a first sign-in never looks like the
+           career was lost. */
+        if (S) push();
+        return;
+      }
+      adopt(got.value);
+      paint();
+    })
+    .catch(function (e) { acct.error = String(e); paint(); });
+}());
+</script>
+</body></html>
