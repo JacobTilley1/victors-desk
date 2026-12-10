@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import SignedInSwitch, { SignedOutOnly } from '@/components/signed-in-switch';
+import { SignedOutOnly } from '@/components/signed-in-switch';
+import ScoreSyncBadge from '@/components/games/score-sync-badge';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, Save, Maximize2, Info } from 'lucide-react';
 
@@ -52,14 +53,7 @@ export default async function HardwoodDynastyPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <SignedInSwitch
-              in={(name) => <span className="chip bg-emerald-500/15 text-emerald-300">
-                <Save size={12} /> Saving to {name.split(' ')[0]}
-              </span>}
-              out={<Link href="/login?next=/games/hardwood-dynasty" rel="nofollow" className="btn-primary btn-sm">
-                <Save size={13} /> Sign in to save
-              </Link>}
-            />
+            <ScoreSyncBadge gameSlug="hardwood-dynasty" />
             <a
               href="/games/hardwood-dynasty.html"
               target="_blank"

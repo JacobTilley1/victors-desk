@@ -2,34 +2,19 @@
 
 import { useProfile } from '@/lib/use-profile';
 
-/**
- * Picks one of two renderings based on whether the viewer is signed in,
- * decided in the browser.
+/*
+ * There is deliberately NO component here that takes a render function.
  *
- * The pattern it replaces: a page calling `await getProfile()` so it can show
- * "Scores saved to Jacob" instead of "Sign in to save". One cookie read, and
- * the whole route stops being cacheable — see app/api/me/route.ts for what
- * that cost across the site.
+ * The first version of this file exported one — `<SignedInSwitch in={(name)
+ * => ...} out={...} />` — and it failed the build on all nine game pages:
+ * "Functions cannot be passed directly to Client Components". A Server
+ * Component's props to a Client Component have to serialise, so strings,
+ * numbers, plain objects and JSX are fine and callbacks are not.
  *
- * `out` renders while the answer is still in flight as well as for a signed-
- * out viewer, which is the honest default: it is what a crawler sees and what
- * a first-time reader sees, and the only change when the answer lands is that
- * a signed-in reader's own state appears.
- *
- * `name` is handed to the `in` branch so a caller can greet someone without
- * needing the whole profile.
+ * Anything that needs the viewer's NAME owns its own markup instead; see
+ * components/games/score-sync-badge.tsx. What is left here takes `children`,
+ * which is JSX and crosses the boundary happily.
  */
-export default function SignedInSwitch({
-  in: whenIn,
-  out: whenOut,
-}: {
-  in: (name: string) => React.ReactNode;
-  out: React.ReactNode;
-}) {
-  const { profile, loading } = useProfile();
-  if (loading || !profile) return <>{whenOut}</>;
-  return <>{whenIn(profile.display_name)}</>;
-}
 
 /** Renders its children only for a viewer who is NOT signed in. */
 export function SignedOutOnly({ children }: { children: React.ReactNode }) {

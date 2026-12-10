@@ -124,18 +124,72 @@ for (const entry of isClient) {
   if (chain) problems.push(chain);
 }
 
-if (problems.length === 0) {
-  console.log(`${isClient.size} client components checked, none reach server-only code`);
-  process.exit(0);
+if (problems.length > 0) {
+  console.error(`${problems.length} client component(s) reach server-only code:\n`);
+  for (const chain of problems) {
+    console.error('  ' + chain.map((f) => (f.startsWith('/') ? rel(f) : f)).join('\n    -> '));
+    console.error('');
+  }
+  console.error(
+    'Move the pure helpers into a *-shared.ts with no server imports and import\n'
+    + 'them from there — see lib/attendance-shared.ts.',
+  );
+  process.exit(1);
+}
+console.log(`${isClient.size} client components checked, none reach server-only code`);
+
+/* ------------------------------------------------------------------------
+ * Second check: a Server Component must not pass a FUNCTION to a Client
+ * Component.
+ *
+ * "Functions cannot be passed directly to Client Components unless you
+ * explicitly expose it by marking it with 'use server'." Props crossing that
+ * boundary have to serialise, so strings, numbers, plain objects and JSX are
+ * fine and callbacks are not.
+ *
+ * This has cost two builds on this project: once passing a filter predicate
+ * into the people browser, and once a `<SignedInSwitch in={(name) => ...}>`
+ * render prop on all nine game pages. Neither is caught by tsc — the types
+ * are perfectly valid — so it only showed up in `next build`, after a push.
+ * Hence a cheap static check that runs first.
+ * --------------------------------------------------------------------- */
+
+const clientComponentNames = new Set();
+for (const file of files) {
+  const src = fs.readFileSync(file, 'utf8');
+  if (!/^\s*['"]use client['"]/.test(src)) continue;
+  for (const m of src.matchAll(/export\s+default\s+function\s+([A-Z]\w*)/g)) clientComponentNames.add(m[1]);
+  for (const m of src.matchAll(/export\s+function\s+([A-Z]\w*)/g)) clientComponentNames.add(m[1]);
+  /* default export with no name: fall back to the file's own PascalCase name */
+  if (/export\s+default\s+function\s*\(/.test(src)) {
+    const base = path.basename(file).replace(/\.tsx?$/, '');
+    clientComponentNames.add(base.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase()));
+  }
 }
 
-console.error(`${problems.length} client component(s) reach server-only code:\n`);
-for (const chain of problems) {
-  console.error('  ' + chain.map((f) => (f.startsWith('/') ? rel(f) : f)).join('\n    -> '));
-  console.error('');
+const fnPropFails = [];
+for (const file of files) {
+  const src = fs.readFileSync(file, 'utf8');
+  if (/^\s*['"]use client['"]/.test(src)) continue;   /* client -> client is fine */
+
+  for (const name of clientComponentNames) {
+    /* <Name ... prop={(args) => ...}  or  prop={function ...} */
+    const re = new RegExp(`<${name}\\b[^>]*?\\b\\w+=\\{\\s*(?:\\([^)]*\\)|\\w+)\\s*=>`, 's');
+    const re2 = new RegExp(`<${name}\\b[^>]*?\\b\\w+=\\{\\s*function\\b`, 's');
+    if (re.test(src) || re2.test(src)) {
+      fnPropFails.push(`${file} passes a function to <${name}>`);
+    }
+  }
 }
-console.error(
-  'Move the pure helpers into a *-shared.ts with no server imports and import\n' +
-  'them from there — see lib/attendance-shared.ts.',
-);
-process.exit(1);
+
+if (fnPropFails.length) {
+  console.error(`\n${fnPropFails.length} server->client function prop(s):\n`);
+  for (const f of fnPropFails) console.error(`  ${f}`);
+  console.error(`
+A Server Component cannot hand a callback to a Client Component; the props
+have to serialise. Give the client component the data it needs and let it own
+its own markup — see components/games/score-sync-badge.tsx.
+`);
+  process.exit(1);
+}
+console.log(`${clientComponentNames.size} client components scanned for function props, none passed`);
