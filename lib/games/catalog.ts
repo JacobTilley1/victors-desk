@@ -44,6 +44,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'campus-hoops',
+    smoothArt: true,
+    name: 'Campus Hoops',
+    kicker: 'College basketball recruiting sim',
+    tagline: 'All 365 Division I schools. One class at a time.',
+    blurb:
+      'Pick any real college basketball program — all 365 of them, in all 32 conferences — and recruit. Sign a class, play the season, win the league and get into the bracket. The basketball companion to Saturday Recruiting.',
+    kind: 'career',
+    labels: ['Basketball'],
+    savesCareer: true,
+    added: '2026-12-09',
+  },
+  {
     slug: 'saturday-recruiting',
     smoothArt: true,
     name: 'Saturday Recruiting',
