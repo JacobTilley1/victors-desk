@@ -8,6 +8,7 @@ import type { Metadata } from 'next';
 import { getHistoryPage, byDecade, isRivalryPage, entryTeaser } from '@/lib/history';
 import { RIVALRY_OPPONENT } from '@/lib/history-shared';
 import { gameSlugsBySeason } from '@/lib/results';
+import { hubSeo } from '@/lib/head-meta';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, CalendarDays } from 'lucide-react';
 import type { HistoryEntry } from '@/lib/database.types';
@@ -18,15 +19,20 @@ export async function generateMetadata({
   const data = await getHistoryPage(params.slug);
   if (!data) return { title: 'Not found' };
 
-  const { page } = data;
+  const { page, entries } = data;
+
+  /*
+   * The <head> title is written separately from the <h1> — see lib/head-meta.ts.
+   * "Every Michigan Season" is the right heading for someone already reading
+   * the page and shares no words with "michigan football record by year",
+   * which is the sort of search this was ranking seventh for and converting
+   * at 0.38%.
+   */
+  const head = hubSeo(page, entries);
 
   return {
-    title: page.title,
-    description:
-      [page.subtitle, page.span_label && `Covering ${page.span_label}.`]
-        .filter(Boolean)
-        .join(' ')
-        .trim() || page.title,
+    title: head.title,
+    description: head.description,
     alternates: { canonical: `/history/${page.slug}` },
     openGraph: {
       title: page.title,

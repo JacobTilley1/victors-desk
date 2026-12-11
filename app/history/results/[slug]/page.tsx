@@ -11,6 +11,7 @@ import { linkify } from '@/lib/crosslink';
 import AttendanceCardLive from '@/components/attendance/attendance-card-live';
 import { attendanceCount } from '@/lib/attendance';
 import { SITE, SITE_URL } from '@/lib/constants';
+import { gameSeo } from '@/lib/head-meta';
 import { ArrowLeft, ArrowRight, PenLine, Users } from 'lucide-react';
 
 export async function generateMetadata({
@@ -22,17 +23,31 @@ export async function generateMetadata({
   const { game: g } = data;
   const score = scoreLine(g);
 
-  // Search-phrased. People type "michigan ohio state 2026 score".
-  const title = `Michigan vs. ${g.opponent} ${g.season}${score ? `: ${score}` : ''}`;
-  const description = [
-    `Michigan ${matchupLine(g).replace(/^(vs\.|at) /, g.site === 'away' ? 'at ' : 'vs. ')} in ${g.season}.`,
-    score ? `Final: ${score}.` : null,
-    g.venue,
-    g.headline,
-  ].filter(Boolean).join(' ');
+  /*
+   * The score used to be in the title: "Michigan vs. Ohio State 2025: W 13-10".
+   * That reads well and it answers the query inside the search result, so the
+   * searcher gets what they came for and never arrives — the zero-click rows
+   * in the Bing report were all this shape. The score is still in the
+   * description, the body and the structured data, so none of the relevance is
+   * given up; the title now offers the account alongside the number.
+   * See lib/head-meta.ts.
+   */
+  const head = gameSeo({
+    opponent: g.opponent,
+    season: g.season,
+    site: g.site,
+    score,
+    venue: g.venue,
+    headline: g.headline,
+    stage: g.stage,
+    attendance: g.attendance,
+  });
+  const title = head.title;
+  const description = head.description;
 
   return {
-    title,
+    /* Absolute: these titles have no room left for the 20-character brand suffix. */
+    title: { absolute: title },
     description,
     alternates: { canonical: `/history/results/${g.slug}` },
     openGraph: {

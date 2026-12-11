@@ -9,15 +9,22 @@ import { relative } from '@/lib/utils';
 import { MessageSquare, Pin, Lock, Users, Flame, Plus } from 'lucide-react';
 import type { ForumCategory, ThreadWithMeta } from '@/lib/database.types';
 
+/*
+ * "Community forum" told a searcher nothing: 370 impressions at position 8.7
+ * and two clicks on Bing over three months. The title has to name the team,
+ * because "michigan" is the word in every query that reaches this page.
+ */
+const HEAD_TITLE = 'Michigan Wolverines Forum: Game Threads and Recruiting';
+const HEAD_DESCRIPTION =
+  'A moderated forum for Michigan fans — game threads, recruiting talk, rivalry week arguments and the long offseason. Free to read, free to join.';
+
 export const metadata = {
-  title: 'Community forum',
-  description:
-    'Michigan game threads, recruiting talk and rivalry week arguments. A moderated forum for Wolverines fans.',
+  title: { absolute: HEAD_TITLE },
+  description: HEAD_DESCRIPTION,
   alternates: { canonical: '/forum' },
   openGraph: {
-    title: 'Community forum',
-    description:
-      'Michigan game threads, recruiting talk and rivalry week arguments. A moderated forum for Wolverines fans.',
+    title: HEAD_TITLE,
+    description: HEAD_DESCRIPTION,
     url: '/forum',
     type: 'website',
   },

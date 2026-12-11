@@ -281,9 +281,16 @@ export async function personMetadata(kind: PersonKind, slug: string) {
   const dir = directoryOf(kind);
   const years = yearsLabel(p.first_year, p.last_year);
 
-  /* Search-phrased: people type "willie heston michigan all american". */
+  /*
+   * Search-phrased: people type "willie heston michigan all american".
+   *
+   * The years are in the title rather than only the description. These pages
+   * compete with Wikipedia and with each other for a name, and the span is
+   * what distinguishes one Harbaugh entry from the next in a result list —
+   * it is also the detail that makes a historical figure worth a click.
+   */
   const metric = metricDisplay(p, kind);
-  const title = `${p.name} — Michigan ${TITLE_SUFFIX[kind]}`;
+  const title = `${p.name} — Michigan ${TITLE_SUFFIX[kind]}${years ? ` (${years})` : ''}`;
   const description = [
     p.dek,
     years ? `Michigan ${years}.` : null,

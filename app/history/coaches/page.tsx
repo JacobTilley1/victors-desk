@@ -7,22 +7,47 @@ export const revalidate = 60;
 import type { Metadata } from 'next';
 import { getCoaches, byEra, tenureLabel, recordLabel, winPct } from '@/lib/coaches';
 import { getHistoryPage } from '@/lib/history';
+import { describe } from '@/lib/head-meta';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine, Star, Trophy } from 'lucide-react';
 import type { HistoryCoach } from '@/lib/database.types';
 
-export const metadata: Metadata = {
-  title: 'Every Michigan Football Head Coach',
-  description:
-    'A record of every head coach in Michigan football history — tenure, record, Big Ten and national titles, and what the program looked like when they left it.',
-  alternates: { canonical: '/history/coaches' },
-  openGraph: {
-    title: 'Every Michigan Football Head Coach',
-    description: 'Every head coach in Michigan football history.',
-    url: `${SITE_URL}/history/coaches`,
-    type: 'article',
-  },
-};
+const HEAD_TITLE = 'Every Michigan Football Head Coach';
+
+/*
+ * Dynamic so the description can carry the count and the two coaches at
+ * either end of it. The static version said what the page contained; this
+ * one says how much of it there is, which is the part that earns a click
+ * from a result sitting in seventh place. See lib/head-meta.ts.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const coaches = await getCoaches();
+
+  const sorted = [...coaches].sort((a, b) => a.tenure_from - b.tenure_from);
+  const first = sorted[0];
+  const last = sorted[sorted.length - 1];
+
+  const description = describe([
+    coaches.length
+      ? `All ${coaches.length} head coaches in Michigan football history` +
+        (first && last ? `, ${first.name} (${first.tenure_from}) to ${last.name}` : '') +
+        '.'
+      : 'Every head coach in Michigan football history.',
+    'Tenure, record, Big Ten and national titles, and how each one left the program.',
+  ]);
+
+  return {
+    title: HEAD_TITLE,
+    description,
+    alternates: { canonical: '/history/coaches' },
+    openGraph: {
+      title: HEAD_TITLE,
+      description,
+      url: `${SITE_URL}/history/coaches`,
+      type: 'article',
+    },
+  };
+}
 
 /*
  * No getProfile() in here. The admin "Edit" link is drawn by <AdminOnly>,
