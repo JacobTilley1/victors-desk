@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { ArrowLeft, PenLine } from 'lucide-react';
 import RosterBrowser from '@/components/pro/roster-browser';
+import AdminOnly from '@/components/admin-only';
 import { getProArticles, getProPlayers, getProSettings, standing } from '@/lib/pro';
-import { getProfile, isAdmin } from '@/lib/auth';
 import type { League } from '@/lib/database.types';
 
 /**
@@ -39,13 +39,26 @@ export const LEAGUE_COPY: Record<League, {
 export default async function LeagueHub({ league }: { league: League }) {
   const copy = LEAGUE_COPY[league];
 
-  const [players, articles, settings, profile] = await Promise.all([
+  /*
+   * No getProfile() in here.
+   *
+   * This component is shared by /pro/nfl and /pro/nba, and the getProfile()
+   * that used to sit in this Promise.all read cookies during the render —
+   * which opted both routes out of static rendering. They are the two largest
+   * documents on the site at roughly 449 KB each, and every single request
+   * was re-rendering and shipping one from the origin.
+   *
+   * It was here to decide whether to draw two "Manage" links. <AdminOnly>
+   * decides that in the browser instead. The same mistake was taken out of
+   * the page routes in f2dcd88; it survived in here because
+   * check-static-routes.mjs only scanned app/**\/page.tsx and never followed
+   * an import into components/. The guard now follows imports.
+   */
+  const [players, articles, settings] = await Promise.all([
     getProPlayers(league),
     getProArticles(4),
     getProSettings(),
-    getProfile(),
   ]);
-  const admin = isAdmin(profile);
 
   /*
    * Two different numbers, deliberately not conflated.
@@ -93,11 +106,11 @@ export default async function LeagueHub({ league }: { league: League }) {
               {players.length > 0 && (
                 <Figure value={players.length} label="Profiles here" muted />
               )}
-              {admin && (
+              <AdminOnly>
                 <Link href="/pro/manage" className="btn-primary btn-sm ml-auto">
                   <PenLine size={14} /> Manage
                 </Link>
-              )}
+              </AdminOnly>
             </div>
 
             {settings?.figures_note && (
@@ -115,11 +128,11 @@ export default async function LeagueHub({ league }: { league: League }) {
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               This page is built and ready &mdash; players get added one at a time.
             </p>
-            {admin && (
+            <AdminOnly>
               <Link href="/pro/manage" className="btn-primary btn-sm mt-5">
                 <PenLine size={14} /> Add the first player
               </Link>
-            )}
+            </AdminOnly>
           </div>
         </section>
       ) : (

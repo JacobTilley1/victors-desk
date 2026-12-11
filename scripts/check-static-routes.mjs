@@ -83,18 +83,128 @@ function walk(dir) {
   return out;
 }
 
-const offenders = [];
-for (const file of walk(APP).sort()) {
-  if (ALLOWED.has(file)) continue;
-  const src = fs.readFileSync(file, 'utf8');
-  /* Comments explain the rule in several of these files; don't match those. */
-  const code = src
+/* Comments explain the rule in several of these files; don't match those. */
+function stripComments(src) {
+  return src
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/(^|[^:])\/\/[^\n]*/g, '$1')
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+}
 
-  for (const { pattern, why } of COOKIE_READERS) {
-    if (pattern.test(code)) offenders.push({ file, why });
+/* Turn `@/components/pro/league-hub` into a real path, or null. */
+function resolve(spec) {
+  if (!spec.startsWith('@/')) return null;
+  const base = spec.slice(2);
+  for (const c of [`${base}.tsx`, `${base}.ts`, `${base}/index.tsx`, `${base}/index.ts`]) {
+    if (fs.existsSync(c)) return c.replace(/\\/g, '/');
+  }
+  return null;
+}
+
+/*
+ * Local modules a file pulls into the same render.
+ *
+ * `import type` is skipped — types are erased and reach nothing at runtime.
+ */
+function importsOf(code) {
+  const out = [];
+  const re = /import\s+(type\s+)?[^'"]*?from\s*['"]([^'"]+)['"]/g;
+  let m;
+  while ((m = re.exec(code)) !== null) {
+    if (m[1]) continue;
+    const p = resolve(m[2]);
+    if (p) out.push(p);
+  }
+  return out;
+}
+
+/*
+ * Follow a route into the Server Components it renders.
+ *
+ * This is the hole that let /pro/nfl and /pro/nba stay dynamic for weeks
+ * after the page routes were cleaned up. Neither page.tsx mentioned
+ * getProfile; both rendered <LeagueHub>, and components/pro/league-hub.tsx
+ * called it. Those are the two largest documents on the site at ~449 KB, and
+ * the first version of this script looked only at app/**\/page.tsx, so it
+ * printed "none leaking" every build while they re-rendered on every request.
+ * A guard that checks the obvious place and not the reachable one is worse
+ * than no guard, because it gets believed.
+ *
+ * Scope, deliberately: components/ only, never lib/.
+ *
+ * The first attempt at this followed every import and flagged 19 routes,
+ * nearly all of them wrong. lib/queries.ts exports both cookie-reading and
+ * cookie-free functions; app/page.tsx imports only the cookie-free ones and
+ * is demonstrably cacheable (public + HIT on the live site), but a
+ * file-level check cannot tell which export a route actually called. Getting
+ * that right needs per-symbol call-graph analysis, which is more than this is
+ * worth — and a check that cries wolf is one nobody reads.
+ *
+ * A component under components/ is different: it is a render unit, so if its
+ * body calls a dynamic API during a server render, the route pays for it.
+ * That is the mistake that actually recurs here, and it is the one caught.
+ *
+ * What this therefore does NOT catch: a route that calls a cookie-reading
+ * helper out of lib/ directly. The route file itself is still scanned for
+ * that, and scripts/check-cache-headers.mjs measures the real thing against
+ * the deployed site, which is the honest backstop.
+ *
+ * Traversal stops at a 'use client' or 'use server' boundary. A client
+ * component runs in the browser and cannot make a route dynamic (and
+ * check-client-imports.mjs covers what it may import); a server action is
+ * invoked by request, not during the render.
+ */
+function reachableFrom(entry) {
+  const seen = new Set([entry]);
+  const queue = [entry];
+  const chain = new Map();   // file -> how we got there
+  const files = [];
+
+  while (queue.length) {
+    const file = queue.shift();
+    let src;
+    try { src = fs.readFileSync(file, 'utf8'); } catch { continue; }
+
+    const code = stripComments(src);
+    if (file !== entry && /^\s*['"]use (client|server)['"]/m.test(code)) continue;
+
+    files.push({ file, code });
+    for (const next of importsOf(code)) {
+      if (seen.has(next)) continue;
+      /* components/ only — see the note above on why lib/ is out of scope. */
+      if (!next.startsWith('components/')) continue;
+      seen.add(next);
+      chain.set(next, file);
+      queue.push(next);
+    }
+  }
+  return { files, chain };
+}
+
+/* "app/pro/nfl/page.tsx -> components/pro/league-hub.tsx" */
+function pathTo(file, entry, chain) {
+  const hops = [file];
+  let at = file;
+  while (at !== entry && chain.has(at)) {
+    at = chain.get(at);
+    hops.push(at);
+  }
+  return hops.reverse().join('\n      -> ');
+}
+
+const offenders = [];
+for (const entry of walk(APP).sort()) {
+  if (ALLOWED.has(entry)) continue;
+
+  const { files, chain } = reachableFrom(entry);
+  for (const { file, code } of files) {
+    for (const { pattern, why } of COOKIE_READERS) {
+      if (!pattern.test(code)) continue;
+      offenders.push({
+        file: entry,
+        why: file === entry ? why : `${why}\n    via ${pathTo(file, entry, chain)}`,
+      });
+    }
   }
 }
 

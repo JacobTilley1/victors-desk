@@ -6,7 +6,9 @@ import AttendedPromo from '@/components/attendance/attended-promo';
 import { SITE_URL } from '@/lib/constants';
 import { BB_ROOT, getHoopsCoaches, getHoopsGames, getHoopsSeasons, hoopsRecord, seasonLabel } from '@/lib/basketball';
 
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 const TITLE = 'Michigan Basketball History';
 const DESCRIPTION =

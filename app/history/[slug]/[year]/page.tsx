@@ -1,11 +1,14 @@
+import { cap } from '@/lib/static-params';
 import Link from 'next/link';
 import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
-export const revalidate = 60;
+/* Cached for a day — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 86400;
 import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getHistoryEntry, isRivalryPage, entryTeaser } from '@/lib/history';
+import { getHistoryEntry, isRivalryPage, entryTeaser, getAllHistoryEntryPaths } from '@/lib/history';
 import { RIVALRY_OPPONENT } from '@/lib/history-shared';
 import { gameSlugsBySeason } from '@/lib/results';
 import { linkify } from '@/lib/crosslink';
@@ -306,4 +309,14 @@ export default async function HistoryEntryPage({
       </div>
     </article>
   );
+}
+
+/*
+ * Without this the route is rendered on demand and never cached, whatever
+ * `revalidate` says — see lib/static-params.ts for the measurements.
+ * Paths beyond the budget still work; they are cached on first request.
+ */
+export async function generateStaticParams() {
+  const entries = await getAllHistoryEntryPaths();
+  return cap(entries).map((e) => ({ slug: e.slug, year: String(e.year) }));
 }

@@ -1,3 +1,5 @@
+import { getAllResultPaths } from '@/lib/results';
+import { cap, newestFirst } from '@/lib/static-params';
 import Link from 'next/link';
 import { linkify } from '@/lib/crosslink';
 import { notFound } from 'next/navigation';
@@ -8,7 +10,9 @@ import { BB_ROOT, getHoopsGame, hoopsMatchup, hoopsScore, seasonLabel } from '@/
 import AttendanceCardLive from '@/components/attendance/attendance-card-live';
 import { attendanceCount } from '@/lib/attendance';
 
-export const revalidate = 60;
+/* Cached for a day — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
@@ -256,4 +260,14 @@ function Fact({ label, value, icon }: { label: string; value: string; icon?: boo
       </p>
     </div>
   );
+}
+
+/*
+ * Without this the route is rendered on demand and never cached, whatever
+ * `revalidate` says — see lib/static-params.ts for the measurements.
+ * Paths beyond the budget still work; they are cached on first request.
+ */
+export async function generateStaticParams() {
+  const { games } = await getAllResultPaths('basketball');
+  return cap(newestFirst(games)).map((g) => ({ slug: g.slug }));
 }

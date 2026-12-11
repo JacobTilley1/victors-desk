@@ -1,13 +1,16 @@
+import { cap } from '@/lib/static-params';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, Trophy } from 'lucide-react';
 import { SITE, SITE_URL } from '@/lib/constants';
-import { recordLabel, winPct } from '@/lib/coaches';
+import { recordLabel, winPct, getAllCoachPaths } from '@/lib/coaches';
 import { BB_ROOT, getHoopsCoach, hoopsTenure } from '@/lib/basketball';
 import { linkify, windowYear } from '@/lib/crosslink';
 
-export const revalidate = 60;
+/* Cached for a day — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
@@ -206,4 +209,14 @@ function Fact({ label, value, icon }: { label: string; value: string; icon?: boo
       </p>
     </div>
   );
+}
+
+/*
+ * Without this the route is rendered on demand and never cached, whatever
+ * `revalidate` says — see lib/static-params.ts for the measurements.
+ * Paths beyond the budget still work; they are cached on first request.
+ */
+export async function generateStaticParams() {
+  const coaches = await getAllCoachPaths('basketball');
+  return cap(coaches).map((c) => ({ coach: c.slug }));
 }

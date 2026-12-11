@@ -1,3 +1,4 @@
+import { cap } from '@/lib/static-params';
 import Link from 'next/link';
 import { linkify } from '@/lib/crosslink';
 import { notFound } from 'next/navigation';
@@ -6,11 +7,11 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SITE, SITE_URL } from '@/lib/constants';
 import type { HistoryGame } from '@/lib/database.types';
 import { entryTeaser } from '@/lib/history';
-import {
-  BB_ROOT, getHoopsSeason, hoopsMatchup, hoopsScore, seasonLabel, siteSplits, splitExhibitions,
-} from '@/lib/basketball';
+import { BB_ROOT, getHoopsSeason, getHoopsSeasons, hoopsMatchup, hoopsScore, seasonLabel, siteSplits, splitExhibitions } from '@/lib/basketball';
 
-export const revalidate = 60;
+/* Cached for a day — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
@@ -261,4 +262,14 @@ function Fact({ label, value, big }: { label: string; value: string; big?: boole
       </p>
     </div>
   );
+}
+
+/*
+ * Without this the route is rendered on demand and never cached, whatever
+ * `revalidate` says — see lib/static-params.ts for the measurements.
+ * Paths beyond the budget still work; they are cached on first request.
+ */
+export async function generateStaticParams() {
+  const { entries } = await getHoopsSeasons();
+  return cap(entries).map((e) => ({ year: String(e.year) }));
 }

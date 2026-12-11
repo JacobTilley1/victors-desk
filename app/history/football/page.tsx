@@ -6,7 +6,9 @@ import {
 import SectionCard, { type SectionMotif } from '@/components/history/section-card';
 import AttendedPromo from '@/components/attendance/attended-promo';
 
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 import { entryCountsByPage, getHistoryPages } from '@/lib/history';
 import { getCoaches, recordLabel } from '@/lib/coaches';

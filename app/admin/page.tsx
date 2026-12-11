@@ -8,6 +8,7 @@ import {
   PostReviewControls, AuthorReviewControls, ReportControls, BanToggle, UnpublishButton,
   WriterToggle,
 } from '@/components/admin-controls';
+import RefreshArchive from '@/components/admin/refresh-archive';
 import { relative, formatDate } from '@/lib/utils';
 import { Shield, FileClock, UserPlus, Flag, Users, CheckCircle2, Search, Mail, Download } from 'lucide-react';
 import type { Profile, Report, PostWithAuthor } from '@/lib/database.types';
@@ -161,6 +162,11 @@ export default async function AdminPage({
           <Shield size={12} className="mr-1 inline" /> Editor tools
         </p>
         <h1 className="mt-1 font-display text-[30px] font-bold text-navy">Moderation</h1>
+
+        {/* The archive is cached for a day, so SQL batches need a nudge. */}
+        <div className="mt-4">
+          <RefreshArchive />
+        </div>
       </div>
 
       <nav className="mb-8 flex gap-1.5 overflow-x-auto border-b border-[var(--line)] pb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -2,7 +2,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, Shield } from 'lucide-react';
 
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 import { getHistoryPage } from '@/lib/history';
 import { getPeople } from '@/lib/people';

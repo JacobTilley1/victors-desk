@@ -1,11 +1,25 @@
+import { cap } from '@/lib/static-params';
 import Link from 'next/link';
 import AdminOnly from '@/components/admin-only';
 
-/* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
-export const revalidate = 60;
+/* Cached for an hour — see lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
+
+/**
+ * Directory names under app/history, which this route can never serve.
+ *
+ * Keep in step with the folders in app/history — a new static section added
+ * there wants its name in here, or the build spends budget on a page that is
+ * routed elsewhere. Harmless if it drifts; just wasteful.
+ */
+const SHADOWED_BY_STATIC_ROUTE = new Set([
+  'all-americans', 'attended', 'basketball', 'coaches', 'defensive-backs',
+  'football', 'offensive-linemen', 'quarterbacks', 'results', 'running-backs',
+]);
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getHistoryPage, byDecade, isRivalryPage, entryTeaser } from '@/lib/history';
+import { getHistoryPage, byDecade, isRivalryPage, entryTeaser, getHistoryPages } from '@/lib/history';
 import { RIVALRY_OPPONENT } from '@/lib/history-shared';
 import { gameSlugsBySeason } from '@/lib/results';
 import { hubSeo } from '@/lib/head-meta';
@@ -354,4 +368,26 @@ function EntryRow({
       </div>
     </Link>
   );
+}
+
+/*
+ * Without this the route is rendered on demand and never cached, whatever
+ * `revalidate` says — see lib/static-params.ts for the measurements.
+ * Paths beyond the budget still work; they are cached on first request.
+ */
+export async function generateStaticParams() {
+  /*
+   * Several history_pages rows share a slug with a static route under
+   * app/history. A static segment always wins the match, so prerendering
+   * those through [slug] builds pages that can never be served. Skip them
+   * and spend the budget on the hubs that only exist here — seasons,
+   * the-game, michigan-state.
+   *
+   * Listed rather than read off the filesystem: generateStaticParams also
+   * runs in the serverless function when an unlisted path is generated on
+   * demand, and app/ is not on disk there.
+   */
+  const pages = await getHistoryPages('football');
+  return cap(pages.filter((p) => !SHADOWED_BY_STATIC_ROUTE.has(p.slug)))
+    .map((p) => ({ slug: p.slug }));
 }

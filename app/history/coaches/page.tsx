@@ -2,7 +2,9 @@ import Link from 'next/link';
 import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 import type { Metadata } from 'next';
 import { getCoaches, byEra, tenureLabel, recordLabel, winPct } from '@/lib/coaches';

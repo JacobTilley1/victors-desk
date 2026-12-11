@@ -10,6 +10,31 @@ async function requireAdmin() {
   return profile!;
 }
 
+/**
+ * Purge the archive's cached pages.
+ *
+ * The archive is cached for a day (see lib/static-params.ts). Every edit made
+ * through the admin UI already calls revalidatePath, so the TTL never delays
+ * those. What it does delay is rows changed directly in Supabase — which is
+ * how the season, game and player batches are loaded — and that is what this
+ * is for: run the SQL, press the button, see the change.
+ *
+ * `revalidatePath(..., 'layout')` clears a whole subtree rather than the one
+ * URL, which is the point: a season batch touches the season page, the games
+ * in it, the opponents' series pages and the hub counts all at once.
+ */
+export async function refreshArchive() {
+  const admin = await requireAdmin();
+  if (!admin) return { ok: false, message: 'Admins only.' };
+
+  for (const root of ['/history', '/pro']) {
+    revalidatePath(root, 'layout');
+  }
+  revalidatePath('/', 'page');
+
+  return { ok: true, message: 'Archive cache cleared — pages rebuild on next visit.' };
+}
+
 export async function reviewPost(input: {
   id: string;
   decision: 'approve' | 'reject';

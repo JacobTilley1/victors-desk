@@ -1,12 +1,15 @@
+import { cap } from '@/lib/static-params';
 import Link from 'next/link';
 import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getProPlayer, getTeammates, leagueLabel, draftLine } from '@/lib/pro';
+import { getProPlayer, getTeammates, leagueLabel, draftLine, getAllProPlayerPaths } from '@/lib/pro';
 import { SITE, SITE_URL } from '@/lib/constants';
 import { ArrowLeft, ArrowRight, PenLine } from 'lucide-react';
 
@@ -213,4 +216,14 @@ function Fact({ label, value, accent }: { label: string; value: string; accent?:
       </p>
     </div>
   );
+}
+
+/*
+ * Without this the route is rendered on demand and never cached, whatever
+ * `revalidate` says — see lib/static-params.ts for the measurements.
+ * Paths beyond the budget still work; they are cached on first request.
+ */
+export async function generateStaticParams() {
+  const players = await getAllProPlayerPaths();
+  return cap(players).map((p) => ({ slug: p.slug }));
 }

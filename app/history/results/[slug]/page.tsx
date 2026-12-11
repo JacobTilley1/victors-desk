@@ -1,12 +1,15 @@
+import { cap, newestFirst } from '@/lib/static-params';
 import Link from 'next/link';
 import AdminOnly from '@/components/admin-only';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
-export const revalidate = 60;
+/* Cached for a day — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 86400;
 
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getGame, scoreLine, matchupLine } from '@/lib/results';
+import { getGame, scoreLine, matchupLine, getAllResultPaths } from '@/lib/results';
 import { linkify } from '@/lib/crosslink';
 import AttendanceCardLive from '@/components/attendance/attendance-card-live';
 import { attendanceCount } from '@/lib/attendance';
@@ -283,4 +286,14 @@ function Fact({ label, value, icon }: { label: string; value: string; icon?: boo
       </p>
     </div>
   );
+}
+
+/*
+ * Without this the route is rendered on demand and never cached, whatever
+ * `revalidate` says — see lib/static-params.ts for the measurements.
+ * Paths beyond the budget still work; they are cached on first request.
+ */
+export async function generateStaticParams() {
+  const { games } = await getAllResultPaths('football');
+  return cap(newestFirst(games)).map((g) => ({ slug: g.slug }));
 }

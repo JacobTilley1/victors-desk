@@ -5,7 +5,9 @@ import { SITE_URL } from '@/lib/constants';
 import { entryTeaser } from '@/lib/history';
 import { BB_ROOT, getHoopsSeasons, seasonLabel, seasonsByDecade } from '@/lib/basketball';
 
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 const TITLE = 'Every Michigan Basketball Season';
 const DESCRIPTION =

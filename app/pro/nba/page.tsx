@@ -3,7 +3,9 @@ import LeagueHub, { LEAGUE_COPY } from '@/components/pro/league-hub';
 import { SITE_URL } from '@/lib/constants';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 const copy = LEAGUE_COPY.nba;
 

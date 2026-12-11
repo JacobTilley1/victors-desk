@@ -4,7 +4,9 @@ import type { Metadata } from 'next';
 import { ArrowRight, PenLine } from 'lucide-react';
 
 /* Regenerate at most once a minute — see the note in app/blog/page.tsx. */
-export const revalidate = 60;
+/* Cached for an hour — see outputs/retune_ttl.mjs and lib/static-params.ts.
+   Edits through the admin UI call revalidatePath and appear at once. */
+export const revalidate = 3600;
 
 import { getProArticles, getProPlayers, getProSettings, standing } from '@/lib/pro';
 import { SITE, SITE_URL } from '@/lib/constants';
