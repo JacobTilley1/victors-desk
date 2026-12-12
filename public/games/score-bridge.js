@@ -109,8 +109,10 @@
           if (Array.isArray(arr) && arr.length && arr[0] && typeof arr[0].score === 'number') {
             var top = arr[0];
             var detail = {};
-            /* The hunting games record these beside the score. */
-            ['wave', 'round', 'hits', 'shots'].forEach(function (f) {
+            /* What the local-board games record beside the score: wave and
+               shots in Buck Country, round in Wing Country, level in Maize
+               Maze. Anything a game does not keep is simply absent. */
+            ['wave', 'round', 'level', 'hits', 'shots'].forEach(function (f) {
               if (typeof top[f] === 'number' && top[f] > 0) detail[f] = top[f];
             });
             submit(mode, top.score, detail);

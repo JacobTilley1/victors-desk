@@ -45,6 +45,16 @@ export type ScoreGame = {
 
 export const SCORE_GAMES: ScoreGame[] = [
   {
+    slug: 'maize-maze-rivals',
+    name: 'Maize Maze',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'Three lives, endless rounds', cap: 10_000_000 },
+      { id: 'rush', label: 'Rival Rush', note: 'One life, faster rivals', cap: 10_000_000 },
+      { id: 'daily', label: 'Daily Challenge', note: 'The same maze seed for everyone', cap: 10_000_000 },
+    ],
+  },
+  {
     slug: 'buck-country-wilderness',
     name: 'Buck Country: Wilderness',
     unit: 'Score',

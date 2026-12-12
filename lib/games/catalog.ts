@@ -48,6 +48,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'maize-maze-rivals',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    smoothArt: true,
+    name: 'Maize Maze',
+    kicker: 'Maze chase arcade',
+    tagline: 'A wolverine. Four rivals. One way out.',
+    blurb:
+      'Clear every maize kernel before the rivals corner you. Grab a golden football and the chase reverses for a few seconds. Four Ann Arbor mazes, four rivals who each hunt differently, and a daily seed everyone shares.',
+    kind: 'arcade',
+    labels: ['Maze', 'Michigan'],
+    added: '2026-12-12',
+  },
+  {
     slug: 'wing-country',
     /* A capture of the title screen, resampled — not integer-scaled pixel
        art, so it must not get nearest-neighbour scaling. */
