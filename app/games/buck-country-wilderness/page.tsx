@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SITE, SITE_URL } from '@/lib/constants';
-import { ArrowLeft, Maximize2, Crosshair, Map, Trophy, Share2 } from 'lucide-react';
+import { ArrowLeft, Maximize2, Crosshair, Map, Trophy, Medal } from 'lucide-react';
 
 /*
  * Buck Country: Wilderness.
@@ -148,6 +148,12 @@ export default function BuckCountryPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/games/leaderboard"
+              className="btn border border-white/20 bg-white/5 btn-sm text-white hover:bg-white/10"
+            >
+              <Medal size={13} /> Leaderboard
+            </Link>
             <a
               href="/games/buck-country-wilderness.html"
               target="_blank"
@@ -193,8 +199,12 @@ export default function BuckCountryPage() {
               Free Hunt to practise anywhere.
             </Feature>
             <Feature icon={<Trophy size={18} />} title="Eleven trophies">
-              From First Buck to Iron Hunter and the one-percent Lucky Rabbit, which pays ten
-              times points for twenty seconds.
+              From First Buck to Iron Hunter and the one-percent Lucky Rabbit. Sign in and a
+              finished run also goes on the{' '}
+              <Link href="/games/leaderboard" className="font-semibold text-navy-500 underline decoration-maize decoration-2 underline-offset-2">
+                global leaderboard
+              </Link>
+              .
             </Feature>
           </div>
 

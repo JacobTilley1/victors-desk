@@ -48,6 +48,20 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'wing-country',
+    /* A capture of the title screen, resampled — not integer-scaled pixel
+       art, so it must not get nearest-neighbour scaling. */
+    smoothArt: true,
+    name: 'Wing Country',
+    kicker: 'Retro duck hunting game',
+    tagline: 'Two ducks a flight. Three shots.',
+    blurb:
+      'The duck companion to Buck Country. Two birds a flight and three shots to take them, with a streak worth up to five times and golden ducks worth 1,500. Eight wetlands, four modes — and whatever you do, do not shoot the wolverine.',
+    kind: 'arcade',
+    labels: ['Hunting', 'Outdoors'],
+    added: '2026-12-12',
+  },
+  {
     slug: 'buck-country-wilderness',
     /* The thumb is a capture of the title screen — painted raster art, so it
        must not be scaled with nearest-neighbour like the pixel cabinets. */

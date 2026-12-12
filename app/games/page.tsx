@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/constants';
 import { GAMES, FEATURED, KIND_LABEL, filterChips, thumbFor } from '@/lib/games/catalog';
 import { personalBests } from '@/lib/games/bests';
 import ArcadeGrid from '@/components/games/arcade-grid';
-import { Play, Users, Save, Sparkles } from 'lucide-react';
+import { Play, Users, Save, Sparkles, Medal } from 'lucide-react';
 
 export const metadata = {
   title: 'Arcade',
@@ -74,8 +74,15 @@ export default async function GamesHub() {
             <span className="text-maize/30">◆</span>
             <span>{GAMES.filter((g) => g.savesCareer).length} career saves</span>
             <span className="text-maize/30">◆</span>
-            <span className="coin-blink text-maize/70">1 new this week</span>
+            <span className="coin-blink text-maize/70">2 new this week</span>
           </div>
+
+          <Link
+            href="/games/leaderboard"
+            className="mt-7 inline-flex items-center gap-2 rounded-lg border border-maize/35 bg-maize/10 px-5 py-2.5 font-pixel text-[10px] uppercase text-maize transition hover:bg-maize hover:text-navy"
+          >
+            <Medal size={13} /> Global leaderboard
+          </Link>
         </div>
       </section>
 

@@ -1,0 +1,142 @@
+/**
+ * What the global leaderboard ranks, and the limits it will accept.
+ *
+ * Shared by the submit route and the board page so the two cannot drift —
+ * a mode the page draws but the API rejects is a run that silently vanishes.
+ *
+ * The mode ids are not invented here. Each game already keeps a `BEST` object
+ * in its own HTML keyed by mode, and those keys are what the submit bridge
+ * sends, so they are copied from the games verbatim. Where a game's save key
+ * differs from its catalogue slug — fourth-and-long saves under 'nfl-trivia'
+ * — the slug is what the board uses, and the bridge sends the slug.
+ *
+ * Two-player modes are left out on purpose. top-shelf's `shootout`,
+ * upper-deck's `duel` and keepers-nightmare's `shootout` record `played`
+ * rather than a score, and a result that depends on who was sitting next to
+ * you is not a thing to rank globally. So is Free Hunt in the two hunting
+ * games: you choose the location, so two runs are not the same test.
+ */
+
+export type ScoreMode = {
+  id: string;
+  label: string;
+  /** one line of context under the mode name */
+  note: string;
+  /**
+   * The point past which a submission is refused.
+   *
+   * These are "nobody could have done this" ceilings, not "best possible"
+   * ones. Picking a tight cap would mean quietly throwing away the genuine
+   * record the first time somebody has a great run, which is worse than
+   * letting an inflated number through for an admin to hide. Tune downward
+   * once there are real scores to look at.
+   */
+  cap: number;
+};
+
+export type ScoreGame = {
+  /** catalogue slug — also the URL and the thumbnail name */
+  slug: string;
+  name: string;
+  /** what the number means, for the column header */
+  unit: string;
+  modes: ScoreMode[];
+};
+
+export const SCORE_GAMES: ScoreGame[] = [
+  {
+    slug: 'buck-country-wilderness',
+    name: 'Buck Country: Wilderness',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'Eight hunts and two bonus stages', cap: 5_000_000 },
+      { id: 'daily', label: 'Daily', note: 'The same tour for everyone that day', cap: 5_000_000 },
+      { id: 'endless', label: 'Endless', note: 'One escape or one doe ends it', cap: 20_000_000 },
+    ],
+  },
+  {
+    slug: 'wing-country',
+    name: 'Wing Country',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic Hunt', note: 'Ten rounds, escalating', cap: 5_000_000 },
+      { id: 'daily', label: 'Daily Challenge', note: 'The same hunt for everyone that day', cap: 5_000_000 },
+      { id: 'endless', label: 'Endless', note: 'One escaped duck ends it', cap: 20_000_000 },
+    ],
+  },
+  {
+    slug: 'fourth-and-long',
+    name: 'Fourth and Long',
+    unit: 'Score',
+    modes: [
+      { id: 'sudden', label: 'Sudden death', note: 'One life, no second chances', cap: 2_000_000 },
+      { id: 'drill', label: 'Two-minute drill', note: 'As many as the clock allows', cap: 2_000_000 },
+      { id: 'ten', label: 'Quick ten', note: 'Ten questions, best run', cap: 500_000 },
+    ],
+  },
+  {
+    slug: 'top-shelf',
+    name: 'Top Shelf',
+    unit: 'Score',
+    modes: [
+      { id: 'gauntlet', label: 'Gauntlet', note: 'Seven goaltenders, rising', cap: 2_000_000 },
+      { id: 'lives', label: 'Lives', note: 'Three misses and out', cap: 2_000_000 },
+      { id: 'rush', label: 'Rush', note: 'Against the clock', cap: 2_000_000 },
+    ],
+  },
+  {
+    slug: 'upper-deck',
+    name: 'Upper Deck',
+    unit: 'Score',
+    modes: [
+      { id: 'derby', label: 'Home run derby', note: 'Ten outs', cap: 2_000_000 },
+      { id: 'gauntlet', label: 'Gauntlet', note: 'Seven pitchers, rising', cap: 2_000_000 },
+      { id: 'rush', label: 'Rush', note: 'Against the clock', cap: 2_000_000 },
+    ],
+  },
+  {
+    slug: 'keepers-nightmare',
+    name: "Keeper's Nightmare",
+    unit: 'Score',
+    modes: [
+      { id: 'gauntlet', label: 'Gauntlet', note: 'Seven keepers, Sunday League to Legend', cap: 2_000_000 },
+      { id: 'lives', label: 'Lives', note: 'Three saves against you and out', cap: 2_000_000 },
+      { id: 'rush', label: 'Rush', note: 'Against the clock', cap: 2_000_000 },
+    ],
+  },
+  {
+    slug: 'split-the-uprights',
+    name: 'Split the Uprights',
+    unit: 'Score',
+    modes: [
+      { id: 'gauntlet', label: 'Gauntlet', note: 'Three yards further every make', cap: 2_000_000 },
+      { id: 'lives', label: 'Lives', note: 'Three misses and out', cap: 2_000_000 },
+      { id: 'rush', label: 'Rush', note: 'Against the clock', cap: 2_000_000 },
+    ],
+  },
+];
+
+/** Look up a game and mode, or null if the pair is not rankable. */
+export function findScoreMode(game: string, mode: string) {
+  const g = SCORE_GAMES.find((x) => x.slug === game);
+  if (!g) return null;
+  const m = g.modes.find((x) => x.id === mode);
+  if (!m) return null;
+  return { game: g, mode: m };
+}
+
+/** `detail` is free-form from the game; keep it small and printable. */
+export function cleanDetail(raw: unknown): Record<string, number | string> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const out: Record<string, number | string> = {};
+  let n = 0;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (n >= 6) break;
+    if (!/^[a-z][a-z0-9_]{0,20}$/i.test(k)) continue;
+    if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.trunc(v);
+    else if (typeof v === 'string' && v.length <= 40) out[k] = v;
+    else continue;
+    n += 1;
+  }
+  return n ? out : null;
+}
