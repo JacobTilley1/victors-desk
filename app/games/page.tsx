@@ -106,8 +106,14 @@ export default async function GamesHub() {
 
             {/* the plaque beside it */}
             <div className="flex flex-col justify-center p-6 lg:p-8">
+              {/*
+                * "New cabinet" used to be right by construction, because the
+                * feature was always GAMES[0]. It is pinned now
+                * (FEATURED_SLUG), so the newest game and the featured one are
+                * usually different and that label would simply be false.
+                */}
               <span className="inline-flex w-fit items-center gap-1.5 rounded bg-maize px-2.5 py-1 font-pixel text-[9px] uppercase text-navy">
-                <Sparkles size={10} /> New cabinet
+                <Sparkles size={10} /> Start here
               </span>
 
               <h2 className="font-pixel marquee-glow mt-5 text-[17px] leading-[1.5] text-maize sm:text-[20px]">
@@ -127,8 +133,9 @@ export default async function GamesHub() {
                     <Users size={10} /> Two player
                   </span>
                 )}
+                {/* A career sim or a story keeps a save; an arcade game keeps a score. */}
                 <span className="inline-flex items-center gap-1 rounded border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                  <Save size={10} /> Saves scores
+                  <Save size={10} /> {FEATURED.savesCareer ? 'Saves your progress' : 'Saves scores'}
                 </span>
               </div>
 

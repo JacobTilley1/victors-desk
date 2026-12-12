@@ -24,7 +24,11 @@ export type Game = {
   twoPlayer?: boolean;
   /** a career sim keeps a save rather than a high score */
   savesCareer?: boolean;
-  /** newest first in this list; the first entry is the featured cabinet */
+  /**
+   * Newest first in this list. This sets the order of the grid and which four
+   * appear on the home page — but NOT the featured cabinet, which is pinned
+   * below.
+   */
   added: string;
   /**
    * True pixel art, blown up by a whole number, so the browser must not
@@ -43,6 +47,20 @@ export const KIND_LABEL: Record<GameKind, string> = {
 };
 
 export const GAMES: Game[] = [
+  {
+    slug: 'buck-country-wilderness',
+    /* The thumb is a capture of the title screen — painted raster art, so it
+       must not be scaled with nearest-neighbour like the pixel cabinets. */
+    smoothArt: true,
+    name: 'Buck Country: Wilderness',
+    kicker: 'Retro deer hunting game',
+    tagline: 'Spot the antlers. Does are off-limits.',
+    blurb:
+      'A deer hunting game: click the bucks before they reach the treeline, and leave the does alone. Three shots a reload, a streak that pays up to five times, and brush and trunks that stop a bad shot. Sixteen hunting grounds, four modes and eleven trophies.',
+    kind: 'arcade',
+    labels: ['Hunting', 'Outdoors'],
+    added: '2026-12-12',
+  },
   {
     slug: 'campus-hoops',
     smoothArt: true,
@@ -192,7 +210,29 @@ export const GAMES: Game[] = [
   },
 ];
 
-export const FEATURED = GAMES[0];
+/**
+ * The game in the big cabinet at the top of /games.
+ *
+ * Pinned by slug, not by position. It used to be `GAMES[0]`, which meant the
+ * feature changed every time a game was added — whatever shipped last took
+ * the slot whether or not it was the right thing to lead with. Friday Night
+ * Legacy is the one to put in front of a first-time visitor: it is the
+ * longest, the most distinctive, and the only one that rewards coming back
+ * rather than beating a score.
+ *
+ * To feature something else, change this one line. New games still go to the
+ * top of GAMES above and lead the grid and the home-page strip; they simply
+ * no longer displace the cabinet.
+ */
+export const FEATURED_SLUG = 'friday-night-legacy';
+
+export const FEATURED = (() => {
+  const hit = GAMES.find((g) => g.slug === FEATURED_SLUG);
+  /* Fail the build rather than the page: a typo here would otherwise render
+     an empty cabinet on the busiest page in the arcade. */
+  if (!hit) throw new Error(`FEATURED_SLUG "${FEATURED_SLUG}" is not in GAMES`);
+  return hit;
+})();
 
 export const thumbFor = (slug: string) => `/games/thumbs/${slug}.png`;
 
