@@ -45,6 +45,16 @@ export type ScoreGame = {
 
 export const SCORE_GAMES: ScoreGame[] = [
   {
+    slug: 'crossing-blue-gameday',
+    name: 'Crossing Blue',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'Three lives, four game-day crossings', cap: 10_000_000 },
+      { id: 'rush', label: 'Rush Hour', note: 'Heavier traffic, less room', cap: 10_000_000 },
+      { id: 'daily', label: 'Daily Challenge', note: 'The same starting layout for everyone', cap: 10_000_000 },
+    ],
+  },
+  {
     slug: 'maize-maze-rivals',
     name: 'Maize Maze',
     unit: 'Score',

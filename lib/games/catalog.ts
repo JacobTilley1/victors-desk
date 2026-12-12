@@ -48,6 +48,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'crossing-blue-gameday',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    smoothArt: true,
+    name: 'Crossing Blue',
+    kicker: 'Gameday crossing arcade',
+    tagline: 'One frog. Five lanes. A river full of trouble.',
+    blurb:
+      'Hop five lanes of rival game-day traffic, then ride the logs and turtles down the Huron and reach all five end zones before kickoff. Watch the amber shells — a turtle about to dive looks exactly like one that is not.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Retro'],
+    added: '2026-12-12',
+  },
+  {
     slug: 'maize-maze-rivals',
     /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,
