@@ -45,6 +45,16 @@ export type ScoreGame = {
 
 export const SCORE_GAMES: ScoreGame[] = [
   {
+    slug: 'end-zone-invaders',
+    name: 'End Zone Invaders',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'Three lives, unlimited drives', cap: 10_000_000 },
+      { id: 'rush', label: 'Rival Rush', note: 'One life, faster rivals', cap: 10_000_000 },
+      { id: 'daily', label: 'Daily Drive', note: 'The same seed for everyone', cap: 10_000_000 },
+    ],
+  },
+  {
     slug: 'stadium-climb',
     name: 'Stadium Climb',
     unit: 'Score',

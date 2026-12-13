@@ -48,6 +48,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'end-zone-invaders',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    smoothArt: true,
+    name: 'End Zone Invaders',
+    kicker: 'Retro formation shooter',
+    tagline: 'Hold the line. They are not slowing down.',
+    blurb:
+      'Rival formations advance on your end zone and you throw footballs through them to hold the line. Collect upgrades, fill the meter for a blitz, and pick the stadium you start in. Three lives in Classic, one in Rival Rush.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Retro'],
+    added: '2026-12-13',
+  },
+  {
     slug: 'stadium-climb',
     /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,
