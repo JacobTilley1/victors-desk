@@ -93,6 +93,95 @@
     };
   }
 
+  /* -------------------------------------------------------------- records */
+  /*
+   * Games whose storage does not decompose into "<prefix><mode>".
+   *
+   * The `local` strategy below reads the mode off the end of the storage key,
+   * which works for the hunting games and the rest. These three do not fit:
+   *
+   *   block-blitz   bb1_<mode>_<difficulty|date>   mode is in the middle
+   *   worm          ms_scores_v1_<mode>_<d>_<a>    mode is in the middle
+   *   outlaw        outlaw_scores                 every mode in one array
+   *
+   * Rather than bend the generic parser into something that would quietly
+   * mis-read one of them, each gets a small adapter that knows its own shape
+   * and returns a plain list of runs. Adding a game to this list is a few
+   * lines; getting the generic version subtly wrong is a board that silently
+   * ranks "classic_0_1" as a mode.
+   *
+   * Difficulty is deliberately NOT part of the mode. These games each offer
+   * several, and splitting every board by difficulty would turn four modes
+   * into sixteen boards. The board therefore ranks a mode's best score at any
+   * difficulty, which is what the game pages say it does.
+   */
+  var ADAPTERS = {
+    'block-blitz': function (key, value) {
+      var m = /^bb1_([a-z]+)_/.exec(key);
+      if (!m || !Array.isArray(value) || !value.length) return null;
+      var top = value[0];
+      if (!top || typeof top.score !== 'number') return null;
+      return { mode: m[1], score: top.score, detail: pick(top, ['lines', 'level']) };
+    },
+
+    worm: function (key, value) {
+      var m = /^ms_scores_v1_([a-z]+)_/.exec(key);
+      if (!m || !Array.isArray(value) || !value.length) return null;
+      /* This game's board is not sorted, so find the best rather than assume. */
+      var best = null;
+      for (var i = 0; i < value.length; i++) {
+        if (value[i] && typeof value[i].score === 'number' &&
+            (!best || value[i].score > best.score)) best = value[i];
+      }
+      if (!best) return null;
+      return { mode: m[1], score: best.score, detail: pick(best, ['length', 'golden']) };
+    },
+
+    'outlaw-showdown': function (key, value) {
+      if (key !== 'outlaw_scores' || !Array.isArray(value)) return null;
+      /* One array holding every mode; take the best run of each. */
+      var best = {};
+      for (var i = 0; i < value.length; i++) {
+        var r = value[i];
+        if (!r || typeof r.score !== 'number' || !r.mode) continue;
+        if (!best[r.mode] || r.score > best[r.mode].score) best[r.mode] = r;
+      }
+      var out = [];
+      for (var mode in best) {
+        if (!Object.prototype.hasOwnProperty.call(best, mode)) continue;
+        out.push({ mode: mode, score: best[mode].score, detail: pick(best[mode], ['stage']) });
+      }
+      return out.length ? out : null;
+    }
+  };
+
+  function pick(obj, fields) {
+    var d = {};
+    for (var i = 0; i < fields.length; i++) {
+      var v = obj[fields[i]];
+      if (typeof v === 'number' && v > 0) d[fields[i]] = v;
+    }
+    return d;
+  }
+
+  if (SOURCE === 'records' && ADAPTERS[GAME]) {
+    var adapt = ADAPTERS[GAME];
+    var realSetR = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (key, value) {
+      var result = realSetR(key, value);
+      try {
+        var got = adapt(String(key), JSON.parse(value));
+        if (got) {
+          var list = got.length ? got : [got];
+          for (var i = 0; i < list.length; i++) {
+            submit(list[i].mode, list[i].score, list[i].detail);
+          }
+        }
+      } catch (e) { /* not a board we understand */ }
+      return result;
+    };
+  }
+
   /* ---------------------------------------------------------------- local */
   /*
    * Buck Country and Wing Country write '<prefix><mode>' holding an array of

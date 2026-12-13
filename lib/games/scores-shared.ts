@@ -45,6 +45,46 @@ export type ScoreGame = {
 
 export const SCORE_GAMES: ScoreGame[] = [
   /*
+   * Block Blitz, Worm and Outlaw Showdown each offer several difficulties.
+   * Their boards rank a mode's best score at ANY difficulty rather than
+   * splitting each mode four ways — four modes times four difficulties would
+   * be sixteen boards for one game, and nobody reads sixteen boards. Said
+   * plainly on each game's page so the ranking is not misread.
+   */
+  {
+    slug: 'block-blitz',
+    name: 'Block Blitz',
+    unit: 'Score',
+    modes: [
+      { id: 'marathon', label: 'Marathon', note: 'Endless stack, rising speed', cap: 50_000_000 },
+      { id: 'ultra', label: 'Two-Minute Blitz', note: 'Most points in 120 seconds', cap: 20_000_000 },
+      { id: 'pressure', label: 'Pressure', note: 'Garbage rising from below', cap: 50_000_000 },
+      { id: 'daily', label: 'Daily Challenge', note: 'The same pieces for everyone', cap: 50_000_000 },
+    ],
+  },
+  {
+    slug: 'worm',
+    name: 'Worm',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'Solid walls, endless growth', cap: 10_000_000 },
+      { id: 'wrap', label: 'Open Field', note: 'Wrap through the edges', cap: 10_000_000 },
+      { id: 'maze', label: 'Obstacle Course', note: 'Fixed defensive barriers', cap: 10_000_000 },
+      { id: 'sprint', label: 'Two-Minute Drill', note: '120 seconds against the clock', cap: 10_000_000 },
+      { id: 'daily', label: 'Daily Challenge', note: 'The same field for everyone', cap: 10_000_000 },
+    ],
+  },
+  {
+    slug: 'outlaw-showdown',
+    name: 'Outlaw Showdown',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'Three lives, duel after duel', cap: 10_000_000 },
+      { id: 'endless', label: 'Endless', note: 'One life, no second draw', cap: 10_000_000 },
+      { id: 'daily', label: 'Daily Duel', note: 'The same outlaws for everyone', cap: 10_000_000 },
+    ],
+  },
+  /*
    * The only game here with no practice mode — all three of its modes are
    * the same test, so all three are ranked.
    */

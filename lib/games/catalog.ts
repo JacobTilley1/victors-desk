@@ -48,6 +48,56 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'wolverine-quest',
+    smoothArt: true,
+    name: 'Wolverine Quest',
+    kicker: 'Pixel-art platformer',
+    tagline: 'Worlds to cross, one jump at a time.',
+    blurb:
+      'A run-and-jump platformer across a map of worlds, each with its own levels to clear. Progress is kept per level, so you can leave one unfinished and come back to it.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Platformer'],
+    /* Completion-based, like Maize Dash: no score, so no leaderboard entry. */
+    savesCareer: true,
+    added: '2026-12-13',
+  },
+  {
+    slug: 'outlaw-showdown',
+    smoothArt: true,
+    name: 'Outlaw Showdown',
+    kicker: 'Western shooting gallery',
+    tagline: 'Six shots. Not everyone is an outlaw.',
+    blurb:
+      'Outlaws break from windows and cover on a countdown, and the townsfolk with their hands up are not targets. Six locations from Main Street to a Midnight Showdown, a revolver that holds six, and four difficulties up to High Noon.',
+    kind: 'arcade',
+    labels: ['Western', 'Reflex'],
+    added: '2026-12-13',
+  },
+  {
+    slug: 'block-blitz',
+    smoothArt: true,
+    name: 'Block Blitz',
+    kicker: 'Falling-block puzzle',
+    tagline: 'Stack it. Clear it. Survive it.',
+    blurb:
+      'Five ways to play the falling-block puzzle: an endless Marathon that keeps speeding up, a 40-line Sprint against the clock, a two-minute Blitz for points, a Pressure mode that pushes garbage up from below, and a Daily everyone shares.',
+    kind: 'arcade',
+    labels: ['Puzzle'],
+    added: '2026-12-13',
+  },
+  {
+    slug: 'worm',
+    smoothArt: true,
+    name: 'Worm',
+    kicker: 'Snake, five ways',
+    tagline: 'The longer you get, the smaller the field.',
+    blurb:
+      'Grow the worm and try not to meet yourself. Solid walls in Classic, wrap-around edges in Open Field, fixed barriers in Obstacle Course, a 120-second Two-Minute Drill, and a Daily on the same field for everyone.',
+    kind: 'arcade',
+    labels: ['Puzzle', 'Reflex'],
+    added: '2026-12-13',
+  },
+  {
     slug: 'maize-dash-10',
     /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,
