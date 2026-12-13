@@ -45,6 +45,16 @@ export type ScoreGame = {
 
 export const SCORE_GAMES: ScoreGame[] = [
   {
+    slug: 'stadium-climb',
+    name: 'Stadium Climb',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'Three lives, the full tour', cap: 10_000_000 },
+      { id: 'rush', label: 'Rival Rush', note: 'One life, faster hazards', cap: 10_000_000 },
+      { id: 'daily', label: 'Daily Drive', note: 'The same seed for everyone', cap: 10_000_000 },
+    ],
+  },
+  {
     slug: 'crossing-blue-gameday',
     name: 'Crossing Blue',
     unit: 'Score',

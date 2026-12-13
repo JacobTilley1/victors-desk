@@ -48,6 +48,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'stadium-climb',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    smoothArt: true,
+    name: 'Stadium Climb',
+    kicker: 'Climbing arcade',
+    tagline: "It's fourth and goal. Start climbing.",
+    blurb:
+      'Scale the stadium while footballs roll down at you, grab a winged helmet for nine seconds of power play, and get past the furious wolverine at the top to take the championship trophy. Four stadiums, three lives, one way up.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Retro'],
+    added: '2026-12-12',
+  },
+  {
     slug: 'crossing-blue-gameday',
     /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,
