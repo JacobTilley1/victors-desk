@@ -13,7 +13,7 @@ import { ArrowLeft, Maximize2, Map, Footprints, Trophy } from 'lucide-react';
 
 const TITLE = 'Wolverine Quest — Free Pixel-Art Platformer, No Download';
 const DESCRIPTION =
-  'Free pixel-art platformer in your browser. Run and jump through a map of worlds, each with its own levels to clear. Progress saves per level. No download and no account.';
+  'Free pixel-art platformer in your browser. Twenty-five courses across five worlds, and the exit stays shut until you have collected every football on the level. No download and no account.';
 
 export const metadata = {
   title: TITLE,
@@ -46,7 +46,7 @@ export default function Page() {
       {
         '@type': 'VideoGame',
         name: 'Wolverine Quest',
-        description: "A pixel-art platformer played in the browser. Run and jump through a map of worlds, each holding its own levels, with progress recorded per level so unfinished ones can be returned to.",
+        description: "A pixel-art platformer played in the browser. Twenty-five courses across five worlds, each requiring every football on the level to be collected before the exit opens, with progress recorded course by course.",
         url,
         genre: ["Platform","Adventure","Arcade"],
         gamePlatform: 'Web browser',
@@ -129,18 +129,18 @@ export default function Page() {
         <div className="container-page max-w-3xl py-12">
           <h2 className="font-display text-[24px] font-bold text-navy">About the game</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
-            Wolverine Quest is a <strong>free pixel-art platformer</strong> that runs in this page. A map of worlds, each holding its own levels, and a wolverine who gets through them by running and jumping and occasionally by learning the hard way.
+            Wolverine Quest is a <strong>free pixel-art platformer</strong> that runs in this page. Twenty-five courses across five worlds, and a wolverine who gets through them by running and jumping and occasionally by learning the hard way.
           </p>
           <p className="mt-4 text-[16px] leading-relaxed text-slate-700">
             Progress is recorded level by level, so a level you cannot finish today is still waiting exactly where you left it. There is a world select and an all-levels map, and nothing is locked behind beating something else first.
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            <Feature icon={<Map size={18} />} title="A map of worlds">
-              Pick a world, pick a level. The map shows everything you have cleared and everything you have not.
+            <Feature icon={<Map size={18} />} title="25 courses, 5 worlds">
+              Pick a world, pick a course. The map shows everything you have cleared and everything you have not.
             </Feature>
-            <Feature icon={<Footprints size={18} />} title="Progress per level">
-              Each level remembers itself, so an unfinished one is never lost — it is just unfinished.
+            <Feature icon={<Footprints size={18} />} title="Every football, or no exit">
+              The way out stays shut until you have collected all of them, so the whole course has to be solved rather than survived.
             </Feature>
             <Feature icon={<Trophy size={18} />} title="Completion, not score">
               There is nothing to rank here, and that is the point: finishing a level is the whole reward.

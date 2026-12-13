@@ -54,7 +54,7 @@ export const GAMES: Game[] = [
     kicker: 'Pixel-art platformer',
     tagline: 'Worlds to cross, one jump at a time.',
     blurb:
-      'A run-and-jump platformer across a map of worlds, each with its own levels to clear. Progress is kept per level, so you can leave one unfinished and come back to it.',
+      'Twenty-five courses across five worlds, and the exit does not open until you have collected every football on the level. Progress is kept course by course, so an unfinished one waits exactly where you left it.',
     kind: 'arcade',
     labels: ['Michigan', 'Platformer'],
     /* Completion-based, like Maize Dash: no score, so no leaderboard entry. */
