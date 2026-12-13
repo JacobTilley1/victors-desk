@@ -48,6 +48,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'saturday-speedway-300',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    smoothArt: true,
+    name: 'Saturday Speedway',
+    kicker: 'Retro racing arcade',
+    tagline: 'Race to game day. 300 MPH.',
+    blurb:
+      'Dodge traffic and road hazards on the way to kickoff, collecting footballs as the speed climbs toward 300 MPH. Five miles in, a fifth lane opens. Four cars, three modes, and one crash ends it in Classic.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Retro'],
+    added: '2026-12-13',
+  },
+  {
     slug: 'end-zone-invaders',
     /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,

@@ -111,8 +111,8 @@
             var detail = {};
             /* What the local-board games record beside the score: wave and
                shots in Buck Country, round in Wing Country, level in Maize
-               Maze. Anything a game does not keep is simply absent. */
-            ['wave', 'round', 'level', 'hits', 'shots'].forEach(function (f) {
+               Maze, miles in Saturday Speedway. Anything a game does not keep is simply absent. */
+            ['wave', 'round', 'level', 'miles', 'hits', 'shots'].forEach(function (f) {
               if (typeof top[f] === 'number' && top[f] > 0) detail[f] = top[f];
             });
             submit(mode, top.score, detail);

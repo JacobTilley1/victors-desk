@@ -44,6 +44,20 @@ export type ScoreGame = {
 };
 
 export const SCORE_GAMES: ScoreGame[] = [
+  /*
+   * The only game here with no practice mode — all three of its modes are
+   * the same test, so all three are ranked.
+   */
+  {
+    slug: 'saturday-speedway-300',
+    name: 'Saturday Speedway',
+    unit: 'Score',
+    modes: [
+      { id: 'classic', label: 'Classic', note: 'One crash ends the run', cap: 10_000_000 },
+      { id: 'tour', label: 'Road Trip', note: 'Three chances', cap: 10_000_000 },
+      { id: 'daily', label: 'Daily Drive', note: 'The same route for everyone', cap: 10_000_000 },
+    ],
+  },
   {
     slug: 'end-zone-invaders',
     name: 'End Zone Invaders',
