@@ -48,6 +48,25 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'maize-dash-10',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    smoothArt: true,
+    name: 'Maize Dash',
+    kicker: 'One-button rhythm platformer',
+    tagline: 'One button. No brakes.',
+    blurb:
+      'Ten courses cut to an original soundtrack, each with its own mechanic — gaps, gravity flips, orbs, tunnels — and each at three speeds. Thirty clears and ninety footballs if you want all of it. The only thing you control is when to jump.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Rhythm'],
+    /*
+     * Deliberately absent from lib/games/scores-shared.ts. This game keeps
+     * best progress per level rather than a score, so it has nothing to put
+     * on a board that ranks a single run — see the note on its route.
+     */
+    savesCareer: true,
+    added: '2026-12-13',
+  },
+  {
     slug: 'saturday-speedway-300',
     /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,
