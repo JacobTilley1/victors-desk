@@ -48,6 +48,19 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'andys-nightmares',
+    smoothArt: true,
+    name: "Andy's Nightmares",
+    kicker: 'Five nights of horror',
+    tagline: 'Stay awake until six.',
+    blurb:
+      "October 1987. Andy has sleep paralysis, and tonight he could move. Four things come for him — the door, the window, the closet, under the bed — and each one wants something different: hold still for one, stare at another, knock in time for the third. Five nights, and a diary that gets worse.",
+    kind: 'arcade',
+    labels: ['Horror', 'Survival'],
+    savesCareer: true,
+    added: '2026-12-15',
+  },
+  {
     slug: 'wolverine-quest-2',
     smoothArt: true,
     name: 'Wolverine Quest 2: Worldwide',
