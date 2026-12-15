@@ -51,10 +51,10 @@ export const GAMES: Game[] = [
     slug: 'wolverine-quest-2',
     smoothArt: true,
     name: 'Wolverine Quest 2: Worldwide',
-    kicker: 'Pixel-art platformer sequel',
-    tagline: 'Eight countries. Forty-eight courses. No checkpoints.',
+    kicker: 'Story-driven pixel platformer',
+    tagline: 'Someone has stolen Saturday. Go and get it back.',
     blurb:
-      'The sequel takes the expedition abroad: New York, Mexico, China, Japan, the UK, the Amazon, Egypt and Greece, six courses each and a boss waiting at the end of every world. Still no exit until you have every football, and this time no checkpoints either.',
+      'The stadium clock has stopped and the band cannot make a sound. Winston follows a compass with eight empty sockets across New York, Mexico, China, Japan, the UK, the Amazon, Egypt and Greece — 48 courses, a guardian at the end of each world, sixteen original tracks, and an eight-chapter story about what the thief actually wanted.',
     kind: 'arcade',
     labels: ['Michigan', 'Platformer'],
     /* Completion-based like the first, so no leaderboard entry. */

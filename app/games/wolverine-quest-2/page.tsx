@@ -1,47 +1,54 @@
 import Link from 'next/link';
 import { SITE, SITE_URL } from '@/lib/constants';
-import { ArrowLeft, Maximize2, Globe2, Footprints, Swords } from 'lucide-react';
+import { ArrowLeft, Maximize2, Globe2, BookOpen, Music, Footprints } from 'lucide-react';
 
 /*
- * Wolverine Quest 2: Worldwide.
+ * Wolverine Quest 2: Worldwide — story edition.
  *
- * Off the global leaderboard for the same reason as the first game and Maize
- * Dash: it records which of the 48 courses you have cleared, not a score from
- * a single run, so it has nothing to put on a board that ranks one attempt.
- * Said on the page rather than left as a silent omission, since every other
- * cabinet carries a Leaderboard button.
+ * The build this page describes added two substantial things to the original
+ * release: an eight-chapter story with named characters and cut scenes, and
+ * sixteen original music tracks (an exploration theme and a boss theme for
+ * each of the eight worlds). The page leads on the story because that is the
+ * part nobody else's browser platformer has.
  *
- * The numbers here come from the game's own footer — "48 original courses •
- * 8 worlds • Collect EVERY football to unlock the exit" — rather than from a
- * guess. The first game's page was written before that was checked and had
- * to be corrected afterwards.
+ * Deliberately not spoiled: who the Cartographer is and why he did it. The
+ * ending is the best thing in the game and the copy's job is to get someone
+ * to the first chapter, not to summarise the last one.
+ *
+ * Still off the global leaderboard — it records which of the 48 courses you
+ * have cleared, not a score from one run. Explained on the page, since every
+ * other cabinet carries a Leaderboard button.
+ *
+ * All the numbers here are read off the game itself rather than guessed: the
+ * first version of the original game's page was written from assumption and
+ * had to be corrected afterwards.
  */
 
-const TITLE = 'Wolverine Quest 2: Worldwide — Free Pixel-Art Platformer, No Download';
+const TITLE = 'Wolverine Quest 2: Worldwide — Free Story Platformer, No Download';
 const DESCRIPTION =
-  'Free pixel-art platformer in your browser. 48 courses across 8 worlds, a boss at the end '
-  + 'of each, no checkpoints, and no exit until every football on the level is collected. No '
-  + 'download and no account.';
+  'Free pixel-art platformer in your browser. An eight-chapter story across 48 courses and 8 '
+  + 'world locations, with sixteen original tracks, a guardian ending every world, and no '
+  + 'checkpoints anywhere. No download and no account.';
 
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
+    'story platformer',
     'pixel art platformer',
     'free platformer browser game',
-    'run and jump game online',
+    'adventure platformer online',
     'retro platform game no download',
-    'level based platformer',
     'platformer with bosses',
     'free browser adventure game',
     'wolverine game',
   ],
   alternates: { canonical: '/games/wolverine-quest-2' },
   openGraph: {
-    title: 'Wolverine Quest 2: Worldwide — Free Pixel-Art Platformer',
+    title: 'Wolverine Quest 2: Worldwide — Free Story Platformer',
     description:
-      'Eight countries, 48 courses, a boss in every world and no checkpoints anywhere. Free '
-      + 'in your browser.',
+      'Someone has stolen Saturday. Eight countries, 48 courses, sixteen original tracks and '
+      + 'no checkpoints anywhere. Free in your browser.',
     url: '/games/wolverine-quest-2',
     type: 'website',
   },
@@ -56,11 +63,12 @@ export default function Page() {
       {
         '@type': 'VideoGame',
         name: 'Wolverine Quest 2: Worldwide',
-        alternateName: 'Wolverine Quest 2 — free pixel-art platformer',
+        alternateName: 'Wolverine Quest 2 — free story platformer',
         description:
-          'A pixel-art platformer played in the browser. Forty-eight courses across eight '
-          + 'world locations, six to a world with a boss arena at the end of each, no '
-          + 'checkpoints, and an exit that stays shut until every football on the course has '
+          'A story-driven pixel-art platformer played in the browser. Forty-eight courses '
+          + 'across eight world locations, six to a world with a guardian arena closing each, '
+          + 'told through an eight-chapter story with an original sixteen-track soundtrack. '
+          + 'No checkpoints, and the exit stays shut until every football on the course has '
           + 'been collected.',
         url,
         genre: ['Platform', 'Adventure', 'Arcade'],
@@ -85,7 +93,19 @@ export default function Page() {
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'It is free and runs in the page. Nothing to download or install, and no '
-                + 'account needed. Your progress through the courses is saved in this browser.',
+                + 'account needed. Your progress and your place in the story are saved in this '
+                + 'browser.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the story?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'The stadium clock in Ann Arbor has stopped and the band cannot make a '
+                + 'sound. Someone calling himself the Cartographer has taken Saturday apart and '
+                + 'scattered it across eight countries, each piece held by a guardian. Winston '
+                + 'follows a compass with eight empty sockets, told across eight chapters.',
             },
           },
           {
@@ -95,7 +115,7 @@ export default function Page() {
               '@type': 'Answer',
               text: 'Forty-eight courses across eight worlds — New York City, Mexico, China, '
                 + 'Japan, the United Kingdom, the Brazilian Amazon, Egypt and Greece — six to '
-                + 'a world, with a boss arena closing each one.',
+                + 'a world, each ending in a guardian arena.',
             },
           },
           {
@@ -104,8 +124,8 @@ export default function Page() {
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Because a football is still out there. The exit stays shut until every '
-                + 'football on the course has been collected, which is what turns each level '
-                + 'from a race into a search.',
+                + 'football on the course has been collected, which turns each level from a '
+                + 'race into a search.',
             },
           },
           {
@@ -113,8 +133,8 @@ export default function Page() {
             name: 'Are there checkpoints?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'No. Each course is run from the start every time, so a mistake near the '
-                + 'end costs the whole attempt.',
+              text: 'No. Each course runs from the start every time, so a mistake near the end '
+                + 'costs the whole attempt.',
             },
           },
         ],
@@ -139,7 +159,7 @@ export default function Page() {
               Wolverine Quest 2: Worldwide
             </h1>
             <p className="mt-1 text-[13.5px] text-slate-300">
-              A free pixel-art platformer — 48 courses, 8 worlds, no checkpoints
+              Someone has stolen Saturday — eight countries, 48 courses, no checkpoints
             </p>
           </div>
 
@@ -159,7 +179,7 @@ export default function Page() {
       {/* Standalone document so its script never loads on any other page. */}
       <iframe
         src="/games/wolverine-quest-2.html"
-        title="Wolverine Quest 2: Worldwide — free pixel-art platformer"
+        title="Wolverine Quest 2: Worldwide — free story platformer"
         className="block h-[calc(100vh-140px)] min-h-[620px] w-full border-0"
       />
 
@@ -167,41 +187,41 @@ export default function Page() {
         <div className="container-page max-w-3xl py-12">
           <h2 className="font-display text-[24px] font-bold text-navy">About the game</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
-            Wolverine Quest 2 is a <strong>free pixel-art platformer</strong> that runs in this
-            page, and the sequel to{' '}
-            <Link href="/games/wolverine-quest" className="font-semibold text-navy-500 underline decoration-maize decoration-2 underline-offset-2">
-              Wolverine Quest
-            </Link>
-            . The expedition goes abroad this time — <strong>48 courses across 8 worlds</strong>,
-            six to a world, each one closing with a boss arena.
+            The stadium clock has stopped. The band lifted its horns and nothing came out. In the
+            equipment room there is a compass with <strong>eight empty sockets</strong>, and a
+            message from someone who signs himself the Cartographer: <em>I have borrowed your
+            Saturday. Eight guardians hold its pieces.</em>
           </p>
           <p className="mt-4 text-[16px] leading-relaxed text-slate-700">
-            The rule that made the first one work is intact: <strong>the exit will not open
-            until you have every football on the course</strong>. That turns each level from a
-            dash to the right-hand side into a search of the whole thing, usually including the
-            bit you would rather not go back to.
+            So Winston goes after it, with a courier called Pip who would like it noted that he
+            is not a tour guide. <strong>Forty-eight courses across eight countries</strong>, a
+            guardian holding a shard at the end of each, and an eight-chapter story that turns
+            out to be about something rather sadder than a theft.
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <Feature icon={<BookOpen size={18} />} title="Eight chapters">
+              From <em>The Day Saturday Stood Still</em> to <em>A Saturday Worth Letting Go</em>,
+              with cut scenes between worlds and a villain whose reasons are worth reaching.
+            </Feature>
+            <Feature icon={<Music size={18} />} title="Sixteen original tracks">
+              Two per world — one for exploring, one for the guardian. Midtown Shuffle and
+              Rooftop Rumble in New York, Sandstone Caravan and Wrath of the Pharaoh in Egypt.
+            </Feature>
             <Feature icon={<Globe2 size={18} />} title="Eight worlds">
               New York City, Mexico, China, Japan, the United Kingdom, the Amazon, Egypt and
-              Greece — six courses in each, and they do not play alike.
+              Greece — six courses each, and they do not play alike.
             </Feature>
-            <Feature icon={<Swords size={18} />} title="A boss per world">
-              Every world ends in an arena rather than another traversal course, so finishing
-              one feels like finishing something.
-            </Feature>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Feature icon={<Footprints size={18} />} title="No checkpoints">
               Each course runs from the start every time. A mistake at the far end costs the
               whole attempt, and the clear you eventually get is a clean one.
             </Feature>
-          </div>
-
-          <div className="mt-4 grid gap-4 sm:grid-cols-1">
             <Feature icon={<Globe2 size={18} />} title="Field notes between courses">
-              Each trip out shows a short geography or culture note about where you are going —
-              the Bronx being the only borough mostly on the mainland, jazz in Harlem in the
-              twenties. A small thing, and the reason the loading screen is worth reading.
+              Every trip out carries a short geography or culture note about where you are
+              going — the reason the loading screen is worth reading.
             </Feature>
           </div>
 
@@ -210,8 +230,9 @@ export default function Page() {
           </h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
             Free, and it plays right here — nothing to download or install, and no account
-            needed. Which courses you have cleared is saved in this browser, so the world map
-            fills in as you go.
+            needed. Your place in the story and the courses you have cleared are saved in this
+            browser. It is a large game, so give it a moment to load the first time, especially
+            on a phone.
           </p>
 
           <h2 className="mt-10 font-display text-[22px] font-bold text-navy">
@@ -224,6 +245,15 @@ export default function Page() {
           </p>
 
           <h2 className="mt-10 font-display text-[22px] font-bold text-navy">
+            Does the story get in the way?
+          </h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
+            It sits between the courses rather than inside them, so the platforming is unchanged
+            from the original release: run, jump, collect, and find the exit. If you would rather
+            just play, the chapters can be skipped. They are worth not skipping.
+          </p>
+
+          <h2 className="mt-10 font-display text-[22px] font-bold text-navy">
             Why isn&rsquo;t this one on the leaderboard?
           </h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
@@ -232,8 +262,12 @@ export default function Page() {
               global board
             </Link>{' '}
             ranks the best single run, and this records which of the 48 courses you have cleared
-            instead. A &ldquo;courses cleared&rdquo; table would reward persistence where every
-            other board rewards one good attempt — the same call made for the first game and for{' '}
+            instead — a half-filled world map is its own reason to come back. The same call was
+            made for{' '}
+            <Link href="/games/wolverine-quest" className="font-semibold text-navy-500 underline decoration-maize decoration-2 underline-offset-2">
+              the first game
+            </Link>{' '}
+            and for{' '}
             <Link href="/games/maize-dash-10" className="font-semibold text-navy-500 underline decoration-maize decoration-2 underline-offset-2">
               Maize Dash
             </Link>
@@ -241,8 +275,8 @@ export default function Page() {
           </p>
 
           <p className="mt-8 text-[13px] leading-relaxed text-slate-400">
-            An original Victors&rsquo; Desk arcade game — every course, sprite and boss made
-            here. Not affiliated with or endorsed by any school.{' '}
+            An original Victors&rsquo; Desk arcade game — every course, sprite, chapter and note
+            of the soundtrack made here. Not affiliated with or endorsed by any school.{' '}
             <Link href="/games" className="font-semibold text-navy-500 underline decoration-maize decoration-2 underline-offset-2">
               The rest of the arcade
             </Link>{' '}
