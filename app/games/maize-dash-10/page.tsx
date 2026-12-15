@@ -19,8 +19,8 @@ import { ArrowLeft, Maximize2, Music, Flag, Target } from 'lucide-react';
 const TITLE = 'Maize Dash — Free One-Button Rhythm Platformer, No Download';
 const DESCRIPTION =
   'Free rhythm platformer in your browser. Ten one-button courses cut to an original '
-  + 'soundtrack, each with its own mechanic and three speeds, and three footballs hidden in '
-  + 'every one. No download and no account.';
+  + 'soundtrack, three speeds each, and no checkpoints — every retry starts from the '
+  + 'beginning. No download and no account.';
 
 export const metadata = {
   title: TITLE,
@@ -39,8 +39,8 @@ export const metadata = {
   openGraph: {
     title: 'Maize Dash — Free One-Button Rhythm Platformer',
     description:
-      'One button. No brakes. Ten courses cut to an original soundtrack, three speeds each. '
-      + 'Free in your browser.',
+      'One button. No brakes. No checkpoints. Ten courses cut to an original soundtrack, '
+      + 'three speeds each. Free in your browser.',
     url: '/games/maize-dash-10',
     type: 'website',
   },
@@ -59,7 +59,8 @@ export default function MaizeDashPage() {
         description:
           'A one-button rhythm platformer. Ten courses, each built around a different mechanic '
           + 'and timed to an original synthesised soundtrack, playable at three speeds, with '
-          + 'three collectible footballs hidden in each and a practice checkpoint mode.',
+          + 'three collectible footballs hidden in each. There are no checkpoints: every '
+          + 'attempt is a run at the whole course.',
         url,
         genre: ['Arcade', 'Platform', 'Music'],
         gamePlatform: 'Web browser',
@@ -101,19 +102,30 @@ export default function MaizeDashPage() {
             name: 'How many levels are there?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Ten courses, each at three speeds — Normal, Fast and Extreme — which is '
+              text: 'Ten courses, each at three speeds — Normal, Medium and Extreme — which is '
                 + 'thirty clears in total. Each course also hides three footballs, ninety in '
                 + 'all, and they are not on the easy route.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Is there a practice mode?',
+            name: 'Are there checkpoints?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Press C to drop a checkpoint and practise a section until the timing '
-                + 'is in your hands. Practice runs do not count toward your recorded progress, '
-                + 'which is the point of them.',
+              text: 'No. Every attempt is a run at the whole course from the start, and a '
+                + 'mistake twenty seconds in costs you those twenty seconds. That is the '
+                + 'bargain the genre runs on.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can you change how your block looks?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. There is a block customiser with animated colours and live previews, '
+                + 'and everything in it is unlocked from the start. The skins are purely '
+                + 'cosmetic — identical hitboxes and physics — so nothing in there makes a '
+                + 'course easier.',
             },
           },
         ],
@@ -138,7 +150,7 @@ export default function MaizeDashPage() {
               Maize Dash
             </h1>
             <p className="mt-1 text-[13.5px] text-slate-300">
-              A free one-button rhythm platformer — ten courses, three speeds, no brakes
+              A free one-button rhythm platformer — ten courses, no brakes, no checkpoints
             </p>
           </div>
 
@@ -183,8 +195,8 @@ export default function MaizeDashPage() {
               the beat of an original synthesised soundtrack.
             </Feature>
             <Feature icon={<Flag size={18} />} title="Three speeds each">
-              Normal, Fast and Extreme — thirty clears if you want the set. Extreme is the same
-              chart at 1.55× and it is a different game.
+              Normal, Medium and Extreme — thirty clears if you want the set. Extreme runs the
+              same chart at roughly 1.75× Normal and it is a different game.
             </Feature>
             <Feature icon={<Target size={18} />} title="Ninety footballs">
               Three hidden in every course at every speed, and none of them are on the safe
@@ -198,8 +210,27 @@ export default function MaizeDashPage() {
           <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
             Tap, click or press Space to jump, and hold to keep jumping. Gold pads launch you
             without being asked, gold orbs only fire if you press while airborne, and the portals
-            turn gravity upside down. Press C to drop a practice checkpoint and drill a section
-            until it is yours — practice runs deliberately do not count toward your record.
+            turn gravity upside down.
+          </p>
+
+          <h2 className="mt-10 font-display text-[22px] font-bold text-navy">
+            There are no checkpoints
+          </h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
+            Every attempt runs the whole course from the start. A mistake twenty seconds in costs
+            you those twenty seconds, which is exactly the bargain this genre is built on: the
+            run you eventually finish is one you played perfectly all the way through, and it
+            would not be worth much otherwise.
+          </p>
+
+          <h2 className="mt-10 font-display text-[22px] font-bold text-navy">
+            Choose your block
+          </h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-slate-700">
+            There is a customiser with animated colours and live previews, and everything in it
+            is unlocked from the start — nothing is locked behind a course you have not cleared.
+            The skins are purely cosmetic, with identical hitboxes and physics, so none of them
+            makes a jump easier or harder than any other.
           </p>
 
           <h2 className="mt-10 font-display text-[22px] font-bold text-navy">

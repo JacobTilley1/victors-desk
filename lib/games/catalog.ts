@@ -48,6 +48,20 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'wolverine-quest-2',
+    smoothArt: true,
+    name: 'Wolverine Quest 2: Worldwide',
+    kicker: 'Pixel-art platformer sequel',
+    tagline: 'Eight countries. Forty-eight courses. No checkpoints.',
+    blurb:
+      'The sequel takes the expedition abroad: New York, Mexico, China, Japan, the UK, the Amazon, Egypt and Greece, six courses each and a boss waiting at the end of every world. Still no exit until you have every football, and this time no checkpoints either.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Platformer'],
+    /* Completion-based like the first, so no leaderboard entry. */
+    savesCareer: true,
+    added: '2026-12-15',
+  },
+  {
     slug: 'wolverine-quest',
     smoothArt: true,
     name: 'Wolverine Quest',
@@ -103,9 +117,9 @@ export const GAMES: Game[] = [
     smoothArt: true,
     name: 'Maize Dash',
     kicker: 'One-button rhythm platformer',
-    tagline: 'One button. No brakes.',
+    tagline: 'One button. No brakes. No checkpoints.',
     blurb:
-      'Ten courses cut to an original soundtrack, each with its own mechanic — gaps, gravity flips, orbs, tunnels — and each at three speeds. Thirty clears and ninety footballs if you want all of it. The only thing you control is when to jump.',
+      'Ten courses cut to an original soundtrack, each with its own mechanic — gaps, gravity flips, orbs, tunnels — and each at three speeds. No checkpoints, so every attempt runs the whole course. Thirty clears and ninety footballs if you want all of it.',
     kind: 'arcade',
     labels: ['Michigan', 'Rhythm'],
     /*
