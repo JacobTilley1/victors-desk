@@ -103,6 +103,7 @@
    *   block-blitz   bb1_<mode>_<difficulty|date>   mode is in the middle
    *   worm          ms_scores_v1_<mode>_<d>_<a>    mode is in the middle
    *   outlaw        outlaw_scores                 every mode in one array
+   *   4th & letters victors-fourth-letters-v1     one ledger, no mode at all
    *
    * Rather than bend the generic parser into something that would quietly
    * mis-read one of them, each gets a small adapter that knows its own shape
@@ -150,6 +151,27 @@
       for (var mode in best) {
         if (!Object.prototype.hasOwnProperty.call(best, mode)) continue;
         out.push({ mode: mode, score: best[mode].score, detail: pick(best[mode], ['stage']) });
+      }
+      return out.length ? out : null;
+    },
+
+    'fourth-and-letters': function (key, value) {
+      if (key !== 'victors-fourth-letters-v1' || !value || typeof value !== 'object') return null;
+      /*
+       * One career ledger covering every mode, so there is no mode to read
+       * off the key. The two numbers it does keep become the two boards:
+       * `high` is the best score and `best` the longest streak.
+       */
+      var out = [];
+      if (typeof value.high === 'number' && value.high > 0) {
+        out.push({
+          mode: 'score',
+          score: value.high,
+          detail: pick(value, ['wins', 'losses']),
+        });
+      }
+      if (typeof value.best === 'number' && value.best > 0) {
+        out.push({ mode: 'streak', score: value.best, detail: pick(value, ['wins']) });
       }
       return out.length ? out : null;
     }

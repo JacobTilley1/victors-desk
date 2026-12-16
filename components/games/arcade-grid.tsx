@@ -23,6 +23,7 @@ export default function ArcadeGrid({
   const shown = useMemo(() => {
     if (active === 'all') return games;
     if (active === '2p') return games.filter((g) => g.twoPlayer);
+    if (active === 'online') return games.filter((g) => g.online);
     return games.filter((g) => g.kind === active);
   }, [active, games]);
 

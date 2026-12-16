@@ -129,6 +129,21 @@ export const SCORE_GAMES: ScoreGame[] = [
     ],
   },
   {
+    /*
+     * Fourth & Letters keeps one career ledger rather than a score per mode:
+     * `high` is the best score and `best` the longest streak, both across
+     * every mode. So it gets two boards for the two things it actually
+     * records, instead of three mode boards it would have to invent.
+     */
+    slug: 'fourth-and-letters',
+    name: 'Fourth & Letters',
+    unit: 'Score',
+    modes: [
+      { id: 'score', label: 'High score', note: 'Best single score, any mode', cap: 500_000 },
+      { id: 'streak', label: 'Best streak', note: 'Longest run of solved possessions', cap: 5_000 },
+    ],
+  },
+  {
     slug: 'maize-maze-rivals',
     name: 'Maize Maze',
     unit: 'Score',

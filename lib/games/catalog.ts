@@ -9,7 +9,7 @@
  * marquee art, because there is no canvas to screenshot.
  */
 
-export type GameKind = 'arcade' | 'career' | 'daily' | 'idle' | 'story';
+export type GameKind = 'arcade' | 'career' | 'daily' | 'idle' | 'puzzle' | 'story' | 'table';
 
 export type Game = {
   slug: string;
@@ -22,6 +22,12 @@ export type Game = {
   /** shown as a filter chip and on the cabinet */
   labels: string[];
   twoPlayer?: boolean;
+  /**
+   * Has a private table: a room code that lets people on different devices
+   * play each other. Served by app/api/rooms, which holds the match so that
+   * "you cannot see my hand" is a fact rather than a request.
+   */
+  online?: boolean;
   /** a career sim keeps a save rather than a high score */
   savesCareer?: boolean;
   /**
@@ -43,10 +49,101 @@ export const KIND_LABEL: Record<GameKind, string> = {
   career: 'Career sim',
   daily: 'Daily',
   idle: 'Idle',
+  puzzle: 'Puzzle',
   story: 'Story',
+  table: 'Table game',
 };
 
 export const GAMES: Game[] = [
+  {
+    slug: 'fourth-street-euchre',
+    smoothArt: true,
+    name: 'Fourth Street Euchre',
+    kicker: 'Michigan’s card game',
+    tagline: 'Partners sit across from you.',
+    blurb:
+      'Euchre the way it is played north of the Ohio line: twenty-four cards, the jack of the same colour as the second-best trump, and a partner you are not allowed to talk to. Order it up, go alone when the hand says so, and take the first team to ten. Play the computer, or open a private table and read the room code out to three friends.',
+    kind: 'table',
+    labels: ['Cards', 'Play with friends'],
+    online: true,
+    added: '2026-12-16',
+  },
+  {
+    slug: 'fourth-street-rummy',
+    smoothArt: true,
+    name: 'Fourth Street Rummy',
+    kicker: 'Draw, meld, go out',
+    tagline: 'Lay it down before they do.',
+    blurb:
+      'Rummy with the whole table in play: take the stock or the discard, build sets and runs, lay off on anybody’s meld, and go out clean to leave the rest holding their hands. Set the target score and the opposition, then play it out solo or share a room code with friends.',
+    kind: 'table',
+    labels: ['Cards', 'Play with friends'],
+    online: true,
+    added: '2026-12-16',
+  },
+  {
+    slug: 'fourth-street-dice',
+    smoothArt: true,
+    name: 'Fourth Street Dice',
+    kicker: 'Five dice, thirteen boxes',
+    tagline: 'Three rolls. Pick your box.',
+    blurb:
+      'The scorecard dice game, unhurried. Roll five, hold what helps, roll again twice, then decide which box on the sheet it belongs in — and live with the one you wreck to protect another. Solo, pass the phone around the room, or open a private table for up to six.',
+    kind: 'table',
+    labels: ['Dice', 'Play with friends'],
+    online: true,
+    added: '2026-12-16',
+  },
+  {
+    slug: 'fourth-street-board',
+    smoothArt: true,
+    name: 'Fourth Street Board Club',
+    kicker: 'Chess and checkers',
+    tagline: 'Meet at the club.',
+    blurb:
+      'Two old games, properly implemented: full chess with castling, en passant, promotion, stalemate and repetition draws, and checkers with forced captures and multi-jumps. Play the computer, share one screen, or send a friend a room code and play from different houses.',
+    kind: 'table',
+    labels: ['Strategy', 'Play with friends'],
+    twoPlayer: true,
+    online: true,
+    added: '2026-12-16',
+  },
+  {
+    slug: 'fourth-and-letters',
+    smoothArt: true,
+    name: 'Fourth & Letters',
+    kicker: 'College football word game',
+    tagline: 'Guess the letters, move the chains.',
+    blurb:
+      'A hidden answer, a scouting report for a clue, and a field to drive down. Every correct letter moves the ball; every wrong one is a strike, and a hint costs you one too. Pick your category, your difficulty and how much rope you want — nine strikes in casual, four in sudden death.',
+    kind: 'puzzle',
+    labels: ['Word', 'Football'],
+    added: '2026-12-16',
+  },
+  {
+    slug: 'maize-blue-crossword',
+    smoothArt: true,
+    name: 'Maize & Blue Crossword Club',
+    kicker: '25 puzzles, 300 clues',
+    tagline: 'One square at a time.',
+    blurb:
+      'Twenty-five Michigan football crosswords, from the Point-a-Minute era to last season. Nothing is locked and nothing is timed — the difficulty is how much football you know, not how fast you type. Check a square, reveal a letter, or sit with it.',
+    kind: 'puzzle',
+    labels: ['Word', 'Michigan'],
+    added: '2026-12-16',
+  },
+  {
+    slug: 'maize-mosaic',
+    smoothArt: true,
+    name: 'Maize Mosaic',
+    kicker: 'Thirty fitting puzzles',
+    tagline: 'Every square must be covered.',
+    blurb:
+      'One board, a handful of odd shapes, and exactly one way they all fit. Drag a piece in, rotate it with R, pull it back out if it was wrong. No reflections and no clock — thirty boards that start as warmups and end up genuinely difficult.',
+    kind: 'puzzle',
+    labels: ['Puzzle', 'Logic'],
+    added: '2026-12-16',
+  },
   {
     slug: 'andys-nightmares',
     smoothArt: true,
@@ -426,5 +523,7 @@ export function filterChips() {
   }
   const twoP = GAMES.filter((g) => g.twoPlayer).length;
   if (twoP) chips.push({ id: '2p', label: 'Two player', count: twoP });
+  const online = GAMES.filter((g) => g.online).length;
+  if (online) chips.push({ id: 'online', label: 'Play with friends', count: online });
   return chips;
 }
