@@ -31,9 +31,10 @@ export type Game = {
   /** a career sim keeps a save rather than a high score */
   savesCareer?: boolean;
   /**
-   * Newest first in this list. This sets the order of the grid and which four
-   * appear on the home page — but NOT the featured cabinet, which is pinned
-   * below.
+   * The date the game was added. It is NOT what orders this list: the array
+   * order below is curated best-first, so that the grid and the four games on
+   * the home page lead with the deepest work rather than with whatever
+   * shipped most recently. The featured cabinet is pinned separately.
    */
   added: string;
   /**
@@ -55,6 +56,139 @@ export const KIND_LABEL: Record<GameKind, string> = {
 };
 
 export const GAMES: Game[] = [
+  {
+    slug: 'wolverine-quest-2',
+    smoothArt: true,
+    name: 'Wolverine Quest 2: Worldwide',
+    kicker: 'Story-driven pixel platformer',
+    tagline: 'Someone has stolen Saturday. Go and get it back.',
+    blurb:
+      'The stadium clock has stopped and the band cannot make a sound. Winston follows a compass with eight empty sockets across New York, Mexico, China, Japan, the UK, the Amazon, Egypt and Greece — 48 courses, a guardian at the end of each world, sixteen original tracks, and an eight-chapter story about what the thief actually wanted.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Platformer'],
+    /* Completion-based like the first, so no leaderboard entry. */
+    savesCareer: true,
+    added: '2026-12-15',
+  },
+  {
+    slug: 'wolverine-quest',
+    smoothArt: true,
+    name: 'Wolverine Quest',
+    kicker: 'Pixel-art platformer',
+    tagline: 'Worlds to cross, one jump at a time.',
+    blurb:
+      'Twenty-five courses across five worlds, and the exit does not open until you have collected every football on the level. Progress is kept course by course, so an unfinished one waits exactly where you left it.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Platformer'],
+    /* Completion-based, like Maize Dash: no score, so no leaderboard entry. */
+    savesCareer: true,
+    added: '2026-12-13',
+  },
+  {
+    slug: 'friday-night-legacy',
+    smoothArt: true,
+    name: 'Friday Night Legacy',
+    kicker: 'A Westvale story',
+    tagline: 'One senior year.',
+    blurb:
+      'A choice-driven pixel-art story about Mason Reed\u2019s senior season at Westvale High. Five episodes, 193 scenes, and a cast that remembers what you said. Nothing resets.',
+    kind: 'story',
+    labels: ['Narrative', 'Football'],
+    savesCareer: true,
+    added: '2026-12-06',
+  },
+  {
+    slug: 'andys-nightmares',
+    smoothArt: true,
+    name: "Andy's Nightmares",
+    kicker: 'Five nights of horror',
+    tagline: 'Stay awake until six.',
+    blurb:
+      "October 1987. Andy has sleep paralysis, and tonight he could move. Four things come for him — the door, the window, the closet, under the bed — and each one wants something different: hold still for one, stare at another, knock in time for the third. Five nights, and a diary that gets worse.",
+    kind: 'arcade',
+    labels: ['Horror', 'Survival'],
+    savesCareer: true,
+    added: '2026-12-15',
+  },
+  {
+    slug: 'hardwood-dynasty',
+    smoothArt: true,
+    name: 'Hardwood Dynasty',
+    kicker: 'College basketball coach sim',
+    tagline: 'Build a program. Win a title.',
+    blurb:
+      'Take a job, build a roster, recruit, survive the carousel and chase a title. A full coaching career, one season at a time.',
+    kind: 'career',
+    labels: ['Basketball'],
+    savesCareer: true,
+    added: '2026-11-18',
+  },
+  {
+    slug: 'gridiron-dynasty',
+    smoothArt: true,
+    name: 'Gridiron Dynasty',
+    kicker: 'College football coach sim',
+    tagline: '120 programs. One job to keep.',
+    blurb:
+      'Real FBS programs across ten conferences. Build a depth chart, work the portal, win the league and get into a twelve-team playoff — or get run out of town trying.',
+    kind: 'career',
+    labels: ['Football'],
+    savesCareer: true,
+    added: '2026-11-21',
+  },
+  {
+    slug: 'campus-hoops',
+    smoothArt: true,
+    name: 'Campus Hoops',
+    kicker: 'College basketball recruiting sim',
+    tagline: 'All 365 Division I schools. One class at a time.',
+    blurb:
+      'Pick any real college basketball program — all 365 of them, in all 32 conferences — and recruit. Sign a class, play the season, win the league and get into the bracket. The basketball companion to Saturday Recruiting.',
+    kind: 'career',
+    labels: ['Basketball'],
+    savesCareer: true,
+    added: '2026-12-09',
+  },
+  {
+    slug: 'saturday-recruiting',
+    smoothArt: true,
+    name: 'Saturday Recruiting',
+    kicker: 'College football recruiting sim',
+    tagline: '138 real programs. One signing class at a time.',
+    blurb:
+      'Pick any real college football program and recruit. Make offers, land a class, play the season, chase a national title — the quick version of Gridiron Dynasty, built to be finished in an afternoon rather than a month.',
+    kind: 'career',
+    labels: ['Football'],
+    savesCareer: true,
+    added: '2026-12-09',
+  },
+  {
+    slug: 'sports-empire',
+    smoothArt: true,
+    name: 'Sports Empire',
+    kicker: 'Idle sports tycoon',
+    tagline: 'Lemonade stand to the Olympics.',
+    blurb:
+      'Start with a concession stand at little league and finish owning the Olympics. Twelve sports, seventy upgrades, fifty achievements and a rebirth system.',
+    kind: 'idle',
+    labels: ['Tycoon'],
+    savesCareer: true,
+    added: '2026-11-21',
+  },
+  {
+    slug: 'fourth-street-board',
+    smoothArt: true,
+    name: 'Fourth Street Board Club',
+    kicker: 'Chess and checkers',
+    tagline: 'Meet at the club.',
+    blurb:
+      'Two old games, properly implemented: full chess with castling, en passant, promotion, stalemate and repetition draws, and checkers with forced captures and multi-jumps. Play the computer, share one screen, or send a friend a room code and play from different houses.',
+    kind: 'table',
+    labels: ['Strategy', 'Play with friends'],
+    twoPlayer: true,
+    online: true,
+    added: '2026-12-16',
+  },
   {
     slug: 'fourth-street-euchre',
     smoothArt: true,
@@ -95,97 +229,6 @@ export const GAMES: Game[] = [
     added: '2026-12-16',
   },
   {
-    slug: 'fourth-street-board',
-    smoothArt: true,
-    name: 'Fourth Street Board Club',
-    kicker: 'Chess and checkers',
-    tagline: 'Meet at the club.',
-    blurb:
-      'Two old games, properly implemented: full chess with castling, en passant, promotion, stalemate and repetition draws, and checkers with forced captures and multi-jumps. Play the computer, share one screen, or send a friend a room code and play from different houses.',
-    kind: 'table',
-    labels: ['Strategy', 'Play with friends'],
-    twoPlayer: true,
-    online: true,
-    added: '2026-12-16',
-  },
-  {
-    slug: 'fourth-and-letters',
-    smoothArt: true,
-    name: 'Fourth & Letters',
-    kicker: 'College football word game',
-    tagline: 'Guess the letters, move the chains.',
-    blurb:
-      'A hidden answer, a scouting report for a clue, and a field to drive down. Every correct letter moves the ball; every wrong one is a strike, and a hint costs you one too. Pick your category, your difficulty and how much rope you want — nine strikes in casual, four in sudden death.',
-    kind: 'puzzle',
-    labels: ['Word', 'Football'],
-    added: '2026-12-16',
-  },
-  {
-    slug: 'maize-blue-crossword',
-    smoothArt: true,
-    name: 'Maize & Blue Crossword Club',
-    kicker: '25 puzzles, 300 clues',
-    tagline: 'One square at a time.',
-    blurb:
-      'Twenty-five Michigan football crosswords, from the Point-a-Minute era to last season. Nothing is locked and nothing is timed — the difficulty is how much football you know, not how fast you type. Check a square, reveal a letter, or sit with it.',
-    kind: 'puzzle',
-    labels: ['Word', 'Michigan'],
-    added: '2026-12-16',
-  },
-  {
-    slug: 'maize-mosaic',
-    smoothArt: true,
-    name: 'Maize Mosaic',
-    kicker: 'Thirty fitting puzzles',
-    tagline: 'Every square must be covered.',
-    blurb:
-      'One board, a handful of odd shapes, and exactly one way they all fit. Drag a piece in, rotate it with R, pull it back out if it was wrong. No reflections and no clock — thirty boards that start as warmups and end up genuinely difficult.',
-    kind: 'puzzle',
-    labels: ['Puzzle', 'Logic'],
-    added: '2026-12-16',
-  },
-  {
-    slug: 'andys-nightmares',
-    smoothArt: true,
-    name: "Andy's Nightmares",
-    kicker: 'Five nights of horror',
-    tagline: 'Stay awake until six.',
-    blurb:
-      "October 1987. Andy has sleep paralysis, and tonight he could move. Four things come for him — the door, the window, the closet, under the bed — and each one wants something different: hold still for one, stare at another, knock in time for the third. Five nights, and a diary that gets worse.",
-    kind: 'arcade',
-    labels: ['Horror', 'Survival'],
-    savesCareer: true,
-    added: '2026-12-15',
-  },
-  {
-    slug: 'wolverine-quest-2',
-    smoothArt: true,
-    name: 'Wolverine Quest 2: Worldwide',
-    kicker: 'Story-driven pixel platformer',
-    tagline: 'Someone has stolen Saturday. Go and get it back.',
-    blurb:
-      'The stadium clock has stopped and the band cannot make a sound. Winston follows a compass with eight empty sockets across New York, Mexico, China, Japan, the UK, the Amazon, Egypt and Greece — 48 courses, a guardian at the end of each world, sixteen original tracks, and an eight-chapter story about what the thief actually wanted.',
-    kind: 'arcade',
-    labels: ['Michigan', 'Platformer'],
-    /* Completion-based like the first, so no leaderboard entry. */
-    savesCareer: true,
-    added: '2026-12-15',
-  },
-  {
-    slug: 'wolverine-quest',
-    smoothArt: true,
-    name: 'Wolverine Quest',
-    kicker: 'Pixel-art platformer',
-    tagline: 'Worlds to cross, one jump at a time.',
-    blurb:
-      'Twenty-five courses across five worlds, and the exit does not open until you have collected every football on the level. Progress is kept course by course, so an unfinished one waits exactly where you left it.',
-    kind: 'arcade',
-    labels: ['Michigan', 'Platformer'],
-    /* Completion-based, like Maize Dash: no score, so no leaderboard entry. */
-    savesCareer: true,
-    added: '2026-12-13',
-  },
-  {
     slug: 'outlaw-showdown',
     smoothArt: true,
     name: 'Outlaw Showdown',
@@ -222,6 +265,47 @@ export const GAMES: Game[] = [
     added: '2026-12-13',
   },
   {
+    slug: 'buck-country-wilderness',
+    /* The thumb is a capture of the title screen — painted raster art, so it
+       must not be scaled with nearest-neighbour like the pixel cabinets. */
+    smoothArt: true,
+    name: 'Buck Country: Wilderness',
+    kicker: 'Retro deer hunting game',
+    tagline: 'Spot the antlers. Does are off-limits.',
+    blurb:
+      'A deer hunting game: click the bucks before they reach the treeline, and leave the does alone. Three shots a reload, a streak that pays up to five times, and brush and trunks that stop a bad shot. Sixteen hunting grounds, four modes and eleven trophies.',
+    kind: 'arcade',
+    labels: ['Hunting', 'Outdoors'],
+    added: '2026-12-12',
+  },
+  {
+    slug: 'wing-country',
+    /* A capture of the title screen, resampled — not integer-scaled pixel
+       art, so it must not get nearest-neighbour scaling. */
+    smoothArt: true,
+    name: 'Wing Country',
+    kicker: 'Retro duck hunting game',
+    tagline: 'Two ducks a flight. Three shots.',
+    blurb:
+      'The duck companion to Buck Country. Two birds a flight and three shots to take them, with a streak worth up to five times and golden ducks worth 1,500. Eight wetlands, four modes — and whatever you do, do not shoot the wolverine.',
+    kind: 'arcade',
+    labels: ['Hunting', 'Outdoors'],
+    added: '2026-12-12',
+  },
+  {
+    slug: 'saturday-speedway-300',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    smoothArt: true,
+    name: 'Saturday Speedway',
+    kicker: 'Retro racing arcade',
+    tagline: 'Race to game day. 300 MPH.',
+    blurb:
+      'Dodge traffic and road hazards on the way to kickoff, collecting footballs as the speed climbs toward 300 MPH. Five miles in, a fifth lane opens. Four cars, three modes, and one crash ends it in Classic.',
+    kind: 'arcade',
+    labels: ['Michigan', 'Retro'],
+    added: '2026-12-13',
+  },
+  {
     slug: 'maize-dash-10',
     /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,
@@ -241,30 +325,51 @@ export const GAMES: Game[] = [
     added: '2026-12-13',
   },
   {
-    slug: 'saturday-speedway-300',
-    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    slug: 'maize-blue-crossword',
     smoothArt: true,
-    name: 'Saturday Speedway',
-    kicker: 'Retro racing arcade',
-    tagline: 'Race to game day. 300 MPH.',
+    name: 'Maize & Blue Crossword Club',
+    kicker: '25 puzzles, 300 clues',
+    tagline: 'One square at a time.',
     blurb:
-      'Dodge traffic and road hazards on the way to kickoff, collecting footballs as the speed climbs toward 300 MPH. Five miles in, a fifth lane opens. Four cars, three modes, and one crash ends it in Classic.',
-    kind: 'arcade',
-    labels: ['Michigan', 'Retro'],
-    added: '2026-12-13',
+      'Twenty-five Michigan football crosswords, from the Point-a-Minute era to last season. Nothing is locked and nothing is timed — the difficulty is how much football you know, not how fast you type. Check a square, reveal a letter, or sit with it.',
+    kind: 'puzzle',
+    labels: ['Word', 'Michigan'],
+    added: '2026-12-16',
   },
   {
-    slug: 'end-zone-invaders',
-    /* A resampled capture of the title screen, not integer-scaled pixel art. */
+    slug: 'maize-mosaic',
     smoothArt: true,
-    name: 'End Zone Invaders',
-    kicker: 'Retro formation shooter',
-    tagline: 'Hold the line. They are not slowing down.',
+    name: 'Maize Mosaic',
+    kicker: 'Thirty fitting puzzles',
+    tagline: 'Every square must be covered.',
     blurb:
-      'Rival formations advance on your end zone and you throw footballs through them to hold the line. Collect upgrades, fill the meter for a blitz, and pick the stadium you start in. Three lives in Classic, one in Rival Rush.',
-    kind: 'arcade',
-    labels: ['Michigan', 'Retro'],
-    added: '2026-12-13',
+      'One board, a handful of odd shapes, and exactly one way they all fit. Drag a piece in, rotate it with R, pull it back out if it was wrong. No reflections and no clock — thirty boards that start as warmups and end up genuinely difficult.',
+    kind: 'puzzle',
+    labels: ['Puzzle', 'Logic'],
+    added: '2026-12-16',
+  },
+  {
+    slug: 'fourth-and-letters',
+    smoothArt: true,
+    name: 'Fourth & Letters',
+    kicker: 'College football word game',
+    tagline: 'Guess the letters, move the chains.',
+    blurb:
+      'A hidden answer, a scouting report for a clue, and a field to drive down. Every correct letter moves the ball; every wrong one is a strike, and a hint costs you one too. Pick your category, your difficulty and how much rope you want — nine strikes in casual, four in sudden death.',
+    kind: 'puzzle',
+    labels: ['Word', 'Football'],
+    added: '2026-12-16',
+  },
+  {
+    slug: 'guess-the-wolverine',
+    name: 'Guess the Wolverine',
+    kicker: 'New player every day at 5 a.m.',
+    tagline: 'Six guesses. One Wolverine.',
+    blurb:
+      'Six guesses to name the Michigan player. Every guess tells you how close you are on position, era, jersey number and home state.',
+    kind: 'daily',
+    labels: ['Puzzle'],
+    added: '2026-10-02',
   },
   {
     slug: 'stadium-climb',
@@ -306,71 +411,17 @@ export const GAMES: Game[] = [
     added: '2026-12-12',
   },
   {
-    slug: 'wing-country',
-    /* A capture of the title screen, resampled — not integer-scaled pixel
-       art, so it must not get nearest-neighbour scaling. */
+    slug: 'end-zone-invaders',
+    /* A resampled capture of the title screen, not integer-scaled pixel art. */
     smoothArt: true,
-    name: 'Wing Country',
-    kicker: 'Retro duck hunting game',
-    tagline: 'Two ducks a flight. Three shots.',
+    name: 'End Zone Invaders',
+    kicker: 'Retro formation shooter',
+    tagline: 'Hold the line. They are not slowing down.',
     blurb:
-      'The duck companion to Buck Country. Two birds a flight and three shots to take them, with a streak worth up to five times and golden ducks worth 1,500. Eight wetlands, four modes — and whatever you do, do not shoot the wolverine.',
+      'Rival formations advance on your end zone and you throw footballs through them to hold the line. Collect upgrades, fill the meter for a blitz, and pick the stadium you start in. Three lives in Classic, one in Rival Rush.',
     kind: 'arcade',
-    labels: ['Hunting', 'Outdoors'],
-    added: '2026-12-12',
-  },
-  {
-    slug: 'buck-country-wilderness',
-    /* The thumb is a capture of the title screen — painted raster art, so it
-       must not be scaled with nearest-neighbour like the pixel cabinets. */
-    smoothArt: true,
-    name: 'Buck Country: Wilderness',
-    kicker: 'Retro deer hunting game',
-    tagline: 'Spot the antlers. Does are off-limits.',
-    blurb:
-      'A deer hunting game: click the bucks before they reach the treeline, and leave the does alone. Three shots a reload, a streak that pays up to five times, and brush and trunks that stop a bad shot. Sixteen hunting grounds, four modes and eleven trophies.',
-    kind: 'arcade',
-    labels: ['Hunting', 'Outdoors'],
-    added: '2026-12-12',
-  },
-  {
-    slug: 'campus-hoops',
-    smoothArt: true,
-    name: 'Campus Hoops',
-    kicker: 'College basketball recruiting sim',
-    tagline: 'All 365 Division I schools. One class at a time.',
-    blurb:
-      'Pick any real college basketball program — all 365 of them, in all 32 conferences — and recruit. Sign a class, play the season, win the league and get into the bracket. The basketball companion to Saturday Recruiting.',
-    kind: 'career',
-    labels: ['Basketball'],
-    savesCareer: true,
-    added: '2026-12-09',
-  },
-  {
-    slug: 'saturday-recruiting',
-    smoothArt: true,
-    name: 'Saturday Recruiting',
-    kicker: 'College football recruiting sim',
-    tagline: '138 real programs. One signing class at a time.',
-    blurb:
-      'Pick any real college football program and recruit. Make offers, land a class, play the season, chase a national title — the quick version of Gridiron Dynasty, built to be finished in an afternoon rather than a month.',
-    kind: 'career',
-    labels: ['Football'],
-    savesCareer: true,
-    added: '2026-12-09',
-  },
-  {
-    slug: 'friday-night-legacy',
-    smoothArt: true,
-    name: 'Friday Night Legacy',
-    kicker: 'A Westvale story',
-    tagline: 'One senior year.',
-    blurb:
-      'A choice-driven pixel-art story about Mason Reed\u2019s senior season at Westvale High. Five episodes, 193 scenes, and a cast that remembers what you said. Nothing resets.',
-    kind: 'story',
-    labels: ['Narrative', 'Football'],
-    savesCareer: true,
-    added: '2026-12-06',
+    labels: ['Michigan', 'Retro'],
+    added: '2026-12-13',
   },
   {
     slug: 'fourth-and-long',
@@ -430,56 +481,6 @@ export const GAMES: Game[] = [
     labels: ['Football'],
     added: '2026-11-22',
   },
-  {
-    slug: 'gridiron-dynasty',
-    smoothArt: true,
-    name: 'Gridiron Dynasty',
-    kicker: 'College football coach sim',
-    tagline: '120 programs. One job to keep.',
-    blurb:
-      'Real FBS programs across ten conferences. Build a depth chart, work the portal, win the league and get into a twelve-team playoff — or get run out of town trying.',
-    kind: 'career',
-    labels: ['Football'],
-    savesCareer: true,
-    added: '2026-11-21',
-  },
-  {
-    slug: 'sports-empire',
-    smoothArt: true,
-    name: 'Sports Empire',
-    kicker: 'Idle sports tycoon',
-    tagline: 'Lemonade stand to the Olympics.',
-    blurb:
-      'Start with a concession stand at little league and finish owning the Olympics. Twelve sports, seventy upgrades, fifty achievements and a rebirth system.',
-    kind: 'idle',
-    labels: ['Tycoon'],
-    savesCareer: true,
-    added: '2026-11-21',
-  },
-  {
-    slug: 'hardwood-dynasty',
-    smoothArt: true,
-    name: 'Hardwood Dynasty',
-    kicker: 'College basketball coach sim',
-    tagline: 'Build a program. Win a title.',
-    blurb:
-      'Take a job, build a roster, recruit, survive the carousel and chase a title. A full coaching career, one season at a time.',
-    kind: 'career',
-    labels: ['Basketball'],
-    savesCareer: true,
-    added: '2026-11-18',
-  },
-  {
-    slug: 'guess-the-wolverine',
-    name: 'Guess the Wolverine',
-    kicker: 'New player every day at 5 a.m.',
-    tagline: 'Six guesses. One Wolverine.',
-    blurb:
-      'Six guesses to name the Michigan player. Every guess tells you how close you are on position, era, jersey number and home state.',
-    kind: 'daily',
-    labels: ['Puzzle'],
-    added: '2026-10-02',
-  },
 ];
 
 /**
@@ -487,16 +488,15 @@ export const GAMES: Game[] = [
  *
  * Pinned by slug, not by position. It used to be `GAMES[0]`, which meant the
  * feature changed every time a game was added — whatever shipped last took
- * the slot whether or not it was the right thing to lead with. Friday Night
- * Legacy is the one to put in front of a first-time visitor: it is the
- * longest, the most distinctive, and the only one that rewards coming back
- * rather than beating a score.
+ * the slot whether or not it was the right thing to lead with. Pinning it
+ * makes the choice deliberate, and the choice is Andy's Nightmares: it is
+ * the most striking thing here to put in front of a first-time visitor, and
+ * its title card is built to be looked at.
  *
- * To feature something else, change this one line. New games still go to the
- * top of GAMES above and lead the grid and the home-page strip; they simply
- * no longer displace the cabinet.
+ * To feature something else, change this one line. The order of GAMES above
+ * is a separate decision and does not touch this cabinet.
  */
-export const FEATURED_SLUG = 'friday-night-legacy';
+export const FEATURED_SLUG = 'andys-nightmares';
 
 export const FEATURED = (() => {
   const hit = GAMES.find((g) => g.slug === FEATURED_SLUG);

@@ -116,8 +116,9 @@ export default async function GamesHub() {
               {/*
                 * "New cabinet" used to be right by construction, because the
                 * feature was always GAMES[0]. It is pinned now
-                * (FEATURED_SLUG), so the newest game and the featured one are
-                * usually different and that label would simply be false.
+                * (FEATURED_SLUG) and the list below it is ordered by quality
+                * rather than by date, so neither position means "new" any
+                * more and that label would simply be false.
                 */}
               <span className="inline-flex w-fit items-center gap-1.5 rounded bg-maize px-2.5 py-1 font-pixel text-[9px] uppercase text-navy">
                 <Sparkles size={10} /> Start here

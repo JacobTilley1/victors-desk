@@ -8,8 +8,12 @@ import { pixel } from '@/lib/fonts';
  * The arcade, trailed on the home page.
  *
  * Deliberately the one dark band on an otherwise white page — the games are a
- * different thing from the writing and should look like it. Four cabinets,
- * newest first, and a way through to the rest.
+ * different thing from the writing and should look like it. Four cabinets and
+ * a way through to the rest.
+ *
+ * The four are the head of GAMES, which is curated best-first rather than
+ * newest-first — a visitor who only ever sees this strip should meet the
+ * games with the most work in them, not whatever shipped last week.
  */
 export default function ArcadeStrip() {
   const shown = GAMES.slice(0, 4);
