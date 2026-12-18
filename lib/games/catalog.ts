@@ -57,6 +57,18 @@ export const KIND_LABEL: Record<GameKind, string> = {
 
 export const GAMES: Game[] = [
   {
+    slug: 'keep-the-fire-burning',
+    smoothArt: true,
+    name: 'Keep the Fire Burning',
+    kicker: 'Blackwater Ridge, 1978',
+    tagline: 'You thought you would be gone by dark.',
+    blurb:
+      'West Virginia, December 1978. You drove up to empty your family’s cabin and the dark came early. The hearth is the only thing holding the night off, so everything you do — splitting wood, working the radio, walking out to the mill — is time the fire spends burning down without you. Let it reach embers and something in the chimney starts to breathe.',
+    kind: 'story',
+    labels: ['Horror', '3D', 'First person'],
+    added: '2026-12-17',
+  },
+  {
     slug: 'wolverine-quest-2',
     smoothArt: true,
     name: 'Wolverine Quest 2: Worldwide',
